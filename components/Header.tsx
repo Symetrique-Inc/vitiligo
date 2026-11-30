@@ -101,6 +101,18 @@ const NAV_ITEMS: NavItem[] = [
       kn: 'ಸಂಪನ್ಮೂಲ & ಬೆಂಬಲ',
     },
   },
+  {
+    href: '/faqs',
+    labels: {
+      en: 'FAQs',
+      hi: 'प्रश्नोत्तरी (FAQs)',
+      mr: 'वारंवार विचारले जाणारे प्रश्न (FAQs)',
+      bn: 'সাধারণ প্রশ্নোত্তর (FAQs)',
+      ta: 'அடிக்கடி கேட்கப்படும் கேள்விகள் (FAQs)',
+      te: 'తరచుగా అడిగే ప్రశ్నలు (FAQs)',
+      kn: 'ಸಾಮಾನ್ಯ ಪ್ರಶ್ನೆಗಳು (FAQs)',
+    },
+  },
 ];
 
 export const Header: React.FC = () => {
@@ -112,6 +124,7 @@ export const Header: React.FC = () => {
   const [isLangOpen, setIsLangOpen] = useState(false);
 
   const quickSuggestions = [
+    { title: 'Patient FAQs & Common Questions', href: '/faqs' },
     { title: 'What is vitiligo?', href: '/understand-vitiligo#p02-s03' },
     { title: 'Myths vs Facts (10 Common Myths)', href: '/understand-vitiligo/stigma-and-misconceptions#p03-s02' },
     { title: 'Skin biology & melanocytes infographic', href: '/understand-vitiligo#p02-s04' },

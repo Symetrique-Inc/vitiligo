@@ -7,7 +7,7 @@ import { ArrowUp } from 'lucide-react';
 import { useLanguage } from '@/components/LanguageContext';
 
 export const Footer: React.FC = () => {
-  const { tById } = useLanguage();
+  const { tById, t } = useLanguage();
 
   const scrollToTop = () => {
     if (typeof window !== 'undefined') {
@@ -75,6 +75,11 @@ export const Footer: React.FC = () => {
               <li>
                 <Link href="/resources" className="hover:text-[#1D5FE0] transition-colors">
                   {tById('VTH-00714', 'Resources & Support')}
+                </Link>
+              </li>
+              <li>
+                <Link href="/faqs" className="hover:text-[#1D5FE0] transition-colors">
+                  {t('Patient FAQs & Answers')}
                 </Link>
               </li>
             </ul>

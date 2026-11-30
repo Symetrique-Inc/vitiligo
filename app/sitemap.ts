@@ -25,6 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/medical-advisory-board', lastmod: new Date('2026-11-26'), changeFrequency: 'monthly', priority: 0.75 },
     { path: '/editorial-policy', lastmod: new Date('2026-11-26'), changeFrequency: 'monthly', priority: 0.7 },
     { path: '/resources', lastmod: new Date('2026-11-23'), changeFrequency: 'monthly', priority: 0.8 },
+    { path: '/faqs', lastmod: new Date('2026-11-30'), changeFrequency: 'weekly', priority: 0.9 },
     { path: '/patient-journeys', lastmod: new Date('2026-11-25'), changeFrequency: 'weekly', priority: 0.85 },
     { path: '/global-data', lastmod: new Date('2026-11-25'), changeFrequency: 'monthly', priority: 0.8 },
     { path: '/expert-insights', lastmod: new Date('2026-11-20'), changeFrequency: 'monthly', priority: 0.75 },

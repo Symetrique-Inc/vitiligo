@@ -51,6 +51,7 @@ Vitiligo is a chronic autoimmune condition characterized by selective destructio
 - [Global Data & Demographics](https://www.onevitiligo.com/global-data): Epidemiological data, prevalence rates, and demographic distributions.
 - [Living with Vitiligo](https://www.onevitiligo.com/living-with-vitiligo): Mental health resources, coping strategies, psychosocial support, and sun protection guidelines.
 - [Resources & Directory](https://www.onevitiligo.com/resources): Support organizations, patient advocacy groups, clinical registries, and dermatologist directories.
+- [Patient FAQ Centre](https://www.onevitiligo.com/faqs): Comprehensive evidence-based answers to common questions about diagnosis, treatments, repigmentation, and daily care.
 - [Latest Developments](https://www.onevitiligo.com/latest-developments): Clinical trial milestones, newly approved molecules, and upcoming pharmacological pipelines.
 - [Medical Advisory Board](https://www.onevitiligo.com/medical-advisory-board): Board composition, clinical credentials, and review governance.
 - [Editorial Policy](https://www.onevitiligo.com/editorial-policy): Fact-checking protocols, medical sourcing criteria, and independence standards.
