@@ -15,8 +15,9 @@ import { GuideRelatedLinks } from '@/components/guide/GuideRelatedLinks';
 const tocItems = [
   { id: 'feelings', label: '01 · Choose what matters to you.' },
   { id: 'skin-care', label: '02 · Make skin protection part of the day you choose.' },
-  { id: 'support', label: '03 · Choose the support that is useful to you.' },
-  { id: 'care', label: '04 · Build a care routine around your priorities.' },
+  { id: 'daily-life-scenarios', label: '03 · Daily life scenarios.' },
+  { id: 'support', label: '04 · Choose the support that is useful to you.' },
+  { id: 'care', label: '05 · Build a care routine around your priorities.' },
 ];
 
 export default function LivingWithVitiligoPage() {
@@ -53,7 +54,7 @@ export default function LivingWithVitiligoPage() {
             {/* Chapter 01 */}
             <GuideChapter
               id="feelings"
-              index="01 / 04"
+              index="01 / 05"
               title="Choose what matters to you."
               nextChapter={{
                 id: 'skin-care',
@@ -69,11 +70,11 @@ export default function LivingWithVitiligoPage() {
             {/* Chapter 02 */}
             <GuideChapter
               id="skin-care"
-              index="02 / 04"
+              index="02 / 05"
               title="Make skin protection part of the day you choose."
               nextChapter={{
-                id: 'support',
-                label: 'Choose the support that is useful to you.',
+                id: 'daily-life-scenarios',
+                label: 'Daily life scenarios.',
               }}
             >
               <p className="my-0">{t('Skin that has lost pigment burns easily. Clothing and shade can work alongside broad-spectrum, water-resistant sunscreen of at least SPF 30. Reapply every two hours outdoors and after swimming or sweating.')}</p>
@@ -91,10 +92,87 @@ export default function LivingWithVitiligoPage() {
               />
             </GuideChapter>
 
-            {/* Chapter 03 */}
+            {/* Chapter 03: Daily Life scenarios */}
+            <GuideChapter
+              id="daily-life-scenarios"
+              index="03 / 05"
+              title="Daily life scenarios."
+              nextChapter={{
+                id: 'support',
+                label: 'Choose the support that is useful to you.',
+              }}
+            >
+              <div className="space-y-6">
+                <div>
+                  <h3 className="font-serif font-bold text-lg sm:text-xl text-[#0B1F6B] mb-2">
+                    {t('Food and diet')}
+                  </h3>
+                  <p className="my-0">
+                    {t('You do not need a special diet for vitiligo. No food or food combination has been shown to cause, worsen or cure it, including fish with milk, curd, sour food, lemons or amla. Eat a balanced diet with fruits, vegetables, grains and protein. Take vitamin or mineral supplements only if a doctor finds you are low in them.')}
+                  </p>
+                </div>
+
+                <div>
+                  <h3 className="font-serif font-bold text-lg sm:text-xl text-[#0B1F6B] mb-2">
+                    {t('Covering patches with makeup (camouflage)')}
+                  </h3>
+                  <p className="my-0 mb-2.5">
+                    {t('Camouflage is a choice, not "giving up", and you can use it during treatment.')}
+                  </p>
+                  <ul className="list-disc pl-5 sm:pl-6 space-y-2 text-[#1E2A4A]">
+                    <li className="leading-relaxed">{t('Skin camouflage creams are thicker and longer-lasting than normal makeup.')}</li>
+                    <li className="leading-relaxed">{t('Match the shade on a patch in daylight. Apply thin layers and pat the edges to blend.')}</li>
+                    <li className="leading-relaxed">{t('Set with a little loose powder so it lasts and resists water.')}</li>
+                    <li className="leading-relaxed">{t('Self-tanning products (DHA-based) give colour that lasts a few days and can suit hands and legs.')}</li>
+                    <li className="leading-relaxed">{t('A trained camouflage adviser or dermatology nurse can help you find your shade.')}</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <h3 className="font-serif font-bold text-lg sm:text-xl text-[#0B1F6B] mb-2">
+                    {t('Protecting your skin from rubbing and injury')}
+                  </h3>
+                  <p className="my-0">
+                    {t('In some people, friction and injury can trigger new patches (the Koebner effect). Choose looser waistbands and straps, rotate where you wear bangles or a watch, try a different bindi adhesive if patches appear there, and avoid scratching. For hair dye, do a patch test 48 hours before, consider gentler or PPD-free dyes, and keep dye off the skin.')}
+                  </p>
+                </div>
+
+                <div>
+                  <h3 className="font-serif font-bold text-lg sm:text-xl text-[#0B1F6B] mb-2">
+                    {t('Sport, swimming and travel')}
+                  </h3>
+                  <p className="my-0">
+                    {t('You can enjoy all sports, yoga, swimming and travel. Sweat and pool water do not harm vitiligo. Apply sunscreen before outdoor activity and reapply after swimming or sweating. If you use a prescription cream, apply it after you shower.')}
+                  </p>
+                </div>
+
+                <div>
+                  <h3 className="font-serif font-bold text-lg sm:text-xl text-[#0B1F6B] mb-2">
+                    {t('Relationships and marriage')}
+                  </h3>
+                  <p className="my-0">
+                    {t('Stigma around vitiligo still affects many people, especially around marriage. These facts can help in family conversations: vitiligo is not contagious, it does not affect fertility or the health of children, and it does not shorten life. Many people find it easier to share reliable information early and calmly. Counselling can help couples and families talk it through.')}
+                  </p>
+                </div>
+
+                <div>
+                  <h3 className="font-serif font-bold text-lg sm:text-xl text-[#0B1F6B] mb-2">
+                    {t('Looking after your mind')}
+                  </h3>
+                  <p className="my-0 mb-2.5">
+                    {t('Feeling sad, anxious, embarrassed or angry about vitiligo is common. If comments hurt, a short calm reply can help, such as: "It’s a skin condition called vitiligo. It isn’t contagious."')}
+                  </p>
+                  <p className="my-0">
+                    {t('Talk to your doctor if you avoid going out, feel low most days, or lose interest in things you enjoy. Talking therapy, especially cognitive behavioural therapy (CBT), is known to help people with vitiligo.')}
+                  </p>
+                </div>
+              </div>
+            </GuideChapter>
+
+            {/* Chapter 04 */}
             <GuideChapter
               id="support"
-              index="03 / 04"
+              index="04 / 05"
               title="Choose the support that is useful to you."
               nextChapter={{
                 id: 'care',
@@ -115,10 +193,10 @@ export default function LivingWithVitiligoPage() {
               />
             </GuideChapter>
 
-            {/* Chapter 04 */}
+            {/* Chapter 05 */}
             <GuideChapter
               id="care"
-              index="04 / 04"
+              index="05 / 05"
               title="Build a care routine around your priorities."
               nextChapter={{
                 id: 'related',

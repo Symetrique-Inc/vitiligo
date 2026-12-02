@@ -114,6 +114,39 @@ export const JourneyPageTemplate: React.FC<JourneyPageTemplateProps> = ({ data }
                   </p>
                 ))}
 
+                {/* Subsections (additional patient guidance & Q&A callouts) */}
+                {chapter.subsections && chapter.subsections.length > 0 && (
+                  <div className="mt-6 space-y-5">
+                    {chapter.subsections.map((sub, sIdx) => (
+                      <div
+                        key={sIdx}
+                        className="p-5 sm:p-6 rounded-2xl bg-[#F8FAFF] border border-[#DDE5F5] space-y-3"
+                      >
+                        <h3 className="font-serif font-bold text-lg sm:text-xl text-[#0B1F6B]">
+                          {t(sub.title)}
+                        </h3>
+                        {sub.paragraphs?.map((p, pIdx) => (
+                          <p key={pIdx} className="my-0 text-[#1E2A4A] leading-relaxed">
+                            {t(p)}
+                          </p>
+                        ))}
+                        {sub.qaItems && sub.qaItems.length > 0 && (
+                          <div className="space-y-3 pt-1">
+                            {sub.qaItems.map((qa, qIdx) => (
+                              <p key={qIdx} className="my-0 text-[#1E2A4A] leading-relaxed">
+                                <strong className="font-semibold text-[#0B1F6B]">
+                                  {t(qa.question)}
+                                </strong>{' '}
+                                {t(qa.answer)}
+                              </p>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+
                 {/* Action Links */}
                 {chapter.actionLinks && chapter.actionLinks.length > 0 && (
                   <div className="my-4 space-y-2">

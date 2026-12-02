@@ -13,7 +13,7 @@ export interface FaqCategory {
   id: string;
   title: string;
   shortDescription: string;
-  iconName: 'Search' | 'BookOpen' | 'Pill' | 'Activity' | 'Layers' | 'ShieldCheck' | 'RotateCcw' | 'Heart';
+  iconName: 'Search' | 'BookOpen' | 'Pill' | 'Activity' | 'Layers' | 'ShieldCheck' | 'RotateCcw' | 'Heart' | 'Baby';
 }
 
 export const FAQ_CATEGORIES: FaqCategory[] = [
@@ -62,8 +62,14 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
   {
     id: 'everyday',
     title: 'Everyday Life with Vitiligo',
-    shortDescription: 'Diet, sun safety, makeup camouflage, emotional health, parenting, and pregnancy.',
+    shortDescription: 'Diet, sun safety, makeup camouflage, hair dyes, relationships, and emotional health.',
     iconName: 'Heart',
+  },
+  {
+    id: 'parents-pregnancy',
+    title: 'Parents & Pregnancy',
+    shortDescription: 'Pediatric treatments, school support, fertility, medication safety during pregnancy, and folic acid.',
+    iconName: 'Baby',
   },
 ];
 
@@ -618,14 +624,14 @@ export const FAQ_ITEMS: FaqItem[] = [
     category: 'advanced',
     question: 'Can I take oral systemic JAK inhibitor tablets for vitiligo?',
     answer: [
-      'Oral JAK inhibitor tablets (such as upadacitinib, ritlecitinib, or tofacitinib) are systemic medications that suppress the immune attack from inside the body. In Europe, oral upadacitinib (Rinvoq) achieved historical regulatory approval in 2026 for extensive non-segmental vitiligo in patients aged 12 and older.',
-      'Because systemic tablets enter the bloodstream, they carry risks of systemic side effects (such as infections, lipid alterations, or haematological changes) and require regular routine laboratory blood monitoring.',
+      'Oral JAK inhibitor tablets (such as upadacitinib, ritlecitinib, or tofacitinib) are systemic medications that suppress the immune attack from inside the body. In Europe, oral upadacitinib (Rinvoq) achieved historical regulatory approval in 2026 for extensive non-segmental vitiligo in patients aged 12 and older. Availability differs by country.',
+      'Because systemic tablets enter the bloodstream, they carry risks of systemic side effects and require regular routine blood tests. They are not suitable for everyone—for example, they are not used during pregnancy and require special caution in people with certain serious infections or cardiovascular (heart) risks.',
     ],
-    medicalAdvice: 'Oral JAK tablets are reserved strictly for severe, extensive, or rapidly spreading vitiligo that has failed conventional therapies. Only your dermatologist can evaluate whether you are a safe candidate.',
+    medicalAdvice: 'Oral JAK tablets are reserved strictly for severe, extensive, or rapidly spreading vitiligo and are contraindicated in pregnancy. Only your dermatologist can evaluate whether you are a safe candidate.',
     relatedLinks: [
       { label: 'Systemic Treatments & Clinical Pipeline', href: '/latest-developments' },
     ],
-    keywords: ['jak tablets', 'oral jak', 'upadacitinib', 'rinvoq', 'ritlecitinib', 'systemic treatment'],
+    keywords: ['jak tablets', 'oral jak', 'upadacitinib', 'rinvoq', 'ritlecitinib', 'systemic treatment', 'pregnancy', 'pregnancy safety'],
   },
   {
     id: 'faq-5-5',
@@ -796,6 +802,7 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Yes, phototherapy is not meant to continue indefinitely. Once target repigmentation is reached, clinics slowly taper sessions over several weeks (from 3 times weekly to 2, then 1, then stopping).',
       'Because ongoing maintenance with UV light carries cumulative radiation considerations, dermatologists transition patients to twice-weekly topical maintenance creams (like tacrolimus) to keep the immune attack dormant without further UV exposure.',
     ],
+    medicalAdvice: 'Always agree your tapering and maintenance plan with your dermatologist and phototherapy clinic before stopping.',
     keywords: ['stopping phototherapy', 'tapering nbuvb', 'phototherapy maintenance'],
   },
   {
@@ -816,6 +823,7 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Dermatologists advise extreme caution regarding cosmetic tattoos, microblading, piercings, and laser procedures. The needle punctures of tattooing and the heat energy of lasers represent direct mechanical and thermal skin trauma, which can easily induce the Koebner phenomenon and trigger new, permanent white patches directly in the tattooed area.',
       'If you are considering any elective cosmetic procedure, discuss the risks thoroughly with your dermatologist first.',
     ],
+    medicalAdvice: 'Talk to your dermatologist before any tattoo, piercing, microblading, or cosmetic laser procedure.',
     keywords: ['tattoos', 'microblading', 'laser hair removal', 'piercings', 'koebner risk'],
   },
   {
@@ -900,6 +908,7 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Stable vitiligo patches typically have sharp, crisp, well-demarcated chalk-white borders. When the edges of a patch appear hazy, poorly defined, or have an intermediate light-brown or reddish zone (trichrome vitiligo), it signifies active immune expansion at the boundary.',
       'Informing your dermatologist about blurry borders allows them to escalate your anti-inflammatory regimen.',
     ],
+    medicalAdvice: 'Mention blurry or hazy patch edges to your dermatologist promptly, as it can change your treatment plan.',
     keywords: ['blurry edges', 'trichrome vitiligo', 'hazy borders', 'active border'],
   },
   {
@@ -1095,9 +1104,12 @@ export const FAQ_ITEMS: FaqItem[] = [
     medicalAdvice: 'Do not use raw babchi oil or unregulated herbal remedies without explicit medical supervision from a licensed dermatologist. If you experience burning or blistering, stop use immediately and consult a doctor.',
     keywords: ['babchi', 'bakuchi', 'herbal oils', 'ayurvedic oil', 'blistering', 'psoralens', 'burns'],
   },
+  // ==========================================
+  // Category 9: Parents & Pregnancy
+  // ==========================================
   {
     id: 'faq-9-1',
-    category: 'everyday',
+    category: 'parents-pregnancy',
     question: 'My child has been diagnosed with vitiligo. Are treatments safe for children?',
     answer: [
       'Yes, there are safe, well-tolerated, and effective pediatric treatments for children with vitiligo.',
@@ -1112,7 +1124,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     id: 'faq-9-2',
-    category: 'everyday',
+    category: 'parents-pregnancy',
     question: 'Can children receive phototherapy?',
     answer: [
       'Yes, in many cases. Narrowband UVB phototherapy is safely administered to children, typically starting from approximately 6 years of age once the child is developmentally mature enough to stand still inside the cabin and reliably keep their protective UV eye goggles in place.',
@@ -1122,7 +1134,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     id: 'faq-9-4',
-    category: 'everyday',
+    category: 'parents-pregnancy',
     question: 'Should I treat my child’s vitiligo now or wait until they are older?',
     answer: [
       'Clinical evidence indicates that early treatment produces higher rates of repigmentation. However, the decision must balance clinical factors with your child’s emotional wellbeing, patch locations, and personal comfort.',
@@ -1135,7 +1147,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     id: 'faq-9-5',
-    category: 'everyday',
+    category: 'parents-pregnancy',
     question: 'How should I explain vitiligo to my young child?',
     answer: [
       'Use simple, reassuring, and positive language:',
@@ -1146,7 +1158,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     id: 'faq-9-6',
-    category: 'everyday',
+    category: 'parents-pregnancy',
     question: 'My child is being teased or asked questions at school. What can I do?',
     answer: [
       'Proactive school communication is key:',
@@ -1159,53 +1171,53 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     id: 'faq-9-11',
-    category: 'everyday',
+    category: 'parents-pregnancy',
     question: 'Can I get pregnant if I have vitiligo? Does it affect fertility?',
     answer: [
       'Yes, absolutely. Vitiligo does not impact female or male fertility, sexual health, normal conception, or your ability to carry a healthy baby to full term.',
-      'If you are planning to conceive, schedule a consultation with your dermatologist beforehand so that any ongoing medications can be safely adjusted.',
+      'If you are planning to conceive, schedule a consultation with your dermatologist beforehand so that any ongoing medications can be safely adjusted before pregnancy.',
     ],
-    keywords: ['pregnancy and vitiligo', 'fertility', 'getting pregnant', 'conception'],
+    keywords: ['pregnancy', 'pregnancy safety', 'pregnancy and vitiligo', 'fertility', 'getting pregnant', 'conception'],
   },
   {
     id: 'faq-9-12',
-    category: 'everyday',
+    category: 'parents-pregnancy',
     question: 'Which vitiligo treatments are considered safe during pregnancy?',
     answer: [
       'Certain vitiligo treatments are considered safe during pregnancy, such as Narrowband UVB phototherapy and limited, conservative use of mild-to-moderate topical steroids.',
-      'Conversely, systemic JAK inhibitor tablets, oral mini-pulse steroids, and certain off-label immunosuppressants must be discontinued prior to conception.',
+      'Conversely, systemic JAK inhibitor tablets, oral mini-pulse steroids, and certain off-label immunosuppressants are avoided and must be discontinued prior to conception.',
     ],
     medicalAdvice: 'Never start, discontinue, or alter any vitiligo medication during pregnancy without direct guidance from your obstetrician and dermatologist.',
-    keywords: ['safe treatments in pregnancy', 'pregnancy safe nbuvb', 'creams during pregnancy'],
+    keywords: ['pregnancy', 'pregnancy safety', 'safe treatments in pregnancy', 'pregnancy safe nbuvb', 'creams during pregnancy'],
   },
   {
     id: 'faq-9-13',
-    category: 'everyday',
+    category: 'parents-pregnancy',
     question: 'I just discovered I am pregnant. Should I stop using my vitiligo cream?',
     answer: [
-      'Contact your dermatologist and obstetrician immediately to review all current topical and oral medications. If you are taking oral JAK tablets or oral steroids, call your doctor before taking your next scheduled dose.',
+      'Contact your dermatologist and obstetrician as soon as possible to safely review all current topical and oral medications. If you are taking oral JAK tablets or oral steroids, call your doctor before taking your next scheduled dose.',
     ],
     medicalAdvice: 'Do not wait for your next routine monthly follow-up—call your dermatologist’s clinic this week.',
-    keywords: ['just found out pregnant', 'stop cream pregnancy', 'emergency check'],
+    keywords: ['pregnancy', 'pregnancy safety', 'just found out pregnant', 'stop cream pregnancy', 'emergency check'],
   },
   {
     id: 'faq-9-14',
-    category: 'everyday',
+    category: 'parents-pregnancy',
     question: 'Do I need extra folic acid supplements if I receive phototherapy during pregnancy?',
     answer: [
-      'Yes. Clinical studies demonstrate that ultraviolet light exposure can accelerate the photo-degradation of folate (folic acid) in the blood. Because folic acid is critical for preventing neural tube defects during early fetal development, pregnant women (or women planning pregnancy) who undergo phototherapy require supplemental folic acid.',
+      'Yes. Clinical studies demonstrate that ultraviolet light exposure can accelerate the photo-degradation of folate (folic acid) in the blood. Because folic acid is critical for healthy fetal development and preventing neural tube defects during early pregnancy, pregnant women (or women who could become pregnant) who undergo phototherapy require supplemental folic acid.',
     ],
     medicalAdvice: 'Ask your obstetrician and dermatologist to confirm the optimal daily folic acid dosage for your treatment schedule.',
-    keywords: ['folic acid', 'folate phototherapy', 'pregnancy nbuvb', 'neural tube'],
+    keywords: ['pregnancy', 'pregnancy safety', 'folic acid', 'folate phototherapy', 'pregnancy nbuvb', 'neural tube'],
   },
   {
     id: 'faq-9-15',
-    category: 'everyday',
+    category: 'parents-pregnancy',
     question: 'Will pregnancy cause my vitiligo to spread or get worse?',
     answer: [
       'In the majority of women, vitiligo remains relatively stable throughout pregnancy. Due to physiological shifts in hormonal levels and natural pregnancy-related immune modulation, some women observe slight improvement, while others experience a mild postpartum flare.',
-      'Keep up routine sun protection and take monthly photos to monitor your skin calmly.',
+      'Keep up routine sun protection and take monthly photos so your doctor can monitor your skin calmly and safely.',
     ],
-    keywords: ['will pregnancy worsen vitiligo', 'postpartum flare', 'pregnancy hormones'],
+    keywords: ['pregnancy', 'pregnancy safety', 'will pregnancy worsen vitiligo', 'postpartum flare', 'pregnancy hormones'],
   },
 ];

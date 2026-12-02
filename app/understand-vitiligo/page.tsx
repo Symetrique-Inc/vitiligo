@@ -18,9 +18,13 @@ const tocItems = [
   { id: 'pigment', label: '01 · What actually changes in the skin?' },
   { id: 'diagnosis', label: '02 · A lighter patch needs a diagnosis, not a guess.' },
   { id: 'pattern', label: '03 · Type, activity and extent answer different questions.' },
-  { id: 'journey', label: '04 · The journey is not a straight line.' },
-  { id: 'myths', label: '05 · Facts that take some weight off.' },
-  { id: 'goals', label: '06 · Connect the facts to a useful outcome.' },
+  { id: 'linked-conditions', label: '04 · Is vitiligo linked to other health conditions?' },
+  { id: 'koebner-effect', label: '05 · Why do patches appear where skin was hurt or rubbed?' },
+  { id: 'leukotrichia', label: '06 · What does it mean if hair in a patch turns white?' },
+  { id: 'activity-signs', label: '07 · How do doctors know if vitiligo is active?' },
+  { id: 'journey', label: '08 · The journey is not a straight line.' },
+  { id: 'myths', label: '09 · Facts that take some weight off.' },
+  { id: 'goals', label: '10 · Connect the facts to a useful outcome.' },
 ];
 
 export default function UnderstandVitiligoPage() {
@@ -57,13 +61,14 @@ export default function UnderstandVitiligoPage() {
             {/* Chapter 01 */}
             <GuideChapter
               id="pigment"
-              index="01 / 06"
+              index="01 / 10"
               title="What actually changes in the skin?"
               nextChapter={{
                 id: 'diagnosis',
                 label: 'A lighter patch needs a diagnosis, not a guess.',
               }}
             >
+              <p className="my-0">{t('Vitiligo is a condition in which the skin loses its natural colour in certain areas, resulting in white or lighter patches. It happens when the cells responsible for producing skin pigment (melanocytes) stop functioning or are destroyed.')}</p>
               <p className="my-0">{t('Melanocytes make melanin, the pigment in skin. In vitiligo, immune activity targets these cells and areas lose colour. This is an autoimmune process rather than an infection.')}</p>
               <p className="my-0">{t('Care can involve two linked tasks: reducing the attack on pigment-making cells and helping colour return. Understanding that difference makes treatment goals easier to follow.')}</p>
 
@@ -83,7 +88,7 @@ export default function UnderstandVitiligoPage() {
             {/* Chapter 02 */}
             <GuideChapter
               id="diagnosis"
-              index="02 / 06"
+              index="02 / 10"
               title="A lighter patch needs a diagnosis, not a guess."
               nextChapter={{
                 id: 'pattern',
@@ -111,11 +116,11 @@ export default function UnderstandVitiligoPage() {
             {/* Chapter 03 */}
             <GuideChapter
               id="pattern"
-              index="03 / 06"
+              index="03 / 10"
               title="Type, activity and extent answer different questions."
               nextChapter={{
-                id: 'journey',
-                label: 'The journey is not a straight line.',
+                id: 'linked-conditions',
+                label: 'Is vitiligo linked to other health conditions?',
               }}
             >
               <GuideTable
@@ -151,8 +156,71 @@ export default function UnderstandVitiligoPage() {
 
             {/* Chapter 04 */}
             <GuideChapter
+              id="linked-conditions"
+              index="04 / 10"
+              title="Is vitiligo linked to other health conditions?"
+              nextChapter={{
+                id: 'koebner-effect',
+                label: 'Why do patches appear where skin was hurt or rubbed?',
+              }}
+            >
+              <p className="my-0">{t('People with vitiligo have a higher chance of other conditions where the immune system acts against the body. The most common is thyroid disease. Less common ones include type 1 diabetes, alopecia areata (patchy hair loss) and some types of anaemia.')}</p>
+              <p className="my-0">{t('This is why many dermatologists suggest a thyroid blood test, even if you feel well. Tell your doctor if you notice tiredness, weight changes without reason, or feeling unusually hot or cold. Vitiligo itself does not damage your organs or shorten life.')}</p>
+            </GuideChapter>
+
+            {/* Chapter 05 */}
+            <GuideChapter
+              id="koebner-effect"
+              index="05 / 10"
+              title="Why do patches appear where skin was hurt or rubbed?"
+              nextChapter={{
+                id: 'leukotrichia',
+                label: 'What does it mean if hair in a patch turns white?',
+              }}
+            >
+              <p className="my-0">{t('In people who are prone to vitiligo, white patches can appear where the skin has been cut, burned, scratched, or rubbed again and again. Doctors call this the Koebner effect (say "keb-ner").')}</p>
+              <p className="my-0">{t('Common places include knees and elbows after falls, and areas under tight waistbands, bra straps, belts, bangles, footwear straps or a bindi. Being gentle with your skin, choosing looser fits and protecting it from injury may help reduce new patches.')}</p>
+            </GuideChapter>
+
+            {/* Chapter 06 */}
+            <GuideChapter
+              id="leukotrichia"
+              index="06 / 10"
+              title="What does it mean if hair in a patch turns white?"
+              nextChapter={{
+                id: 'activity-signs',
+                label: 'How do doctors know if vitiligo is active?',
+              }}
+            >
+              <p className="my-0">{t('Sometimes the hair growing in a white patch also turns white, including eyebrows and eyelashes. Doctors call this leukotrichia.')}</p>
+              <p className="my-0">{t('It matters because hair roots store the cells that usually bring colour back to the skin. When the hair is white, creams and light treatment tend to work less well in that area. For stable patches like this, a dermatologist may discuss skin grafting.')}</p>
+            </GuideChapter>
+
+            {/* Chapter 07 */}
+            <GuideChapter
+              id="activity-signs"
+              index="07 / 10"
+              title="How do doctors know if vitiligo is active?"
+              nextChapter={{
+                id: 'journey',
+                label: 'The journey is not a straight line.',
+              }}
+            >
+              <p className="my-0">{t('Vitiligo is called active when it is changing. Signs your dermatologist looks for:')}</p>
+              <ul className="list-disc pl-5 sm:pl-6 space-y-2.5 my-4 text-[#1E2A4A]">
+                <li className="leading-relaxed">{t('New patches in the last few months')}</li>
+                <li className="leading-relaxed">{t('Existing patches getting bigger')}</li>
+                <li className="leading-relaxed">{t('Tiny white spots grouped together, like confetti')}</li>
+                <li className="leading-relaxed">{t('Patch edges that look blurred or have an in-between colour, instead of a sharp edge')}</li>
+                <li className="leading-relaxed">{t('New patches appearing where the skin was injured')}</li>
+              </ul>
+              <p className="my-0">{t('Vitiligo is called stable when there are no new or growing patches for at least 12 months. Active vitiligo is often the best time to start treatment, because calming it early can prevent more patches.')}</p>
+            </GuideChapter>
+
+            {/* Chapter 08 */}
+            <GuideChapter
               id="journey"
-              index="04 / 06"
+              index="08 / 10"
               title="The journey is not a straight line."
               nextChapter={{
                 id: 'myths',
@@ -205,10 +273,10 @@ export default function UnderstandVitiligoPage() {
               </ul>
             </GuideChapter>
 
-            {/* Chapter 05 */}
+            {/* Chapter 09 */}
             <GuideChapter
               id="myths"
-              index="05 / 06"
+              index="09 / 10"
               title="Facts that take some weight off."
               nextChapter={{
                 id: 'goals',
@@ -230,10 +298,10 @@ export default function UnderstandVitiligoPage() {
               />
             </GuideChapter>
 
-            {/* Chapter 06 */}
+            {/* Chapter 10 */}
             <GuideChapter
               id="goals"
-              index="06 / 06"
+              index="10 / 10"
               title="Connect the facts to a useful outcome."
               nextChapter={{
                 id: 'related',

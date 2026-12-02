@@ -10,6 +10,7 @@ import {
   ShieldCheck,
   RotateCcw,
   Heart,
+  Baby,
   LayoutGrid,
 } from 'lucide-react';
 import { FaqCategory, FAQ_CATEGORIES } from '@/data/faqData';
@@ -31,6 +32,7 @@ const ICON_MAP = {
   ShieldCheck,
   RotateCcw,
   Heart,
+  Baby,
 };
 
 export const FaqCategoryNav: React.FC<FaqCategoryNavProps> = ({
@@ -72,7 +74,7 @@ export const FaqCategoryNav: React.FC<FaqCategoryNavProps> = ({
       </div>
 
       {/* Grid of Categories */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4">
         {FAQ_CATEGORIES.map((cat: FaqCategory) => {
           const Icon = ICON_MAP[cat.iconName] || BookOpen;
           const isSelected = activeCategory === cat.id;

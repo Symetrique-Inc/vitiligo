@@ -88,6 +88,16 @@ export const FaqNoResults: React.FC<FaqNoResultsProps> = ({
           >
             {t('Everyday Life with Vitiligo')}
           </button>
+          <button
+            type="button"
+            onClick={() => {
+              onClear();
+              onSelectCategory('parents-pregnancy');
+            }}
+            className="px-3 py-1 rounded-full text-xs bg-[#FFEDE3] text-[#D95B16] hover:bg-[#F2884B] hover:text-white transition-all font-medium"
+          >
+            {t('Parents & Pregnancy')}
+          </button>
         </div>
       </div>
     </div>

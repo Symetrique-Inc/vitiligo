@@ -21,8 +21,10 @@ const tocItems = [
   { id: 'phototherapy', label: '04 · What actually happens during narrowband UVB?' },
   { id: 'targeted', label: '05 · When might targeted light or surgery enter the discussion?' },
   { id: 'systemic', label: '06 · What are oral treatments intended to do?' },
-  { id: 'maintenance', label: '07 · What happens after a response?' },
-  { id: 'access', label: '08 · Check eligibility, access and cost separately.' },
+  { id: 'timeline', label: '07 · How long until I see results?' },
+  { id: 'maintenance', label: '08 · What happens after a response?' },
+  { id: 'access', label: '09 · Check eligibility, access and cost separately.' },
+  { id: 'side-effects', label: '10 · Common side effects and what to do.' },
 ];
 
 export default function TreatmentAndCarePage() {
@@ -59,7 +61,7 @@ export default function TreatmentAndCarePage() {
             {/* Chapter 01 */}
             <GuideChapter
               id="state"
-              index="01 / 08"
+              index="01 / 10"
               title="Start with your current state."
               nextChapter={{
                 id: 'topicals',
@@ -102,7 +104,7 @@ export default function TreatmentAndCarePage() {
             {/* Chapter 02 */}
             <GuideChapter
               id="topicals"
-              index="02 / 08"
+              index="02 / 10"
               title="Skin medicines are not all the same."
               nextChapter={{
                 id: 'ruxolitinib',
@@ -120,6 +122,36 @@ export default function TreatmentAndCarePage() {
                 <p>{t('Two creams may look similar but serve different roles. Keep their original labels and ask which goes on which area. If directions conflict with what you remember from the appointment, check with the prescriber or pharmacist.')}</p>
               </GuideExample>
               <p className="my-0">{t('Ask what irritation is expected and what warrants contacting the clinic. More frequent application does not automatically improve a result. Do not extend or restart an old prescription without advice.')}</p>
+
+              {/* Addition A: How to use your cream */}
+              <div className="mt-6 p-5 sm:p-6 rounded-2xl bg-[#F8FAFF] border border-[#DDE5F5] space-y-3.5">
+                <h3 className="font-serif font-bold text-lg sm:text-xl text-[#0B1F6B]">
+                  {t('How to use your cream')}
+                </h3>
+                <p className="my-0">
+                  {t('Follow your own prescription first. These general steps help most creams work well:')}
+                </p>
+                <ul className="list-disc pl-5 sm:pl-6 space-y-2 text-[#1E2A4A]">
+                  <li className="leading-relaxed">{t('Apply to clean, dry skin.')}</li>
+                  <li className="leading-relaxed">{t('Use a thin layer only on the white patches, plus a small margin around the edge.')}</li>
+                  <li className="leading-relaxed">{t('Rub in gently until it disappears. Wash your hands afterwards, unless you are treating your hands.')}</li>
+                  <li className="leading-relaxed">{t('Try not to wash the area for a couple of hours.')}</li>
+                  <li className="leading-relaxed">{t('Use it at the same times each day. Linking it to brushing your teeth helps you remember.')}</li>
+                </ul>
+                <p className="my-0">
+                  <strong className="font-semibold text-[#0B1F6B]">{t('How much?')}</strong>{' '}
+                  {t('A thin layer is enough. More cream does not work faster and can cause side effects. A "fingertip unit" (cream squeezed along the top part of an adult’s index finger) covers about two adult palms.')}
+                </p>
+                <p className="my-0">
+                  <strong className="font-semibold text-[#0B1F6B]">{t('Why "one week on, one week off"?')}</strong>{' '}
+                  {t('Strong steroid creams can thin the skin if used every day for a long time. Doctors often use cycles, such as one week on and one week off, or alternating weeks with tacrolimus. Keep a calendar so you know which week you are on.')}
+                </p>
+                <p className="my-0">
+                  <strong className="font-semibold text-[#0B1F6B]">{t('Near the eyes, lips or genitals?')}</strong>{' '}
+                  {t('These areas have thin skin. Use only the product and schedule your doctor gave for that area.')}
+                </p>
+              </div>
+
               <GuideSources
                 links={[
                   {
@@ -133,7 +165,7 @@ export default function TreatmentAndCarePage() {
             {/* Chapter 03 */}
             <GuideChapter
               id="ruxolitinib"
-              index="03 / 08"
+              index="03 / 10"
               title="Ruxolitinib cream is a targeted option for eligible patients."
               nextChapter={{
                 id: 'phototherapy',
@@ -168,7 +200,7 @@ export default function TreatmentAndCarePage() {
             {/* Chapter 04 */}
             <GuideChapter
               id="phototherapy"
-              index="04 / 08"
+              index="04 / 10"
               title="What actually happens during narrowband UVB?"
               nextChapter={{
                 id: 'targeted',
@@ -213,7 +245,7 @@ export default function TreatmentAndCarePage() {
             {/* Chapter 05 */}
             <GuideChapter
               id="targeted"
-              index="05 / 08"
+              index="05 / 10"
               title="When might targeted light or surgery enter the discussion?"
               nextChapter={{
                 id: 'systemic',
@@ -241,11 +273,11 @@ export default function TreatmentAndCarePage() {
             {/* Chapter 06 */}
             <GuideChapter
               id="systemic"
-              index="06 / 08"
+              index="06 / 10"
               title="What are oral treatments intended to do?"
               nextChapter={{
-                id: 'maintenance',
-                label: 'What happens after a response?',
+                id: 'timeline',
+                label: 'How long until I see results?',
               }}
             >
               <p className="my-0">{t('For selected rapidly progressive cases, a specialist may discuss a short oral corticosteroid course to suppress activity. This is different from a pigment-restoring plan and carries systemic risks.')}</p>
@@ -272,10 +304,49 @@ export default function TreatmentAndCarePage() {
               />
             </GuideChapter>
 
-            {/* Chapter 07 */}
+            {/* Chapter 07 (Addition B) */}
+            <GuideChapter
+              id="timeline"
+              index="07 / 10"
+              title="How long until I see results?"
+              nextChapter={{
+                id: 'maintenance',
+                label: 'What happens after a response?',
+              }}
+            >
+              <p className="my-0">{t('Vitiligo treatment takes months, not weeks.')}</p>
+              <GuideTable
+                headers={['Time on treatment', 'What is usual']}
+                rows={[
+                  [
+                    'First 1-2 months',
+                    'Usually no visible change. Treatment is calming the immune attack first.',
+                  ],
+                  [
+                    '2-3 months',
+                    'First signs: tiny brown dots, often around hair roots, or colour creeping in from the edges',
+                  ],
+                  [
+                    '6-12 months',
+                    'Dots grow and join; good results often take this long',
+                  ],
+                  [
+                    'After 12 months',
+                    'Some areas keep improving; your doctor reviews the plan',
+                  ],
+                ]}
+              />
+              <p className="my-0">
+                <strong className="font-semibold text-[#0B1F6B]">{t('Why some areas respond faster.')}</strong>{' '}
+                {t('Colour often returns from cells stored in hair roots. The face and neck have many fine hairs, so they usually respond best. The hands, fingers, feet, lips and areas over bones have few hairs and are used all day, so they respond more slowly and less completely. It is normal for your face to improve before your hands.')}
+              </p>
+              <p className="my-0">{t('Keep monthly photos in the same light and position. They show small changes you might otherwise miss.')}</p>
+            </GuideChapter>
+
+            {/* Chapter 08 */}
             <GuideChapter
               id="maintenance"
-              index="07 / 08"
+              index="08 / 10"
               title="What happens after a response?"
               nextChapter={{
                 id: 'access',
@@ -296,14 +367,14 @@ export default function TreatmentAndCarePage() {
               />
             </GuideChapter>
 
-            {/* Chapter 08 */}
+            {/* Chapter 09 */}
             <GuideChapter
               id="access"
-              index="08 / 08"
+              index="09 / 10"
               title="Check eligibility, access and cost separately."
               nextChapter={{
-                id: 'related',
-                label: 'Choose where to go next',
+                id: 'side-effects',
+                label: 'Common side effects and what to do.',
               }}
             >
               <p className="my-0">{t('A treatment can be authorised but not funded, stocked or offered locally. Ask the prescriber and pharmacy which local indication applies, whether prior approval is needed and what documentation supports it.')}</p>
@@ -315,6 +386,53 @@ export default function TreatmentAndCarePage() {
                   className="text-[#1D5FE0] font-semibold hover:underline underline-offset-4 inline-flex items-center gap-1.5"
                 >
                   {t('See treatment developments and their status →')}</Link>
+              </p>
+            </GuideChapter>
+
+            {/* Chapter 10 (Addition C) */}
+            <GuideChapter
+              id="side-effects"
+              index="10 / 10"
+              title="Common side effects and what to do."
+              nextChapter={{
+                id: 'related',
+                label: 'Choose where to go next',
+              }}
+            >
+              <GuideTable
+                headers={['Treatment', 'Common and usually mild', 'Contact your doctor if']}
+                rows={[
+                  [
+                    'Tacrolimus or pimecrolimus',
+                    'Burning, warmth or itching in the first 1-2 weeks; facial flushing with alcohol',
+                    'Blisters, oozing, swelling, or burning getting worse',
+                  ],
+                  [
+                    'Steroid creams',
+                    'Usually none when used as directed',
+                    'Skin looks thin or shiny, stretch marks, visible small veins, acne-like spots',
+                  ],
+                  [
+                    'NB-UVB light treatment',
+                    'Light pinkness that fades within a day; tanning of normal skin',
+                    'Strong or painful redness, redness lasting more than a day, blisters',
+                  ],
+                  [
+                    'Steroid tablets (weekends)',
+                    'Increased appetite, poor sleep, mood changes',
+                    'Stomach pain, marked weight gain, any concern',
+                  ],
+                  [
+                    'JAK cream or tablets',
+                    'Acne, cold-like symptoms',
+                    'Fever, shingles, chest pain, breathlessness, leg swelling (tablets)',
+                  ],
+                ]}
+              />
+              <p className="my-0">
+                <strong className="font-semibold text-[#0B1F6B]">
+                  {t('Do not stop, start or change prescription doses yourself. Ask your treating clinic first.')}
+                </strong>
               </p>
             </GuideChapter>
 

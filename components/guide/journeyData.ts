@@ -8,6 +8,15 @@ export interface JourneyTableData {
   rows: string[][];
 }
 
+export interface JourneySubsection {
+  title: string;
+  paragraphs?: string[];
+  qaItems?: {
+    question: string;
+    answer: string;
+  }[];
+}
+
 export interface JourneyChapterItem {
   id: string;
   index: string;
@@ -21,6 +30,7 @@ export interface JourneyChapterItem {
   paragraphsAfterBullets?: string[];
   table?: JourneyTableData;
   paragraphsAfterTable?: string[];
+  subsections?: JourneySubsection[];
   actionLinks?: {
     href: string;
     label: string;
@@ -807,6 +817,14 @@ export const journeyForMyChildData: JourneyPageData = {
         'Bring a timeline and the names of products already used. Invite your child to bring a question if they wish. They do not need to demonstrate confidence or concern for the appointment.',
         'Ask the clinician to explain what is known now and what a review will clarify. You should not have to translate an unexplained medical term into child-friendly language alone.',
       ],
+      subsections: [
+        {
+          title: 'Why your child may need a blood test',
+          paragraphs: [
+            'Children with vitiligo have a slightly higher chance of thyroid problems, especially if a parent or relative has thyroid disease. Many dermatologists suggest a simple thyroid blood test. It does not mean anything is wrong; it is a sensible check.',
+          ],
+        },
+      ],
       sources: [
         {
           href: 'https://www.healthychildren.org/English/health-issues/conditions/skin/Pages/vitiligo-in-children-symptoms-causes-treatment.aspx',
@@ -855,6 +873,38 @@ export const journeyForMyChildData: JourneyPageData = {
       paragraphsAfterTable: [
         'Topical corticosteroids can thin skin; tacrolimus and pimecrolimus do not have that effect but can cause burning or stinging. The clinician should select instructions for this child, not adapt a relative’s prescription.',
       ],
+      subsections: [
+        {
+          title: 'Questions parents often ask about treatment',
+          qaItems: [
+            {
+              question: 'Is tacrolimus safe? Isn’t it a transplant medicine?',
+              answer:
+                'The tablet form is used after transplants. The ointment works mainly on the skin, and doctors have used it for children’s skin conditions for many years. It is often chosen for the face and eyelids because it does not thin the skin. Mild burning in the first week or two is common and usually settles.',
+            },
+            {
+              question: 'Applying near the eyes:',
+              answer:
+                'use only the product your doctor chose for the face. Apply a very thin layer with a clean fingertip, avoid getting it in the eye, and do it when your child is calm, for example after bath or at bedtime.',
+            },
+            {
+              question: 'Can children have light treatment?',
+              answer:
+                'Often yes, usually from around 6 years of age, once a child can stand still in the cabin and keep the eye goggles on. Parents can usually stay close by.',
+            },
+            {
+              question: 'What about the newer creams and tablets?',
+              answer:
+                'Ruxolitinib cream and JAK tablets are approved for ages 12 and over in some countries. They are not approved for younger children.',
+            },
+            {
+              question: 'White eyebrows or eyelashes?',
+              answer:
+                'If the hair in a patch turns white, treatment may work more slowly there. Your dermatologist will explain the options.',
+            },
+          ],
+        },
+      ],
       actionLinks: [
         {
           href: '/treatment-and-care#topicals',
@@ -884,6 +934,14 @@ export const journeyForMyChildData: JourneyPageData = {
         title: 'A practical example',
         text: '“We can travel after school twice a week, but not every morning. Which choices and review arrangements could fit?” This gives the team a concrete constraint.',
       },
+      subsections: [
+        {
+          title: 'Home remedies from relatives',
+          paragraphs: [
+            'Grandparents and relatives often suggest oils or herbal pastes out of love. Some, like babchi oil, contain substances that make skin burn easily in the sun, and can cause blisters. Please check any remedy with your child’s dermatologist before using it, and stop it if the skin becomes red or sore.',
+          ],
+        },
+      ],
       nextChapter: {
         id: 'explain',
         label: 'Use facts without making skin the centre of every day.',
@@ -932,6 +990,14 @@ export const journeyForMyChildData: JourneyPageData = {
         'Ask ordinary questions: “Has anyone said anything about your skin?” or “Is there something you want help with?” A child who seems untroubled does not need to be taught to worry.',
         'If they avoid school, activities or friends, describe those changes to their clinician. Parents can also need somewhere to discuss worries without making the child responsible for them.',
         'At review, include the child’s willingness to continue, effects on their week and what support would help. Ask about counselling when daily life is affected.',
+      ],
+      subsections: [
+        {
+          title: 'Will my other children get it?',
+          paragraphs: [
+            'Brothers and sisters have a slightly higher chance than other children, but most never develop vitiligo. If you notice a new white patch in any child, an early check is helpful. Parents sometimes feel guilty. Vitiligo comes from many genes and triggers that no one controls; it is not your fault.',
+          ],
+        },
       ],
       actionLinks: [
         {

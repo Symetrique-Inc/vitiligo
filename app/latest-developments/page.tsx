@@ -36,7 +36,7 @@ export default function LatestDevelopmentsPage() {
         crumbHref="/#start"
         eyebrow="Treatment developments"
         title="What has changed, and what does it mean for you?"
-        lead="Evidence checked 25 October 2026. This page separates authorised treatment, published studies and ongoing research. It is a dated review, not an automatically updated news feed."
+        lead="This page separates authorised treatment, published studies and ongoing research. It is a dated review, not an automatically updated news feed."
         edition="EXPANDED PATIENT GUIDE · 8 MIN READ"
         startHref="#brand-names"
       />
@@ -309,6 +309,14 @@ export default function LatestDevelopmentsPage() {
               <p className="my-0">{t("The cream inhibits JAK signalling involved in the immune response. The treatment guide describes the US trial endpoint and treated-area limit. It is a prescription option with safety considerations, not a cosmetic cream.")}</p>
               <p className="my-0">{t("The FDA reports application-site acne and itching among common reactions. It also highlights serious JAK-inhibitor class risks, including infections, malignancy, cardiovascular events and thrombosis. These warnings require a prescriber’s assessment and should not be interpreted as an estimate of identical risk for every cream user.")}</p>
               <p className="my-0">{t("Bring your full medicine list. Combining ruxolitinib with other JAK inhibitors, therapeutic biologics or strong immunosuppressants is not recommended in the FDA summary.")}</p>
+              <div className="mt-4 p-4 sm:p-5 rounded-2xl bg-[#F8FAFF] border border-[#DDE5F5] space-y-2">
+                <h3 className="font-serif font-bold text-base sm:text-lg text-[#0B1F6B]">
+                  {t("Ruxolitinib cream in India")}
+                </h3>
+                <p className="my-0 text-[#1E2A4A] leading-relaxed">
+                  {t("Ruxolitinib cream is not yet approved in India. India’s drug regulator (CDSCO) has allowed Indian companies, including Sun Pharma and Intas, to run Phase 3 trials of ruxolitinib 1.5% cream for non-segmental vitiligo in people aged 12 and over. We will update this page when results or approvals are announced.")}
+                </p>
+              </div>
               <p className="my-3">
                 <Link
                   href="/treatment-and-care#ruxolitinib"
@@ -353,6 +361,14 @@ export default function LatestDevelopmentsPage() {
               <p className="my-0">{t("The phase 3 Viti-Up publication reports two global placebo-controlled studies using oral upadacitinib, with facial and total-body repigmentation endpoints at week 48. Read the study for the specific population and results; the outcome of an oral study cannot be ranked against a cream study by headline percentages alone.")}</p>
               <p className="my-0">{t("Systemic JAK treatment needs a risk discussion. EMA restrictions include serious infection and pregnancy; infection, blood-count and laboratory changes can require monitoring. Cardiovascular or cancer risk and older age affect prescribing decisions.")}</p>
               <p className="my-0">{t("The practical question is whether a systemic option is appropriate for your disease and health history, not simply whether it is newer. Ask about screening, monitoring, alternatives, local authorisation and access before considering treatment.")}</p>
+              <div className="mt-4 p-4 sm:p-5 rounded-2xl bg-[#F8FAFF] border border-[#DDE5F5] space-y-2">
+                <h3 className="font-serif font-bold text-base sm:text-lg text-[#0B1F6B]">
+                  {t("Latest results")}
+                </h3>
+                <p className="my-0 text-[#1E2A4A] leading-relaxed">
+                  {t("Upadacitinib tablets were approved for non-segmental vitiligo in the European Union in July 2026, for people aged 12 and over who need treatment by mouth. Longer-term data presented in October 2026 showed colour continuing to return up to 76 weeks, and better results when combined with light treatment. It is not approved for vitiligo in India.")}
+                </p>
+              </div>
               <GuideSources
                 links={[
                   {
@@ -406,6 +422,24 @@ export default function LatestDevelopmentsPage() {
               <p className="my-0">{t("The planned study compares oral povorcitinib with placebo over 52 weeks. Its primary endpoint is the proportion reaching at least 75% improvement in the facial VASI score. These are study plans, not established benefits or an approval announcement.")}</p>
               <p className="my-0">{t("A trial in one country is not an access route for every visitor. Eligibility, participating sites, recruitment status and travel requirements must be checked with the study team. A registry listing does not promise an enrolment place or clinical benefit.")}</p>
               <p className="my-0">{t("This is a selected research example, not a complete worldwide pipeline. Open the source record to check whether its status has changed before acting.")}</p>
+              <div className="mt-4 p-4 sm:p-5 rounded-2xl bg-[#F8FAFF] border border-[#DDE5F5] space-y-2.5">
+                <h3 className="font-serif font-bold text-base sm:text-lg text-[#0B1F6B]">
+                  {t("Other medicines in development")}
+                </h3>
+                <ul className="list-disc pl-5 sm:pl-6 space-y-2 text-[#1E2A4A]">
+                  <li className="leading-relaxed">
+                    <strong className="font-semibold text-[#0B1F6B]">{t("Ritlecitinib tablets:")}</strong>{' '}
+                    {t("shown positive Phase 3 results in 2026, not yet approved.")}
+                  </li>
+                  <li className="leading-relaxed">
+                    <strong className="font-semibold text-[#0B1F6B]">{t("Povorcitinib tablets:")}</strong>{' '}
+                    {t("shown positive Phase 3 results in 2026, not yet approved.")}
+                  </li>
+                </ul>
+                <p className="my-0 text-[#1E2A4A] leading-relaxed">
+                  {t('Note: "Positive results" means the clinical trial met its research goals, not that the medicine is currently approved or available for prescribing.')}
+                </p>
+              </div>
               <GuideSources
                 links={[
                   {
