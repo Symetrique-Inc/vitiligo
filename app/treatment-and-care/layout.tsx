@@ -1,16 +1,16 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Vitiligo Treatment Options Explained',
+  title: 'Vitiligo Treatment Options: Creams & UVB',
   description:
-    'Creams, ruxolitinib (Opzelura), phototherapy, oral JAK inhibitors and surgery: what each option does, what it demands and what it cannot promise.',
+    'Compare vitiligo treatment options, including tacrolimus, ruxolitinib, narrowband UVB phototherapy and selected surgery. Understand treatment goals and why there is no guaranteed cure.',
   alternates: {
     canonical: 'https://www.onevitiligo.com/treatment-and-care',
   },
   openGraph: {
-    title: 'Vitiligo Treatment Options Explained | OneVitiligo',
+    title: 'Vitiligo Treatment Options: Creams & UVB | OneVitiligo',
     description:
-      'Creams, ruxolitinib (Opzelura), phototherapy, oral JAK inhibitors and surgery: what each option does, what it demands and what it cannot promise.',
+      'Compare vitiligo treatment options, including tacrolimus, ruxolitinib, narrowband UVB phototherapy and selected surgery. Understand treatment goals and why there is no guaranteed cure.',
     url: 'https://www.onevitiligo.com/treatment-and-care',
   },
 };

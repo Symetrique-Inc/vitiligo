@@ -1,16 +1,16 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Expert Dermatologist Insights on Vitiligo',
+  title: 'Vitiligo Expert Advice & Dermatologist Q&A',
   description:
-    'Clinician perspectives on vitiligo diagnosis, autoimmune biology, realistic treatment goals, and patient care.',
+    'Explore clinician perspectives on vitiligo diagnosis, autoimmune biology and treatment goals, alongside patient perspectives and expert Q&A.',
   alternates: {
     canonical: 'https://www.onevitiligo.com/expert-insights',
   },
   openGraph: {
-    title: 'Expert Dermatologist Insights on Vitiligo | OneVitiligo',
+    title: 'Vitiligo Expert Advice & Dermatologist Q&A | OneVitiligo',
     description:
-      'Clinician perspectives on vitiligo diagnosis, autoimmune biology, realistic treatment goals, and patient care.',
+      'Explore clinician perspectives on vitiligo diagnosis, autoimmune biology and treatment goals, alongside patient perspectives and expert Q&A.',
     url: 'https://www.onevitiligo.com/expert-insights',
   },
 };

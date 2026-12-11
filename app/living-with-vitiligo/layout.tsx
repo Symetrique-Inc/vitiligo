@@ -1,16 +1,16 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Living with Vitiligo: Daily Life & Wellbeing',
+  title: 'Living with Vitiligo: Daily Life & Sun Care',
   description:
-    'Practical help with sun care, camouflage, confidence, relationships and work when you live with vitiligo.',
+    'Patient guidance on living with vitiligo, including daily skin care, sun protection, relationships, confidence and emotional wellbeing.',
   alternates: {
     canonical: 'https://www.onevitiligo.com/living-with-vitiligo',
   },
   openGraph: {
-    title: 'Living with Vitiligo: Daily Life & Wellbeing | OneVitiligo',
+    title: 'Living with Vitiligo: Daily Life & Sun Care | OneVitiligo',
     description:
-      'Practical help with sun care, camouflage, confidence, relationships and work when you live with vitiligo.',
+      'Patient guidance on living with vitiligo, including daily skin care, sun protection, relationships, confidence and emotional wellbeing.',
     url: 'https://www.onevitiligo.com/living-with-vitiligo',
   },
 };

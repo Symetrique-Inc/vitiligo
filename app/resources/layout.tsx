@@ -1,16 +1,16 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Vitiligo Resources, Helplines & Support Organisations',
+  title: 'Vitiligo Support & Mental Health Resources',
   description:
-    'Verified vitiligo patient support groups, dermatology associations, mental health helplines, and practical guidance.',
+    'Find practical guidance for living with vitiligo, mental health support resources and tips for choosing a dermatologist.',
   alternates: {
     canonical: 'https://www.onevitiligo.com/resources',
   },
   openGraph: {
-    title: 'Vitiligo Resources, Helplines & Support Organisations | OneVitiligo',
+    title: 'Vitiligo Support & Mental Health Resources | OneVitiligo',
     description:
-      'Verified vitiligo patient support groups, dermatology associations, mental health helplines, and practical guidance.',
+      'Find practical guidance for living with vitiligo, mental health support resources and tips for choosing a dermatologist.',
     url: 'https://www.onevitiligo.com/resources',
   },
 };

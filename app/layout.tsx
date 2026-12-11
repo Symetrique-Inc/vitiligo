@@ -25,15 +25,15 @@ const caveat = Caveat({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.onevitiligo.com'),
+  verification: {
+    google: '4tylO3T9LJE9qyRU2_40PAlq7HmBkO50QjCilomH_qg',
+  },
   title: {
     default: "Vitiligo Information & Support | OneVitiligo",
     template: "%s | OneVitiligo",
   },
   description: "Trusted, plain-language vitiligo information, real experiences and practical support for every stage — for you, your child or someone you love.",
   authors: [{ name: "OneVitiligo Medical Advisory Board" }],
-  alternates: {
-    canonical: 'https://www.onevitiligo.com',
-  },
   openGraph: {
     title: "Vitiligo Information & Support | OneVitiligo",
     description: "Trusted, plain-language vitiligo information, real experiences and practical support for every stage — for you, your child or someone you love.",

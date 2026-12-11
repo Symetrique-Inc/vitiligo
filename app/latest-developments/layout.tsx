@@ -1,16 +1,16 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Vitiligo Treatment News 2026: Opzelura, Rinvoq',
+  title: 'Latest Vitiligo Research & Treatment News',
   description:
-    'Evidence-checked updates on new vitiligo medicines, approvals by country and clinical trials, and what they mean for you.',
+    'Evidence-checked updates on vitiligo clinical trials, emerging treatment research, medicines and country-specific approvals, explained for patients.',
   alternates: {
     canonical: 'https://www.onevitiligo.com/latest-developments',
   },
   openGraph: {
-    title: 'Vitiligo Treatment News 2026: Opzelura, Rinvoq | OneVitiligo',
+    title: 'Latest Vitiligo Research & Treatment News | OneVitiligo',
     description:
-      'Evidence-checked updates on new vitiligo medicines, approvals by country and clinical trials, and what they mean for you.',
+      'Evidence-checked updates on vitiligo clinical trials, emerging treatment research, medicines and country-specific approvals, explained for patients.',
     url: 'https://www.onevitiligo.com/latest-developments',
   },
 };

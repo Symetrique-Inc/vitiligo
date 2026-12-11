@@ -2,16 +2,16 @@ import type { Metadata } from 'next';
 import { FAQ_ITEMS } from '@/data/faqData';
 
 export const metadata: Metadata = {
-  title: 'Vitiligo FAQs – Common Questions, Treatments & Answers',
+  title: 'Vitiligo FAQs: Treatment, Children & Pregnancy',
   description:
-    'Find clear, reliable answers to common questions about vitiligo, diagnosis, treatment options, repigmentation, daily care and living confidently with vitiligo.',
+    'Browse answers about vitiligo diagnosis, creams, phototherapy, diet, sunscreen, relationships, children, pregnancy and everyday care.',
   alternates: {
     canonical: 'https://www.onevitiligo.com/faqs',
   },
   openGraph: {
-    title: 'Vitiligo FAQs – Common Questions, Treatments & Answers | OneVitiligo',
+    title: 'Vitiligo FAQs: Treatment, Children & Pregnancy | OneVitiligo',
     description:
-      'Find clear, reliable answers to common questions about vitiligo, diagnosis, treatment options, repigmentation, daily care and living confidently with vitiligo.',
+      'Browse answers about vitiligo diagnosis, creams, phototherapy, diet, sunscreen, relationships, children, pregnancy and everyday care.',
     url: 'https://www.onevitiligo.com/faqs',
     siteName: 'OneVitiligo',
     images: [
@@ -25,9 +25,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Vitiligo FAQs – Common Questions, Treatments & Answers | OneVitiligo',
+    title: 'Vitiligo FAQs: Treatment, Children & Pregnancy | OneVitiligo',
     description:
-      'Find clear, reliable answers to common questions about vitiligo, diagnosis, treatment options, repigmentation, daily care and living confidently with vitiligo.',
+      'Browse answers about vitiligo diagnosis, creams, phototherapy, diet, sunscreen, relationships, children, pregnancy and everyday care.',
     images: ['/images/hero-panoramic.jpg'],
   },
 };

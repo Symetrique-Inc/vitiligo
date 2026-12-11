@@ -6,18 +6,19 @@ import { LandingFactBand } from '@/components/landing/LandingFactBand';
 import { LandingJourneyCards } from '@/components/landing/LandingJourneyCards';
 import { LandingSupportPanel } from '@/components/landing/LandingSupportPanel';
 import { LandingAbout } from '@/components/landing/LandingAbout';
+import { WebMcpTools } from '@/components/WebMcpTools';
 
 export const metadata: Metadata = {
-  title: 'Vitiligo Information & Support | OneVitiligo',
+  title: 'Vitiligo Information & Support in India',
   description:
-    'Trusted, plain-language vitiligo information, real experiences and practical support for every stage — for you, your child or someone you love.',
+    'Explore clear vitiligo patient education, treatment information and everyday support for people in India and beyond, for you, your child or someone you love.',
   alternates: {
     canonical: 'https://www.onevitiligo.com',
   },
   openGraph: {
-    title: 'Vitiligo Information & Support | OneVitiligo',
+    title: 'Vitiligo Information & Support in India | OneVitiligo',
     description:
-      'Trusted, plain-language vitiligo information, real experiences and practical support for every stage — for you, your child or someone you love.',
+      'Explore clear vitiligo patient education, treatment information and everyday support for people in India and beyond, for you, your child or someone you love.',
     url: 'https://www.onevitiligo.com',
     type: 'website',
     images: [
@@ -34,6 +35,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <div className="min-h-screen flex flex-col bg-pastel-mesh">
+      <WebMcpTools />
       {/* Existing Original Header (Untouched with all nav tabs, search, lang switcher, mobile menu) */}
       <Header />
 
