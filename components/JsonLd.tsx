@@ -23,6 +23,11 @@ export function JsonLd() {
         },
         'medicalSpecialty': ['Dermatology'],
         'publishingPrinciples': 'https://www.onevitiligo.com/editorial-policy',
+        'contactPoint': {
+          '@type': 'ContactPoint',
+          'contactType': 'General inquiries',
+          'url': 'https://www.onevitiligo.com/contact',
+        },
         'knowsAbout': [
           'Vitiligo',
           'Autoimmune depigmentation',
