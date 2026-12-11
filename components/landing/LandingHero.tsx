@@ -45,7 +45,7 @@ export const LandingHero: React.FC = () => {
             style={{ borderRadius: '48% 48% 8px 8px' }}
           >
             <Image
-              src="/images/home-hero.jpg"
+              src="/images/home-hero.webp"
               alt={tById('VTH-00739', 'Illustration of a diverse family and young people with vitiligo smiling and looking upward together')}
               fill
               priority
