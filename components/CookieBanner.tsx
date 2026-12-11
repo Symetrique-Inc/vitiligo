@@ -5,19 +5,40 @@ import Link from 'next/link';
 import { useLanguage } from '@/components/LanguageContext';
 
 export const CookieBanner: React.FC = () => {
-  const { tById, t } = useLanguage();
+  const { tById } = useLanguage();
   const [hasConsented, setHasConsented] = useState<boolean>(true); // default true to avoid flash before hydration
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [analyticsAllowed, setAnalyticsAllowed] = useState(false);
+
+  const saveChoice = (choice: 'all' | 'essential') => {
+    localStorage.setItem('vitiligo_hub_cookie_consent', choice);
+    window.dispatchEvent(
+      new CustomEvent('onevitiligo-cookie-consent', {
+        detail: { analytics: choice === 'all'|| 'essential' },
+      }),
+    );
+    setHasConsented(true);
+    setSettingsOpen(false);
+  };
 
   useEffect(() => {
     const consent = localStorage.getItem('vitiligo_hub_cookie_consent');
-    if (!consent) {
+    setAnalyticsAllowed(consent === 'all');
+    if (consent === 'settings') {
+      // Treat the old nonfunctional Settings choice as undecided and ask again.
+      localStorage.removeItem('vitiligo_hub_cookie_consent');
+      setHasConsented(false);
+    } else if (!consent) {
       setHasConsented(false);
     }
   }, []);
 
   const handleChoice = (choice: 'all' | 'essential' | 'settings') => {
-    localStorage.setItem('vitiligo_hub_cookie_consent', choice);
-    setHasConsented(true);
+    if (choice === 'settings') {
+      setSettingsOpen(true);
+      return;
+    }
+    saveChoice(choice);
   };
 
   if (hasConsented) return null;
@@ -52,12 +73,36 @@ export const CookieBanner: React.FC = () => {
           </button>
           <button
             onClick={() => handleChoice('settings')}
+            aria-expanded={settingsOpen}
             className="px-3.5 py-2 rounded-full text-xs font-medium text-[#5B6785] hover:text-[#0B1F6B] transition-colors"
           >
             {tById('VTH-01071', 'Settings')}
           </button>
         </div>
       </div>
+      {settingsOpen && (
+        <div className="max-w-[1440px] mx-auto mt-4 pt-4 border-t border-[#DDE5F5] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <label className="flex items-start gap-3 text-sm text-[#1E2A4A]">
+            <input
+              type="checkbox"
+              checked={analyticsAllowed}
+              onChange={(event) => setAnalyticsAllowed(event.target.checked)}
+              className="mt-1 accent-[#0B1F6B]"
+            />
+            <span>
+              <span className="font-semibold">Analytics cookies</span>
+              <span className="block text-xs text-[#5B6785]">Allow analytics to measure site usage and help us understand which pages are useful.</span>
+            </span>
+          </label>
+          <button
+            type="button"
+            onClick={() => saveChoice(analyticsAllowed ? 'all' : 'essential')}
+            className="self-end sm:self-auto px-4 py-2 rounded-full text-xs font-semibold bg-[#0B1F6B] text-white hover:bg-[#1D5FE0] transition-colors"
+          >
+            Save preferences
+          </button>
+        </div>
+      )}
     </div>
   );
 };

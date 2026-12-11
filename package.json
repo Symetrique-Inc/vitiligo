@@ -13,6 +13,7 @@
     "db:test": "node prisma/test-system.js"
   },
   "dependencies": {
+    "@next/third-parties": "^16.5.1",
     "@prisma/client": "^5.22.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@tailwindcss/turbopack": "^4",

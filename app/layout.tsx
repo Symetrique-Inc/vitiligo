@@ -4,6 +4,7 @@ import "./globals.css";
 import { LanguageProvider } from "@/components/LanguageContext";
 import { CookieBanner } from "@/components/CookieBanner";
 import { JsonLd } from "@/components/JsonLd";
+import { GoogleTagManager } from "@/components/GoogleTagManager";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -92,6 +93,7 @@ export default function RootLayout({
         </a>
         <LanguageProvider>
           <JsonLd />
+          <GoogleTagManager />
           <div id="main-content" className="flex-1 flex flex-col">
             {children}
           </div>
