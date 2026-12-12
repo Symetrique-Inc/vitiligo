@@ -412,7 +412,7 @@ export const resourcesContent = {
       },
     ],
     cta: 'Find a Doctor',
-    ctaLink: '/find-a-doctor',
+    ctaLink: '/resources',
   },
 };
 

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { LandingHero } from '@/components/landing/LandingHero';
@@ -8,29 +9,13 @@ import { LandingSupportPanel } from '@/components/landing/LandingSupportPanel';
 import { LandingAbout } from '@/components/landing/LandingAbout';
 import { WebMcpTools } from '@/components/WebMcpTools';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Vitiligo Information & Support in India',
   description:
     'Explore clear vitiligo patient education, treatment information and everyday support for people in India and beyond, for you, your child or someone you love.',
-  alternates: {
-    canonical: 'https://www.onevitiligo.com',
-  },
-  openGraph: {
-    title: 'Vitiligo Information & Support in India | OneVitiligo',
-    description:
-      'Explore clear vitiligo patient education, treatment information and everyday support for people in India and beyond, for you, your child or someone you love.',
-    url: 'https://www.onevitiligo.com',
-    type: 'website',
-    images: [
-      {
-        url: '/images/hero-panoramic.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'OneVitiligo - Living with vitiligo community',
-      },
-    ],
-  },
-};
+  path: '/',
+  image: { url: '/images/hero-panoramic.jpg', width: 1200, height: 630, alt: 'OneVitiligo - Living with vitiligo community' },
+});
 
 export default function HomePage() {
   return (

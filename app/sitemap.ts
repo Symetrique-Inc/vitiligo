@@ -1,43 +1,63 @@
 import { MetadataRoute } from 'next';
+import { execFileSync } from 'child_process';
+import { SITE_URL } from '@/lib/seo';
+
+/**
+ * Each public route and the source files its content comes from.
+ * lastModified is the date of the latest git commit touching those files,
+ * so it changes only when the page content really changes. If git history
+ * is unavailable at build time (e.g. the Docker build excludes .git),
+ * lastModified is omitted: Google prefers no date over an inaccurate one.
+ *
+ * Add new public pages here.
+ */
+const ROUTES: Array<{ path: string; sources: string[] }> = [
+  { path: '/', sources: ['app/page.tsx', 'components/landing'] },
+  { path: '/understand-vitiligo', sources: ['app/understand-vitiligo/page.tsx', 'app/understand-vitiligo/layout.tsx', 'components/guide/GuidePigmentDiagram.tsx'] },
+  { path: '/understand-vitiligo/biology', sources: ['app/understand-vitiligo/biology', 'components/BiologyInfographic.tsx'] },
+  { path: '/understand-vitiligo/stigma-and-misconceptions', sources: ['app/understand-vitiligo/stigma-and-misconceptions', 'components/StigmaCarousel.tsx'] },
+  { path: '/treatment-and-care', sources: ['app/treatment-and-care'] },
+  { path: '/latest-developments', sources: ['app/latest-developments'] },
+  { path: '/living-with-vitiligo', sources: ['app/living-with-vitiligo'] },
+  { path: '/journey-noticed', sources: ['app/journey-noticed', 'components/guide/journeyData.ts'] },
+  { path: '/journey-changing', sources: ['app/journey-changing', 'components/guide/journeyData.ts'] },
+  { path: '/journey-steady', sources: ['app/journey-steady', 'components/guide/journeyData.ts'] },
+  { path: '/journey-long-journey', sources: ['app/journey-long-journey', 'components/guide/journeyData.ts'] },
+  { path: '/journey-for-my-child', sources: ['app/journey-for-my-child', 'components/guide/journeyData.ts'] },
+  { path: '/journey-for-loved-ones', sources: ['app/journey-for-loved-ones', 'components/guide/journeyData.ts'] },
+  { path: '/about', sources: ['app/about'] },
+  { path: '/medical-advisory-board', sources: ['app/medical-advisory-board'] },
+  { path: '/editorial-policy', sources: ['app/editorial-policy'] },
+  { path: '/resources', sources: ['app/resources', 'content/siteContent.ts'] },
+  { path: '/faqs', sources: ['app/faqs', 'components/faq', 'data/faqData.ts'] },
+  { path: '/expert-insights', sources: ['app/expert-insights', 'content/siteContent.ts', 'components/AskExpertForm.tsx'] },
+  { path: '/share', sources: ['app/share'] },
+  { path: '/contact', sources: ['app/contact'] },
+  { path: '/privacy', sources: ['app/privacy'] },
+  { path: '/terms', sources: ['app/terms'] },
+];
+
+function lastCommitDate(sources: string[]): Date | undefined {
+  try {
+    const out = execFileSync('git', ['log', '-1', '--format=%cI', '--', ...sources], {
+      cwd: process.cwd(),
+      stdio: ['ignore', 'pipe', 'ignore'],
+      timeout: 5000,
+    })
+      .toString()
+      .trim();
+    return out ? new Date(out) : undefined;
+  } catch {
+    return undefined;
+  }
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://www.onevitiligo.com';
-
-  const routes: Array<{
-    path: string;
-    lastmod: Date;
-    changeFrequency: 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never';
-    priority: number;
-  }> = [
-    { path: '', lastmod: new Date('2026-11-26'), changeFrequency: 'daily', priority: 1.0 },
-    { path: '/understand-vitiligo', lastmod: new Date('2026-11-25'), changeFrequency: 'weekly', priority: 0.9 },
-    { path: '/understand/biology', lastmod: new Date('2026-12-11'), changeFrequency: 'monthly', priority: 0.75 },
-    { path: '/understand-vitiligo/stigma-and-misconceptions', lastmod: new Date('2026-11-20'), changeFrequency: 'monthly', priority: 0.8 },
-    { path: '/treatment-and-care', lastmod: new Date('2026-11-26'), changeFrequency: 'weekly', priority: 0.95 },
-    { path: '/latest-developments', lastmod: new Date('2026-11-26'), changeFrequency: 'weekly', priority: 0.95 },
-    { path: '/living-with-vitiligo', lastmod: new Date('2026-11-22'), changeFrequency: 'weekly', priority: 0.9 },
-    { path: '/journey-noticed', lastmod: new Date('2026-11-24'), changeFrequency: 'monthly', priority: 0.85 },
-    { path: '/journey-changing', lastmod: new Date('2026-11-24'), changeFrequency: 'monthly', priority: 0.85 },
-    { path: '/journey-steady', lastmod: new Date('2026-11-24'), changeFrequency: 'monthly', priority: 0.85 },
-    { path: '/journey-long-journey', lastmod: new Date('2026-11-24'), changeFrequency: 'monthly', priority: 0.85 },
-    { path: '/journey-for-my-child', lastmod: new Date('2026-11-24'), changeFrequency: 'monthly', priority: 0.85 },
-    { path: '/journey-for-loved-ones', lastmod: new Date('2026-11-24'), changeFrequency: 'monthly', priority: 0.85 },
-    { path: '/about', lastmod: new Date('2026-11-26'), changeFrequency: 'monthly', priority: 0.75 },
-    { path: '/medical-advisory-board', lastmod: new Date('2026-11-26'), changeFrequency: 'monthly', priority: 0.75 },
-    { path: '/editorial-policy', lastmod: new Date('2026-11-26'), changeFrequency: 'monthly', priority: 0.7 },
-    { path: '/resources', lastmod: new Date('2026-11-23'), changeFrequency: 'monthly', priority: 0.8 },
-    { path: '/faqs', lastmod: new Date('2026-11-30'), changeFrequency: 'weekly', priority: 0.9 },
-    { path: '/expert-insights', lastmod: new Date('2026-11-20'), changeFrequency: 'monthly', priority: 0.75 },
-    { path: '/share', lastmod: new Date('2026-11-18'), changeFrequency: 'monthly', priority: 0.7 },
-    { path: '/contact', lastmod: new Date('2026-11-15'), changeFrequency: 'monthly', priority: 0.6 },
-    { path: '/privacy', lastmod: new Date('2026-11-10'), changeFrequency: 'yearly', priority: 0.5 },
-    { path: '/terms', lastmod: new Date('2026-11-10'), changeFrequency: 'yearly', priority: 0.5 },
-  ];
-
-  return routes.map((r) => ({
-    url: `${baseUrl}${r.path}`,
-    lastModified: r.lastmod,
-    changeFrequency: r.changeFrequency,
-    priority: r.priority,
-  }));
+  return ROUTES.map(({ path, sources }) => {
+    const lastModified = lastCommitDate(sources);
+    return {
+      url: path === '/' ? SITE_URL : `${SITE_URL}${path}`,
+      ...(lastModified ? { lastModified } : {}),
+    };
+  });
 }

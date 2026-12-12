@@ -1,19 +1,12 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'What Is Vitiligo? Causes, Types & Diagnosis',
   description:
     'Learn about vitiligo causes, symptoms, autoimmune and thyroid connections, diagnosis, and segmental vs non-segmental types in this patient education guide.',
-  alternates: {
-    canonical: 'https://www.onevitiligo.com/understand-vitiligo',
-  },
-  openGraph: {
-    title: 'What Is Vitiligo? Causes, Types & Diagnosis | OneVitiligo',
-    description:
-      'Learn about vitiligo causes, symptoms, autoimmune and thyroid connections, diagnosis, and segmental vs non-segmental types in this patient education guide.',
-    url: 'https://www.onevitiligo.com/understand-vitiligo',
-  },
-};
+  path: '/understand-vitiligo',
+});
 
 export default function UnderstandVitiligoLayout({
   children,

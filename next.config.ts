@@ -24,6 +24,28 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   async redirects() {
     return [
+      // Canonical host: send bare-domain requests to www (keeps path and query)
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'onevitiligo.com' }],
+        destination: 'https://www.onevitiligo.com/:path*',
+        permanent: true,
+      },
+      {
+        source: '/faq',
+        destination: '/faqs',
+        permanent: true,
+      },
+      {
+        source: '/find-a-doctor',
+        destination: '/resources',
+        permanent: true,
+      },
+      {
+        source: '/understand/biology',
+        destination: '/understand-vitiligo/biology',
+        permanent: true,
+      },
       {
         source: '/understand',
         destination: '/understand-vitiligo',

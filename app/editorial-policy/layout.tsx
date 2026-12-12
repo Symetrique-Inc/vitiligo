@@ -1,19 +1,12 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Editorial Policy & Medical Sourcing Standards',
   description:
     'Learn how OneVitiligo produces, verifies, and fact-checks healthcare information. Read our medical review standards, conflict of interest policy, and citation guidelines.',
-  alternates: {
-    canonical: 'https://www.onevitiligo.com/editorial-policy',
-  },
-  openGraph: {
-    title: 'Editorial Policy & Medical Sourcing Standards | OneVitiligo',
-    description:
-      'Learn how OneVitiligo produces, verifies, and fact-checks healthcare information. Read our medical review standards, conflict of interest policy, and citation guidelines.',
-    url: 'https://www.onevitiligo.com/editorial-policy',
-  },
-};
+  path: '/editorial-policy',
+});
 
 export default function EditorialPolicyLayout({
   children,

@@ -26,7 +26,7 @@ type ModelContext = {
 
 const SITE_PAGES: SitePage[] = [
   { title: 'Understand vitiligo', url: '/understand-vitiligo', topics: ['understand', 'causes', 'symptoms', 'types', 'biology'] },
-  { title: 'How melanocytes work', url: '/understand/biology', topics: ['melanocytes', 'biology', 'pigment'] },
+  { title: 'How melanocytes work', url: '/understand-vitiligo/biology', topics: ['melanocytes', 'biology', 'pigment'] },
   { title: 'Treatment and care', url: '/treatment-and-care', topics: ['treatment', 'care', 'phototherapy', 'creams'] },
   { title: 'Living with vitiligo', url: '/living-with-vitiligo', topics: ['living', 'daily life', 'wellbeing', 'sun care'] },
   { title: 'Frequently asked questions', url: '/faqs', topics: ['faq', 'questions', 'answers'] },

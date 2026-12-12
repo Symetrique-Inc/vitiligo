@@ -689,7 +689,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     ],
     relatedLinks: [
       { label: 'Living Confidently with Vitiligo', href: '/living-with-vitiligo' },
-      { label: 'Real Patient Journeys', href: '/patient-journeys' },
+      { label: 'Real Patient Journeys', href: '/expert-insights' },
     ],
     keywords: ['stopping treatment', 'giving up treatment', 'acceptance', 'living with vitiligo', 'valid choice'],
   },
