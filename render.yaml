@@ -1,0 +1,25 @@
+# Render Blueprint: the OneVitiligo assistant (Python, in assistant/).
+# The Next.js site itself stays on Hostinger. Secrets are entered in Render's dashboard, never here.
+services:
+  - type: web
+    name: onevitiligo-assistant
+    runtime: docker
+    rootDir: assistant
+    dockerfilePath: ./Dockerfile
+    region: singapore          # closest Render region to India
+    plan: free                 # "starter" (paid) avoids the 30-50 s wake-up after idle time
+    healthCheckPath: /health
+    autoDeployTrigger: commit  # redeploy on every push to the connected branch...
+    buildFilter:
+      paths:
+        - assistant/**         # ...but only when something in assistant/ changed
+      ignoredPaths:
+        - assistant/tests/**
+        - assistant/README.md
+    envVars:
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: GEMINI_API_KEY
+        sync: false            # paste your Gemini key in the dashboard
+      - key: ASSISTANT_SHARED_SECRET
+        generateValue: true    # random; copy it into Hostinger's environment variables
