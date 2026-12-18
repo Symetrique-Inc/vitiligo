@@ -10400,5 +10400,1043 @@
     "ta": "25 ஆண்டுகளாக குழந்தை மருத்துவ செவிலியராக பணியாற்றிய கிரேஸுக்கு, 40களில் கைகள் மற்றும் முகத்தில் விட்டிலிகோ ஏற்பட்டது. பயப்படும் இளம் நோயாளிகளை அமைதிப்படுத்தும் ஒரு உரையாடல் தொடக்கமாக அவர் அதை மாற்றினார்.",
     "te": "25 సంవత్సరాలు పీడియాట్రిక్ నర్సుగా పనిచేసిన గ్రేస్, తన 40లలో చేతులు మరియు ముఖంపై బొల్లిని ఎదుర్కొన్నారు. ఆమె భయపడే చిన్న రోగులను ప్రశాంతపరిచే సంభాషణగా దీనిని మార్చుకున్నారు.",
     "kn": "25 ವರ್ಷಗಳ ಕಾಲ ಶಿಶುವೈದ್ಯಕೀಯ ದಾದಿಯಾಗಿದ್ದ ಗ್ರೇಸ್, ತಮ್ಮ 40 ರ ದಶಕದಲ್ಲಿ ಕೈ ಮತ್ತು ಮುಖದ ಮೇಲೆ ವಿಟಲಿಗೋವನ್ನು ಹೊಂದಿದರು. ಭಯಭೀತರಾದ ಯುವ ರೋಗಿಗಳನ್ನು ಶಾಂತಗೊಳಿಸುವ ಸಂಭಾಷಣೆಯನ್ನಾಗಿ ಅವರು ಅದನ್ನು ಬದಲಾಯಿಸಿದರು."
+  },
+  "Stopped.": {
+    "hi": "रोक दिया गया।"
+  },
+  "The assistant took too long to answer. Please try again.": {
+    "hi": "सहायक को जवाब देने में बहुत समय लगा। कृपया फिर से कोशिश करें।"
+  },
+  "Could not reach the assistant. Check your connection and try again.": {
+    "hi": "सहायक से संपर्क नहीं हो सका। अपना इंटरनेट कनेक्शन जांचें और फिर से कोशिश करें।"
+  },
+  "Ask a question about vitiligo": {
+    "hi": "विटिलिगो के बारे में सवाल पूछें"
+  },
+  "Ask a question about vitiligo…": {
+    "hi": "विटिलिगो के बारे में सवाल पूछें…"
+  },
+  "Stop answering": {
+    "hi": "जवाब रोकें"
+  },
+  "You can send again in": {
+    "hi": "आप फिर से भेज सकते हैं"
+  },
+  "Send question": {
+    "hi": "सवाल भेजें"
+  },
+  "New conversation": {
+    "hi": "नई बातचीत"
+  },
+  "History": {
+    "hi": "इतिहास"
+  },
+  "Your conversations are saved only on this device.": {
+    "hi": "आपकी बातचीत केवल इसी डिवाइस पर सहेजी जाती है।"
+  },
+  "Delete conversation": {
+    "hi": "बातचीत हटाएं"
+  },
+  "Clear history": {
+    "hi": "इतिहास साफ़ करें"
+  },
+  "Helpful pages": {
+    "hi": "उपयोगी पेज"
+  },
+  "Conversation history": {
+    "hi": "बातचीत का इतिहास"
+  },
+  "New": {
+    "hi": "नई"
+  },
+  "Ask OneVitiligo": {
+    "hi": "OneVitiligo से पूछें"
+  },
+  "Questions about vitiligo, treatment or daily life? Get clear answers based on OneVitiligo’s guides.": {
+    "hi": "विटिलिगो, इलाज या रोज़मर्रा की ज़िंदगी के बारे में सवाल हैं? OneVitiligo की गाइड के आधार पर साफ़ जवाब पाएं।"
+  },
+  "Answers are based on OneVitiligo’s guides and cited sources": {
+    "hi": "जवाब OneVitiligo की गाइड और दिए गए स्रोतों पर आधारित हैं"
+  },
+  "Thinking": {
+    "hi": "सोच रहा है"
+  },
+  "Try again in": {
+    "hi": "फिर से कोशिश करें"
+  },
+  "Try again": {
+    "hi": "फिर से कोशिश करें"
+  },
+  "OneVitiligo AI gives general information, not medical advice. Always talk to a dermatologist about your own skin.": {
+    "hi": "OneVitiligo AI सामान्य जानकारी देता है, चिकित्सा सलाह नहीं। अपनी त्वचा के बारे में हमेशा किसी त्वचा विशेषज्ञ से बात करें।"
+  },
+  "Treatment options": {
+    "hi": "इलाज के विकल्प"
+  },
+  "Vitiligo in children": {
+    "hi": "बच्चों में विटिलिगो"
+  },
+  "Is it contagious?": {
+    "hi": "क्या यह छूत से फैलता है?"
+  },
+  "Browse all FAQs": {
+    "hi": "सभी सवाल-जवाब देखें"
+  },
+  "Treatment & care": {
+    "hi": "उपचार एवं देखभाल"
+  },
+  "Medical advisory board": {
+    "hi": "चिकित्सा सलाहकार बोर्ड"
+  },
+  "How we review content": {
+    "hi": "हम सामग्री की समीक्षा कैसे करते हैं"
+  },
+  "Editorial Policy": {
+    "hi": "संपादकीय नीति"
+  },
+  "Ruxolitinib cream in India": {
+    "hi": "भारत में रक्सोलिटिनिब क्रीम"
+  },
+  "Ruxolitinib cream is not yet approved in India. India’s drug regulator (CDSCO) has allowed Indian companies, including Sun Pharma and Intas, to run Phase 3 trials of ruxolitinib 1.5% cream for non-segmental vitiligo in people aged 12 and over. We will update this page when results or approvals are announced.": {
+    "hi": "रक्सोलिटिनिब क्रीम को अभी भारत में मंज़ूरी नहीं मिली है। भारत के दवा नियामक (CDSCO) ने सन फार्मा और इंटास सहित भारतीय कंपनियों को 12 साल और उससे अधिक उम्र के लोगों में नॉन-सेगमेंटल विटिलिगो के लिए रक्सोलिटिनिब 1.5% क्रीम के फेज़ 3 ट्रायल करने की अनुमति दी है। नतीजे या मंज़ूरी घोषित होने पर हम यह पेज अपडेट करेंगे।"
+  },
+  "Latest results": {
+    "hi": "नवीनतम नतीजे"
+  },
+  "Upadacitinib tablets were approved for non-segmental vitiligo in the European Union in July 2026, for people aged 12 and over who need treatment by mouth. Longer-term data presented in October 2026 showed colour continuing to return up to 76 weeks, and better results when combined with light treatment. It is not approved for vitiligo in India.": {
+    "hi": "उपाडासिटिनिब गोलियों को जुलाई 2026 में यूरोपीय संघ में नॉन-सेगमेंटल विटिलिगो के लिए मंज़ूरी मिली, 12 साल और उससे अधिक उम्र के उन लोगों के लिए जिन्हें मुंह से ली जाने वाली दवा की ज़रूरत है। अक्टूबर 2026 में पेश किए गए लंबे समय के आंकड़ों में 76 हफ़्तों तक रंग लौटता रहा, और लाइट थेरेपी के साथ लेने पर नतीजे बेहतर रहे। भारत में इसे विटिलिगो के लिए मंज़ूरी नहीं मिली है।"
+  },
+  "Other medicines in development": {
+    "hi": "विकास के चरण में अन्य दवाएं"
+  },
+  "Ritlecitinib tablets:": {
+    "hi": "रिटलेसिटिनिब गोलियां:"
+  },
+  "shown positive Phase 3 results in 2026, not yet approved.": {
+    "hi": "2026 में फेज़ 3 के सकारात्मक नतीजे आए, अभी मंज़ूरी नहीं मिली।"
+  },
+  "Povorcitinib tablets:": {
+    "hi": "पोवोर्सिटिनिब गोलियां:"
+  },
+  "Note: \"Positive results\" means the clinical trial met its research goals, not that the medicine is currently approved or available for prescribing.": {
+    "hi": "ध्यान दें: \"सकारात्मक नतीजे\" का मतलब है कि क्लिनिकल ट्रायल ने अपने शोध लक्ष्य पूरे किए, यह नहीं कि दवा अभी मंज़ूर है या डॉक्टर इसे लिख सकते हैं।"
+  },
+  "Latest vitiligo treatment news": {
+    "hi": "विटिलिगो के इलाज की ताज़ा ख़बरें"
+  },
+  "Food and diet": {
+    "hi": "खान-पान"
+  },
+  "You do not need a special diet for vitiligo. No food or food combination has been shown to cause, worsen or cure it, including fish with milk, curd, sour food, lemons or amla. Eat a balanced diet with fruits, vegetables, grains and protein. Take vitamin or mineral supplements only if a doctor finds you are low in them.": {
+    "hi": "विटिलिगो के लिए किसी ख़ास डाइट की ज़रूरत नहीं है। ऐसा कोई भोजन या भोजन का मेल नहीं मिला है जो इसे पैदा करे, बढ़ाए या ठीक करे, जिसमें दूध के साथ मछली, दही, खट्टा खाना, नींबू या आंवला भी शामिल हैं। फल, सब्ज़ियां, अनाज और प्रोटीन वाला संतुलित आहार लें। विटामिन या मिनरल सप्लीमेंट तभी लें जब डॉक्टर जांच में इनकी कमी पाएं।"
+  },
+  "Covering patches with makeup (camouflage)": {
+    "hi": "मेकअप से दाग ढकना (कैमोफ़्लाज)"
+  },
+  "Camouflage is a choice, not \"giving up\", and you can use it during treatment.": {
+    "hi": "कैमोफ़्लाज एक विकल्प है, \"हार मानना\" नहीं, और आप इसे इलाज के दौरान भी इस्तेमाल कर सकते हैं।"
+  },
+  "Skin camouflage creams are thicker and longer-lasting than normal makeup.": {
+    "hi": "स्किन कैमोफ़्लाज क्रीम सामान्य मेकअप से गाढ़ी होती हैं और ज़्यादा देर टिकती हैं।"
+  },
+  "Match the shade on a patch in daylight. Apply thin layers and pat the edges to blend.": {
+    "hi": "दिन की रोशनी में दाग पर शेड मिलाएं। पतली परतें लगाएं और किनारों को हल्के से थपथपाकर मिलाएं।"
+  },
+  "Set with a little loose powder so it lasts and resists water.": {
+    "hi": "थोड़े से लूज़ पाउडर से सेट करें ताकि यह ज़्यादा देर टिके और पानी से न छूटे।"
+  },
+  "Self-tanning products (DHA-based) give colour that lasts a few days and can suit hands and legs.": {
+    "hi": "सेल्फ़-टैनिंग प्रोडक्ट (DHA वाले) कुछ दिनों तक रहने वाला रंग देते हैं और हाथों व पैरों के लिए ठीक रह सकते हैं।"
+  },
+  "A trained camouflage adviser or dermatology nurse can help you find your shade.": {
+    "hi": "प्रशिक्षित कैमोफ़्लाज सलाहकार या त्वचा रोग नर्स आपका सही शेड ढूंढने में मदद कर सकते हैं।"
+  },
+  "Protecting your skin from rubbing and injury": {
+    "hi": "त्वचा को रगड़ और चोट से बचाना"
+  },
+  "In some people, friction and injury can trigger new patches (the Koebner effect). Choose looser waistbands and straps, rotate where you wear bangles or a watch, try a different bindi adhesive if patches appear there, and avoid scratching. For hair dye, do a patch test 48 hours before, consider gentler or PPD-free dyes, and keep dye off the skin.": {
+    "hi": "कुछ लोगों में रगड़ और चोट से नए दाग बन सकते हैं (इसे कोबनर प्रभाव कहते हैं)। ढीले कमरबंद और स्ट्रैप चुनें, चूड़ियां या घड़ी पहनने की जगह बदलते रहें, अगर बिंदी की जगह दाग दिखें तो दूसरा चिपकने वाला पदार्थ आज़माएं, और खुजलाने से बचें। बालों की डाई के लिए 48 घंटे पहले पैच टेस्ट करें, हल्की या PPD-मुक्त डाई पर विचार करें, और डाई को त्वचा पर न लगने दें।"
+  },
+  "Sport, swimming and travel": {
+    "hi": "खेल, तैराकी और यात्रा"
+  },
+  "You can enjoy all sports, yoga, swimming and travel. Sweat and pool water do not harm vitiligo. Apply sunscreen before outdoor activity and reapply after swimming or sweating. If you use a prescription cream, apply it after you shower.": {
+    "hi": "आप सभी खेल, योग, तैराकी और यात्रा का आनंद ले सकते हैं। पसीना और स्विमिंग पूल का पानी विटिलिगो को नुकसान नहीं पहुंचाते। बाहर जाने से पहले सनस्क्रीन लगाएं और तैरने या पसीना आने के बाद दोबारा लगाएं। अगर आप डॉक्टर की लिखी क्रीम इस्तेमाल करते हैं, तो उसे नहाने के बाद लगाएं।"
+  },
+  "Relationships and marriage": {
+    "hi": "रिश्ते और शादी"
+  },
+  "Stigma around vitiligo still affects many people, especially around marriage. These facts can help in family conversations: vitiligo is not contagious, it does not affect fertility or the health of children, and it does not shorten life. Many people find it easier to share reliable information early and calmly. Counselling can help couples and families talk it through.": {
+    "hi": "विटिलिगो को लेकर सामाजिक कलंक अब भी कई लोगों को प्रभावित करता है, ख़ासकर शादी के मामले में। ये तथ्य परिवार की बातचीत में मदद कर सकते हैं: विटिलिगो छूत से नहीं फैलता, यह प्रजनन क्षमता या बच्चों के स्वास्थ्य को प्रभावित नहीं करता, और यह उम्र कम नहीं करता। कई लोगों को भरोसेमंद जानकारी जल्दी और शांति से साझा करना आसान लगता है। काउंसलिंग से दंपतियों और परिवारों को इस पर बात करने में मदद मिल सकती है।"
+  },
+  "Looking after your mind": {
+    "hi": "अपने मन का ख़याल रखना"
+  },
+  "Feeling sad, anxious, embarrassed or angry about vitiligo is common. If comments hurt, a short calm reply can help, such as: \"It’s a skin condition called vitiligo. It isn’t contagious.\"": {
+    "hi": "विटिलिगो को लेकर उदास, चिंतित, शर्मिंदा या गुस्सा महसूस करना आम है। अगर किसी की बातें चुभें, तो एक छोटा, शांत जवाब मदद कर सकता है, जैसे: \"यह विटिलिगो नाम की एक त्वचा की स्थिति है। यह छूत से नहीं फैलती।\""
+  },
+  "Talk to your doctor if you avoid going out, feel low most days, or lose interest in things you enjoy. Talking therapy, especially cognitive behavioural therapy (CBT), is known to help people with vitiligo.": {
+    "hi": "अगर आप बाहर जाने से बचते हैं, ज़्यादातर दिन उदास रहते हैं, या अपनी पसंद की चीज़ों में रुचि खो देते हैं, तो अपने डॉक्टर से बात करें। टॉकिंग थेरेपी, ख़ासकर कॉग्निटिव बिहेवियरल थेरेपी (CBT), विटिलिगो वाले लोगों की मदद के लिए जानी जाती है।"
+  },
+  "03 · Daily life scenarios.": {
+    "hi": "03 · रोज़मर्रा की स्थितियां।"
+  },
+  "04 · Choose the support that is useful to you.": {
+    "hi": "04 · वह सहायता चुनें जो आपके लिए उपयोगी हो।"
+  },
+  "05 · Build a care routine around your priorities.": {
+    "hi": "05 · अपनी प्राथमिकताओं के अनुसार देखभाल की दिनचर्या बनाएं।"
+  },
+  "Living with vitiligo: daily life, sun care and camouflage": {
+    "hi": "विटिलिगो के साथ जीना: रोज़मर्रा की ज़िंदगी, धूप से बचाव और कैमोफ़्लाज"
+  },
+  "Daily life scenarios.": {
+    "hi": "रोज़मर्रा की स्थितियां।"
+  },
+  "How to support someone with vitiligo": {
+    "hi": "विटिलिगो वाले किसी व्यक्ति का साथ कैसे दें"
+  },
+  "Vitiligo in children: a guide for parents": {
+    "hi": "बच्चों में विटिलिगो: माता-पिता के लिए गाइड"
+  },
+  "Vitiligo support groups and mental health resources": {
+    "hi": "विटिलिगो सहायता समूह और मानसिक स्वास्थ्य संसाधन"
+  },
+  "Medical Advisory Board": {
+    "hi": "चिकित्सा सलाहकार बोर्ड"
+  },
+  "Full policy coming soon": {
+    "hi": "पूरी नीति जल्द आ रही है"
+  },
+  "How to use your cream": {
+    "hi": "अपनी क्रीम कैसे लगाएं"
+  },
+  "Follow your own prescription first. These general steps help most creams work well:": {
+    "hi": "सबसे पहले अपने डॉक्टर के पर्चे का पालन करें। ये सामान्य कदम ज़्यादातर क्रीमों को अच्छी तरह काम करने में मदद करते हैं:"
+  },
+  "Apply to clean, dry skin.": {
+    "hi": "साफ़ और सूखी त्वचा पर लगाएं।"
+  },
+  "Use a thin layer only on the white patches, plus a small margin around the edge.": {
+    "hi": "पतली परत केवल सफ़ेद दागों पर लगाएं, किनारे के आसपास थोड़ी जगह छोड़कर।"
+  },
+  "Rub in gently until it disappears. Wash your hands afterwards, unless you are treating your hands.": {
+    "hi": "धीरे-धीरे तब तक मलें जब तक क्रीम गायब न हो जाए। बाद में हाथ धो लें, जब तक कि आप हाथों का इलाज न कर रहे हों।"
+  },
+  "Try not to wash the area for a couple of hours.": {
+    "hi": "कुछ घंटों तक उस जगह को धोने से बचें।"
+  },
+  "Use it at the same times each day. Linking it to brushing your teeth helps you remember.": {
+    "hi": "इसे हर दिन एक ही समय पर लगाएं। इसे ब्रश करने के समय से जोड़ने पर याद रखना आसान होता है।"
+  },
+  "How much?": {
+    "hi": "कितनी मात्रा?"
+  },
+  "A thin layer is enough. More cream does not work faster and can cause side effects. A \"fingertip unit\" (cream squeezed along the top part of an adult’s index finger) covers about two adult palms.": {
+    "hi": "पतली परत काफ़ी है। ज़्यादा क्रीम जल्दी असर नहीं करती और इससे साइड इफ़ेक्ट हो सकते हैं। एक \"फ़िंगरटिप यूनिट\" (किसी वयस्क की तर्जनी उंगली के ऊपरी हिस्से पर निकाली गई क्रीम) लगभग दो वयस्क हथेलियों जितनी जगह पर लगती है।"
+  },
+  "Why \"one week on, one week off\"?": {
+    "hi": "\"एक हफ़्ता लगाएं, एक हफ़्ता छोड़ें\" क्यों?"
+  },
+  "Strong steroid creams can thin the skin if used every day for a long time. Doctors often use cycles, such as one week on and one week off, or alternating weeks with tacrolimus. Keep a calendar so you know which week you are on.": {
+    "hi": "तेज़ स्टेरॉयड क्रीम लंबे समय तक रोज़ लगाने से त्वचा पतली हो सकती है। डॉक्टर अक्सर चक्र में इस्तेमाल करवाते हैं, जैसे एक हफ़्ता लगाना और एक हफ़्ता छोड़ना, या टैक्रोलिमस के साथ हफ़्ते बदल-बदलकर। एक कैलेंडर रखें ताकि आपको पता रहे कि आप किस हफ़्ते में हैं।"
+  },
+  "Near the eyes, lips or genitals?": {
+    "hi": "आंखों, होंठों या जननांगों के पास?"
+  },
+  "These areas have thin skin. Use only the product and schedule your doctor gave for that area.": {
+    "hi": "इन जगहों पर त्वचा पतली होती है। केवल वही प्रोडक्ट और समय-सारणी इस्तेमाल करें जो आपके डॉक्टर ने उस जगह के लिए बताई है।"
+  },
+  "Vitiligo treatment takes months, not weeks.": {
+    "hi": "विटिलिगो के इलाज में हफ़्ते नहीं, महीने लगते हैं।"
+  },
+  "Why some areas respond faster.": {
+    "hi": "कुछ जगहें जल्दी असर क्यों दिखाती हैं।"
+  },
+  "Colour often returns from cells stored in hair roots. The face and neck have many fine hairs, so they usually respond best. The hands, fingers, feet, lips and areas over bones have few hairs and are used all day, so they respond more slowly and less completely. It is normal for your face to improve before your hands.": {
+    "hi": "रंग अक्सर बालों की जड़ों में जमा कोशिकाओं से लौटता है। चेहरे और गर्दन पर कई बारीक बाल होते हैं, इसलिए वे आमतौर पर सबसे अच्छा असर दिखाते हैं। हाथों, उंगलियों, पैरों, होंठों और हड्डियों के ऊपर की जगहों पर कम बाल होते हैं और उनका पूरे दिन इस्तेमाल होता है, इसलिए वे धीरे और कम असर दिखाते हैं। चेहरे में हाथों से पहले सुधार होना सामान्य है।"
+  },
+  "Keep monthly photos in the same light and position. They show small changes you might otherwise miss.": {
+    "hi": "हर महीने एक जैसी रोशनी और एक जैसी स्थिति में फ़ोटो लें। उनमें छोटे बदलाव दिखते हैं जो वरना छूट सकते हैं।"
+  },
+  "Do not stop, start or change prescription doses yourself. Ask your treating clinic first.": {
+    "hi": "डॉक्टर की लिखी दवा की खुराक खुद बंद, शुरू या बदलें नहीं। पहले अपने इलाज करने वाले क्लिनिक से पूछें।"
+  },
+  "07 · How long until I see results?": {
+    "hi": "07 · नतीजे दिखने में कितना समय लगेगा?"
+  },
+  "08 · What happens after a response?": {
+    "hi": "08 · असर दिखने के बाद क्या होता है?"
+  },
+  "09 · Check eligibility, access and cost separately.": {
+    "hi": "09 · पात्रता, उपलब्धता और ख़र्च अलग से जांचें।"
+  },
+  "10 · Common side effects and what to do.": {
+    "hi": "10 · आम साइड इफ़ेक्ट और क्या करें।"
+  },
+  "Vitiligo treatment options": {
+    "hi": "विटिलिगो के इलाज के विकल्प"
+  },
+  "How long until I see results?": {
+    "hi": "नतीजे दिखने में कितना समय लगेगा?"
+  },
+  "Common side effects and what to do.": {
+    "hi": "आम साइड इफ़ेक्ट और क्या करें।"
+  },
+  "Latest vitiligo treatment news (ruxolitinib, JAK inhibitors)": {
+    "hi": "विटिलिगो के इलाज की ताज़ा ख़बरें (रक्सोलिटिनिब, JAK इनहिबिटर)"
+  },
+  "Vitiligo treatment in children": {
+    "hi": "बच्चों में विटिलिगो का इलाज"
+  },
+  "Vitiligo cure myths and facts": {
+    "hi": "विटिलिगो के इलाज से जुड़े मिथक और तथ्य"
+  },
+  "Vitiligo is a condition in which the skin loses its natural colour in certain areas, resulting in white or lighter patches. It happens when the cells responsible for producing skin pigment (melanocytes) stop functioning or are destroyed.": {
+    "hi": "विटिलिगो एक ऐसी स्थिति है जिसमें त्वचा के कुछ हिस्से अपना प्राकृतिक रंग खो देते हैं, जिससे सफ़ेद या हल्के रंग के दाग बन जाते हैं। ऐसा तब होता है जब त्वचा का रंग (पिगमेंट) बनाने वाली कोशिकाएं (मेलानोसाइट्स) काम करना बंद कर देती हैं या नष्ट हो जाती हैं।"
+  },
+  "People with vitiligo have a higher chance of other conditions where the immune system acts against the body. The most common is thyroid disease. Less common ones include type 1 diabetes, alopecia areata (patchy hair loss) and some types of anaemia.": {
+    "hi": "विटिलिगो वाले लोगों में उन अन्य स्थितियों की संभावना ज़्यादा होती है जिनमें प्रतिरक्षा प्रणाली शरीर के ख़िलाफ़ काम करती है। सबसे आम थायरॉइड की बीमारी है। कम आम स्थितियों में टाइप 1 डायबिटीज़, एलोपेसिया एरियाटा (जगह-जगह से बाल झड़ना) और कुछ तरह का एनीमिया शामिल हैं।"
+  },
+  "This is why many dermatologists suggest a thyroid blood test, even if you feel well. Tell your doctor if you notice tiredness, weight changes without reason, or feeling unusually hot or cold. Vitiligo itself does not damage your organs or shorten life.": {
+    "hi": "इसीलिए कई त्वचा विशेषज्ञ थायरॉइड की खून की जांच की सलाह देते हैं, भले ही आप ठीक महसूस करें। अगर आपको थकान, बिना वजह वज़न में बदलाव, या असामान्य रूप से गर्मी या ठंड लगना महसूस हो, तो अपने डॉक्टर को बताएं। विटिलिगो अपने आप में आपके अंगों को नुकसान नहीं पहुंचाता और उम्र कम नहीं करता।"
+  },
+  "In people who are prone to vitiligo, white patches can appear where the skin has been cut, burned, scratched, or rubbed again and again. Doctors call this the Koebner effect (say \"keb-ner\").": {
+    "hi": "जिन लोगों में विटिलिगो होने की प्रवृत्ति होती है, उनमें उन जगहों पर सफ़ेद दाग आ सकते हैं जहां त्वचा कटी, जली, खरोंची गई या बार-बार रगड़ी गई हो। डॉक्टर इसे कोबनर प्रभाव (उच्चारण \"केब-नर\") कहते हैं।"
+  },
+  "Common places include knees and elbows after falls, and areas under tight waistbands, bra straps, belts, bangles, footwear straps or a bindi. Being gentle with your skin, choosing looser fits and protecting it from injury may help reduce new patches.": {
+    "hi": "आम जगहों में गिरने के बाद घुटने और कोहनियां, और तंग कमरबंद, ब्रा स्ट्रैप, बेल्ट, चूड़ियों, चप्पल-जूतों के पट्टों या बिंदी के नीचे की जगहें शामिल हैं। त्वचा के साथ नरमी बरतना, ढीले कपड़े चुनना और त्वचा को चोट से बचाना नए दाग कम करने में मदद कर सकता है।"
+  },
+  "Sometimes the hair growing in a white patch also turns white, including eyebrows and eyelashes. Doctors call this leukotrichia.": {
+    "hi": "कभी-कभी सफ़ेद दाग में उगने वाले बाल भी सफ़ेद हो जाते हैं, जिनमें भौंहें और पलकें भी शामिल हैं। डॉक्टर इसे ल्यूकोट्रिकिया कहते हैं।"
+  },
+  "It matters because hair roots store the cells that usually bring colour back to the skin. When the hair is white, creams and light treatment tend to work less well in that area. For stable patches like this, a dermatologist may discuss skin grafting.": {
+    "hi": "यह इसलिए मायने रखता है क्योंकि बालों की जड़ें वे कोशिकाएं जमा रखती हैं जो आमतौर पर त्वचा में रंग वापस लाती हैं। जब बाल सफ़ेद होते हैं, तो उस जगह पर क्रीम और लाइट थेरेपी कम असर करती हैं। ऐसे स्थिर दागों के लिए त्वचा विशेषज्ञ स्किन ग्राफ़्टिंग पर बात कर सकते हैं।"
+  },
+  "Vitiligo is called active when it is changing. Signs your dermatologist looks for:": {
+    "hi": "जब विटिलिगो बदल रहा हो, तो उसे सक्रिय कहा जाता है। आपके त्वचा विशेषज्ञ इन संकेतों को देखते हैं:"
+  },
+  "New patches in the last few months": {
+    "hi": "पिछले कुछ महीनों में नए दाग"
+  },
+  "Existing patches getting bigger": {
+    "hi": "पुराने दागों का बड़ा होना"
+  },
+  "Tiny white spots grouped together, like confetti": {
+    "hi": "एक साथ समूह में छोटे-छोटे सफ़ेद धब्बे, कंफ़ेटी जैसे"
+  },
+  "Patch edges that look blurred or have an in-between colour, instead of a sharp edge": {
+    "hi": "दाग के किनारे साफ़ न होकर धुंधले दिखना या उनका बीच का रंग होना"
+  },
+  "New patches appearing where the skin was injured": {
+    "hi": "जहां त्वचा पर चोट लगी थी वहां नए दाग आना"
+  },
+  "Vitiligo is called stable when there are no new or growing patches for at least 12 months. Active vitiligo is often the best time to start treatment, because calming it early can prevent more patches.": {
+    "hi": "जब कम से कम 12 महीनों तक कोई नया दाग न आए और कोई दाग न बढ़े, तो विटिलिगो को स्थिर कहा जाता है। सक्रिय विटिलिगो अक्सर इलाज शुरू करने का सबसे अच्छा समय होता है, क्योंकि इसे जल्दी शांत करने से और दाग बनने से रोके जा सकते हैं।"
+  },
+  "04 · Is vitiligo linked to other health conditions?": {
+    "hi": "04 · क्या विटिलिगो दूसरी स्वास्थ्य समस्याओं से जुड़ा है?"
+  },
+  "05 · Why do patches appear where skin was hurt or rubbed?": {
+    "hi": "05 · जहां त्वचा पर चोट या रगड़ लगी हो, वहां दाग क्यों आते हैं?"
+  },
+  "06 · What does it mean if hair in a patch turns white?": {
+    "hi": "06 · दाग में बाल सफ़ेद हो जाएं तो इसका क्या मतलब है?"
+  },
+  "07 · How do doctors know if vitiligo is active?": {
+    "hi": "07 · डॉक्टर कैसे जानते हैं कि विटिलिगो सक्रिय है?"
+  },
+  "08 · The journey is not a straight line.": {
+    "hi": "08 · यह सफ़र सीधी रेखा नहीं है।"
+  },
+  "09 · Facts that take some weight off.": {
+    "hi": "09 · ऐसे तथ्य जो मन का बोझ हल्का करें।"
+  },
+  "10 · Connect the facts to a useful outcome.": {
+    "hi": "10 · तथ्यों को एक उपयोगी नतीजे से जोड़ें।"
+  },
+  "What is vitiligo (safed daag)? Causes, types and diagnosis": {
+    "hi": "विटिलिगो (सफ़ेद दाग) क्या है? कारण, प्रकार और जांच"
+  },
+  "How vitiligo affects melanocytes and skin colour": {
+    "hi": "विटिलिगो मेलानोसाइट्स और त्वचा के रंग को कैसे प्रभावित करता है"
+  },
+  "Is vitiligo linked to other health conditions?": {
+    "hi": "क्या विटिलिगो दूसरी स्वास्थ्य समस्याओं से जुड़ा है?"
+  },
+  "Why do patches appear where skin was hurt or rubbed?": {
+    "hi": "जहां त्वचा पर चोट या रगड़ लगी हो, वहां दाग क्यों आते हैं?"
+  },
+  "What does it mean if hair in a patch turns white?": {
+    "hi": "दाग में बाल सफ़ेद हो जाएं तो इसका क्या मतलब है?"
+  },
+  "How do doctors know if vitiligo is active?": {
+    "hi": "डॉक्टर कैसे जानते हैं कि विटिलिगो सक्रिय है?"
+  },
+  "Vitiligo myths and facts": {
+    "hi": "विटिलिगो से जुड़े मिथक और तथ्य"
+  },
+  "Vitiligo diet and food questions": {
+    "hi": "विटिलिगो में खान-पान से जुड़े सवाल"
+  },
+  "Vitiligo myths and facts: is it contagious?": {
+    "hi": "विटिलिगो के मिथक और तथ्य: क्या यह छूत से फैलता है?"
+  },
+  "Vitiligo treatment options that are proven": {
+    "hi": "विटिलिगो के इलाज के प्रमाणित विकल्प"
+  },
+  "Vitiligo diet: milk, fish and food questions": {
+    "hi": "विटिलिगो में खान-पान: दूध, मछली और भोजन से जुड़े सवाल"
+  },
+  "What is vitiligo (safed daag)?": {
+    "hi": "विटिलिगो (सफ़ेद दाग) क्या है?"
+  },
+  "Patient FAQs & Answers": {
+    "hi": "मरीज़ों के सवाल और जवाब"
+  },
+  "Hindi": {
+    "hi": "हिन्दी"
+  },
+  "Marathi": {
+    "hi": "मराठी"
+  },
+  "Bengali": {
+    "hi": "बांग्ला"
+  },
+  "Tamil": {
+    "hi": "तमिल"
+  },
+  "Telugu": {
+    "hi": "तेलुगु"
+  },
+  "Kannada": {
+    "hi": "कन्नड़"
+  },
+  "Sources & references": {
+    "hi": "स्रोत और संदर्भ"
+  },
+  "All 9 Myths": {
+    "hi": "सभी 9 मिथक"
+  },
+  "Contagion": {
+    "hi": "छूत"
+  },
+  "Biology & Leprosy": {
+    "hi": "जीव विज्ञान और कुष्ठ रोग"
+  },
+  "Food & Diet": {
+    "hi": "खान-पान"
+  },
+  "Fault & Karma": {
+    "hi": "दोष और कर्म"
+  },
+  "Treatment Hope": {
+    "hi": "इलाज की उम्मीद"
+  },
+  "Camouflage & Choice": {
+    "hi": "कैमोफ़्लाज और अपनी पसंद"
+  },
+  "Myself — I have or suspect I have vitiligo": {
+    "hi": "खुद मैं — मुझे विटिलिगो है या होने का संदेह है"
+  },
+  "My child, partner, or family member": {
+    "hi": "मेरा बच्चा, जीवनसाथी या परिवार का कोई सदस्य"
+  },
+  "I am a healthcare professional or student": {
+    "hi": "मैं स्वास्थ्यकर्मी या छात्र हूं"
+  },
+  "General curiosity and community support": {
+    "hi": "सामान्य जिज्ञासा और समुदाय का साथ"
+  },
+  "Understanding the cause & debunking myths": {
+    "hi": "कारण समझना और मिथकों को दूर करना"
+  },
+  "Medical treatment options & evidence-based therapies": {
+    "hi": "चिकित्सा इलाज के विकल्प और प्रमाण-आधारित थेरेपी"
+  },
+  "Emotional wellbeing, relationships & confidence": {
+    "hi": "भावनात्मक सेहत, रिश्ते और आत्मविश्वास"
+  },
+  "Support groups, practical guides & resources": {
+    "hi": "सहायता समूह, व्यावहारिक गाइड और संसाधन"
+  },
+  "Newly noticed patches (past few weeks or months)": {
+    "hi": "हाल ही में दिखे दाग (पिछले कुछ हफ़्ते या महीने)"
+  },
+  "Living with vitiligo for 1 to 5+ years": {
+    "hi": "1 से 5+ साल से विटिलिगो के साथ जी रहे हैं"
+  },
+  "Considering starting or switching treatment": {
+    "hi": "इलाज शुरू करने या बदलने पर विचार कर रहे हैं"
+  },
+  "Just seeking accurate facts without medical pressure": {
+    "hi": "बस बिना किसी चिकित्सा दबाव के सही तथ्य जानना चाहते हैं"
+  },
+  "Ask OneVitiligo AI": {
+    "hi": "OneVitiligo AI से पूछें"
+  },
+  "Share question link": {
+    "hi": "सवाल का लिंक साझा करें"
+  },
+  "Collapse answer": {
+    "hi": "जवाब छिपाएं"
+  },
+  "Expand answer": {
+    "hi": "जवाब दिखाएं"
+  },
+  "Clinical Guidance / See Your Doctor:": {
+    "hi": "चिकित्सा मार्गदर्शन / अपने डॉक्टर से मिलें:"
+  },
+  "Related guides:": {
+    "hi": "संबंधित गाइड:"
+  },
+  "Medically verified per international dermatology guidelines.": {
+    "hi": "अंतरराष्ट्रीय त्वचा रोग दिशानिर्देशों के अनुसार चिकित्सकीय रूप से जांचा गया।"
+  },
+  "Was this answer helpful?": {
+    "hi": "क्या यह जवाब मददगार था?"
+  },
+  "Thank you for your feedback!": {
+    "hi": "आपकी प्रतिक्रिया के लिए धन्यवाद!"
+  },
+  "Yes": {
+    "hi": "हां"
+  },
+  "No": {
+    "hi": "नहीं"
+  },
+  "Questions": {
+    "hi": "सवाल"
+  },
+  "Explore by Category": {
+    "hi": "श्रेणी के अनुसार देखें"
+  },
+  "Select a stage or topic to quickly filter common questions and answers.": {
+    "hi": "आम सवालों और जवाबों को जल्दी छांटने के लिए कोई चरण या विषय चुनें।"
+  },
+  "All Questions": {
+    "hi": "सभी सवाल"
+  },
+  "Q&A": {
+    "hi": "सवाल-जवाब"
+  },
+  "Active Filter": {
+    "hi": "चालू फ़िल्टर"
+  },
+  "Explore Category": {
+    "hi": "श्रेणी देखें"
+  },
+  "Patient FAQs": {
+    "hi": "मरीज़ों के सवाल-जवाब"
+  },
+  "Showing": {
+    "hi": "दिखाए जा रहे हैं"
+  },
+  "matching result for": {
+    "hi": "मिलता-जुलता नतीजा, इसके लिए:"
+  },
+  "matching results for": {
+    "hi": "मिलते-जुलते नतीजे, इसके लिए:"
+  },
+  "Clear search": {
+    "hi": "खोज साफ़ करें"
+  },
+  "Refine by topic:": {
+    "hi": "विषय के अनुसार छांटें:"
+  },
+  "Filtered by topic:": {
+    "hi": "विषय के अनुसार छांटा गया:"
+  },
+  "Show all categories": {
+    "hi": "सभी श्रेणियां दिखाएं"
+  },
+  "Medical Disclaimer": {
+    "hi": "चिकित्सा अस्वीकरण"
+  },
+  "The information provided here is for educational purposes only. It does not replace professional medical advice, diagnosis or treatment. Always consult a qualified dermatologist for individual medical decisions.": {
+    "hi": "यहां दी गई जानकारी केवल शैक्षिक उद्देश्य के लिए है। यह पेशेवर चिकित्सा सलाह, जांच या इलाज की जगह नहीं लेती। अपने इलाज से जुड़े फ़ैसलों के लिए हमेशा किसी योग्य त्वचा विशेषज्ञ से सलाह लें।"
+  },
+  "Read our Editorial & Clinical Review Standards": {
+    "hi": "हमारे संपादकीय और चिकित्सा समीक्षा मानक पढ़ें"
+  },
+  "Patient FAQ & Clinical Education Centre": {
+    "hi": "मरीज़ों के सवाल-जवाब और चिकित्सा शिक्षा केंद्र"
+  },
+  "Vitiligo FAQs: treatment, diet, children and pregnancy": {
+    "hi": "विटिलिगो के सवाल-जवाब: इलाज, खान-पान, बच्चे और गर्भावस्था"
+  },
+  "Your Questions Deserve Clear Answers.": {
+    "hi": "आपके सवाल साफ़ जवाबों के हक़दार हैं।"
+  },
+  "Understanding vitiligo can bring many questions. Explore clear, compassionate and evidence-informed answers to help you understand your condition and make informed decisions.": {
+    "hi": "विटिलिगो को समझते समय कई सवाल उठ सकते हैं। अपनी स्थिति को समझने और सोच-समझकर फ़ैसले लेने के लिए साफ़, संवेदनशील और प्रमाण-आधारित जवाब पढ़ें।"
+  },
+  "Search your question about vitiligo...": {
+    "hi": "विटिलिगो के बारे में अपना सवाल खोजें..."
+  },
+  "Search vitiligo questions": {
+    "hi": "विटिलिगो से जुड़े सवाल खोजें"
+  },
+  "Clear search query": {
+    "hi": "खोज साफ़ करें"
+  },
+  "Popular searches:": {
+    "hi": "लोकप्रिय खोजें:"
+  },
+  "matching result": {
+    "hi": "मिलता-जुलता नतीजा"
+  },
+  "matching results": {
+    "hi": "मिलते-जुलते नतीजे"
+  },
+  "No matching results found": {
+    "hi": "कोई मिलता-जुलता नतीजा नहीं मिला"
+  },
+  "Continued Support": {
+    "hi": "आगे की सहायता"
+  },
+  "Still have questions?": {
+    "hi": "अब भी सवाल हैं?"
+  },
+  "Every person's experience with vitiligo is different. Explore our detailed guides and resources or prepare your questions for your next dermatologist visit.": {
+    "hi": "विटिलिगो के साथ हर व्यक्ति का अनुभव अलग होता है। हमारी विस्तृत गाइड और संसाधन देखें, या अगली बार त्वचा विशेषज्ञ से मिलने के लिए अपने सवाल तैयार करें।"
+  },
+  "Read Guide": {
+    "hi": "गाइड पढ़ें"
+  },
+  "We couldn't find an answer to that question.": {
+    "hi": "हमें इस सवाल का जवाब नहीं मिला।"
+  },
+  "No direct results found for": {
+    "hi": "इसके लिए कोई सीधा नतीजा नहीं मिला:"
+  },
+  "Try searching with general keywords like \"treatment\", \"phototherapy\", or \"food\".": {
+    "hi": "\"इलाज\", \"फ़ोटोथेरेपी\" या \"खान-पान\" जैसे सामान्य शब्दों से खोजकर देखें।"
+  },
+  "Clear search and show all": {
+    "hi": "खोज साफ़ करें और सब दिखाएं"
+  },
+  "Ask our team": {
+    "hi": "हमारी टीम से पूछें"
+  },
+  "Or explore these suggested topics:": {
+    "hi": "या ये सुझाए गए विषय देखें:"
+  },
+  "Treatment & Medication": {
+    "hi": "इलाज और दवाएं"
+  },
+  "Understanding Vitiligo": {
+    "hi": "विटिलिगो को समझना"
+  },
+  "Everyday Life with Vitiligo": {
+    "hi": "विटिलिगो के साथ रोज़मर्रा की ज़िंदगी"
+  },
+  "Parents & Pregnancy": {
+    "hi": "माता-पिता और गर्भावस्था"
+  },
+  "Frequently Asked Questions": {
+    "hi": "अक्सर पूछे जाने वाले सवाल"
+  },
+  "Quick answers to the eight most common questions patients and families ask our dermatologists.": {
+    "hi": "मरीज़ और परिवार हमारे त्वचा विशेषज्ञों से जो आठ सबसे आम सवाल पूछते हैं, उनके छोटे जवाब।"
+  },
+  "Related:": {
+    "hi": "संबंधित:"
+  },
+  "White patches on skin: what to do first": {
+    "hi": "त्वचा पर सफ़ेद दाग: सबसे पहले क्या करें"
+  },
+  "Vitiligo myths: is it contagious? →": {
+    "hi": "विटिलिगो के मिथक: क्या यह छूत से फैलता है? →"
+  },
+  "Vitiligo treatment options →": {
+    "hi": "विटिलिगो के इलाज के विकल्प →"
+  },
+  "Vitiligo spreading or changing: what it means": {
+    "hi": "विटिलिगो फैल रहा है या बदल रहा है: इसका क्या मतलब है"
+  },
+  "Stable vitiligo: care and treatment choices": {
+    "hi": "स्थिर विटिलिगो: देखभाल और इलाज के विकल्प"
+  },
+  "Long-term vitiligo: outlook and next steps": {
+    "hi": "लंबे समय से विटिलिगो: आगे की संभावनाएं और अगले कदम"
+  },
+  "Vitiligo FAQs: children, school and diet →": {
+    "hi": "विटिलिगो के सवाल-जवाब: बच्चे, स्कूल और खान-पान →"
+  },
+  "Supporting someone with vitiligo": {
+    "hi": "विटिलिगो वाले किसी व्यक्ति का साथ देना"
+  },
+  "Vitiligo Information & Support in India": {
+    "hi": "भारत में विटिलिगो की जानकारी और सहायता"
+  },
+  "Explore clear vitiligo patient education, treatment information and everyday support for people in India and beyond, for you, your child or someone you love.": {
+    "hi": "भारत और दुनिया भर के लोगों के लिए विटिलिगो की साफ़ जानकारी, इलाज की जानकारी और रोज़मर्रा की सहायता: आपके लिए, आपके बच्चे के लिए या किसी अपने के लिए।"
+  },
+  "About OneVitiligo — An Initiative by Symetrique": {
+    "hi": "OneVitiligo के बारे में — Symetrique की एक पहल"
+  },
+  "Who we are, who reviews our content, how we are funded and why we built a vitiligo community for every skin.": {
+    "hi": "हम कौन हैं, हमारी सामग्री की समीक्षा कौन करता है, हमें धन कहां से मिलता है और हमने हर त्वचा के लिए विटिलिगो समुदाय क्यों बनाया।"
+  },
+  "Ask OneVitiligo: Vitiligo Questions Answered": {
+    "hi": "OneVitiligo से पूछें: विटिलिगो के सवालों के जवाब"
+  },
+  "Ask questions about vitiligo and get answers based on OneVitiligo’s guides, with links to the right pages.": {
+    "hi": "विटिलिगो के बारे में सवाल पूछें और OneVitiligo की गाइड पर आधारित जवाब पाएं, सही पेजों के लिंक के साथ।"
+  },
+  "Contact OneVitiligo & Community Support": {
+    "hi": "OneVitiligo से संपर्क और सामुदायिक सहायता"
+  },
+  "Get in touch with the OneVitiligo team. Reach out for clinical inquiries, editorial feedback, community partnerships, or technical support.": {
+    "hi": "OneVitiligo टीम से संपर्क करें। चिकित्सा से जुड़े सवाल, संपादकीय सुझाव, सामुदायिक साझेदारी या तकनीकी सहायता के लिए लिखें।"
+  },
+  "Editorial Policy & Medical Sourcing Standards": {
+    "hi": "संपादकीय नीति और चिकित्सा स्रोतों के मानक"
+  },
+  "Learn how OneVitiligo produces, verifies, and fact-checks healthcare information. Read our medical review standards, conflict of interest policy, and citation guidelines.": {
+    "hi": "जानें कि OneVitiligo स्वास्थ्य जानकारी कैसे तैयार करता है, उसकी पुष्टि और तथ्य-जांच कैसे करता है। हमारे चिकित्सा समीक्षा मानक, हितों के टकराव की नीति और संदर्भ देने के नियम पढ़ें।"
+  },
+  "Vitiligo Expert Advice & Dermatologist Q&A": {
+    "hi": "विटिलिगो पर विशेषज्ञ सलाह और त्वचा विशेषज्ञ से सवाल-जवाब"
+  },
+  "Explore clinician perspectives on vitiligo diagnosis, autoimmune biology and treatment goals, alongside patient perspectives and expert Q&A.": {
+    "hi": "विटिलिगो की जांच, ऑटोइम्यून जीव विज्ञान और इलाज के लक्ष्यों पर डॉक्टरों का नज़रिया पढ़ें, साथ ही मरीज़ों के अनुभव और विशेषज्ञों के सवाल-जवाब।"
+  },
+  "Vitiligo FAQs: Treatment, Children & Pregnancy": {
+    "hi": "विटिलिगो के सवाल-जवाब: इलाज, बच्चे और गर्भावस्था"
+  },
+  "Browse answers about vitiligo diagnosis, creams, phototherapy, diet, sunscreen, relationships, children, pregnancy and everyday care.": {
+    "hi": "विटिलिगो की जांच, क्रीम, फ़ोटोथेरेपी, खान-पान, सनस्क्रीन, रिश्ते, बच्चे, गर्भावस्था और रोज़मर्रा की देखभाल से जुड़े जवाब पढ़ें।"
+  },
+  "Vitiligo Patches Changing: What It Means": {
+    "hi": "विटिलिगो के दाग बदल रहे हैं: इसका क्या मतलब है"
+  },
+  "New patches can make the future feel uncertain. This journey explains the choices that matter when your main concern is ongoing skin change.": {
+    "hi": "नए दाग भविष्य को अनिश्चित महसूस करा सकते हैं। यह गाइड बताती है कि जब आपकी मुख्य चिंता त्वचा में लगातार बदलाव हो, तो कौन से फ़ैसले मायने रखते हैं।"
+  },
+  "Supporting Someone with Vitiligo: Family & Partner Guide": {
+    "hi": "विटिलिगो वाले किसी व्यक्ति का साथ देना: परिवार और जीवनसाथी के लिए गाइड"
+  },
+  "How family members, partners and friends can offer empathetic, non-intrusive support to someone living with vitiligo.": {
+    "hi": "परिवार के सदस्य, जीवनसाथी और दोस्त विटिलिगो के साथ जी रहे व्यक्ति को संवेदनशीलता से और बिना दख़ल दिए कैसे सहारा दे सकते हैं।"
+  },
+  "Vitiligo in Children: A Guide for Parents": {
+    "hi": "बच्चों में विटिलिगो: माता-पिता के लिए गाइड"
+  },
+  "What parents should know about vitiligo in children: diagnosis, treatment choices, school life, and emotional support.": {
+    "hi": "बच्चों में विटिलिगो के बारे में माता-पिता को क्या जानना चाहिए: जांच, इलाज के विकल्प, स्कूल की ज़िंदगी और भावनात्मक सहारा।"
+  },
+  "Living with Long-Term Vitiligo: Long-Term Outlook": {
+    "hi": "लंबे समय से विटिलिगो के साथ जीना: आगे की संभावनाएं"
+  },
+  "Understanding why earlier plans were limited, what new medical options exist, and what makes a next step worth considering.": {
+    "hi": "समझें कि पहले की योजनाएं क्यों सीमित रहीं, अब कौन से नए चिकित्सा विकल्प हैं, और किस बात से अगला कदम विचार करने लायक बनता है।"
+  },
+  "Noticed a White Patch on Your Skin?": {
+    "hi": "त्वचा पर सफ़ेद दाग दिखा है?"
+  },
+  "Not every light patch is vitiligo. What to note, when to see a dermatologist and what questions to ask first.": {
+    "hi": "हर हल्का दाग विटिलिगो नहीं होता। क्या नोट करें, त्वचा विशेषज्ञ से कब मिलें और सबसे पहले कौन से सवाल पूछें।"
+  },
+  "Living with Stable Vitiligo: Management & Care": {
+    "hi": "स्थिर विटिलिगो के साथ जीना: प्रबंधन और देखभाल"
+  },
+  "A quiet period creates room to consider restoring colour, maintaining stability, or choosing not to pursue pigment treatment.": {
+    "hi": "शांत दौर में यह सोचने का मौका मिलता है कि रंग वापस लाने की कोशिश करें, स्थिरता बनाए रखें, या पिगमेंट का इलाज न कराने का फ़ैसला करें।"
+  },
+  "Latest Vitiligo Research & Treatment News": {
+    "hi": "विटिलिगो पर ताज़ा शोध और इलाज की ख़बरें"
+  },
+  "Evidence-checked updates on vitiligo clinical trials, emerging treatment research, medicines and country-specific approvals, explained for patients.": {
+    "hi": "विटिलिगो के क्लिनिकल ट्रायल, नए इलाज पर शोध, दवाओं और अलग-अलग देशों की मंज़ूरियों पर प्रमाण-जांचे अपडेट, मरीज़ों के लिए आसान भाषा में।"
+  },
+  "Living with Vitiligo: Daily Life & Sun Care": {
+    "hi": "विटिलिगो के साथ जीना: रोज़मर्रा की ज़िंदगी और धूप से बचाव"
+  },
+  "Patient guidance on living with vitiligo, including daily skin care, sun protection, relationships, confidence and emotional wellbeing.": {
+    "hi": "विटिलिगो के साथ जीने के लिए मरीज़ों का मार्गदर्शन, जिसमें रोज़ की त्वचा देखभाल, धूप से बचाव, रिश्ते, आत्मविश्वास और भावनात्मक सेहत शामिल हैं।"
+  },
+  "Medical Advisory Board & Clinical Reviewers": {
+    "hi": "चिकित्सा सलाहकार बोर्ड और चिकित्सा समीक्षक"
+  },
+  "Meet the dermatologists, clinical researchers, and medical experts who guide and verify educational content at OneVitiligo.": {
+    "hi": "उन त्वचा विशेषज्ञों, चिकित्सा शोधकर्ताओं और विशेषज्ञों से मिलें जो OneVitiligo की शैक्षिक सामग्री का मार्गदर्शन और पुष्टि करते हैं।"
+  },
+  "Read the OneVitiligo Privacy Policy. Learn how we handle your personal data, ensure privacy compliance, protect user information, and manage cookies.": {
+    "hi": "OneVitiligo की गोपनीयता नीति पढ़ें। जानें कि हम आपके निजी डेटा को कैसे संभालते हैं, गोपनीयता नियमों का पालन कैसे करते हैं, उपयोगकर्ता की जानकारी की सुरक्षा कैसे करते हैं और कुकीज़ का प्रबंधन कैसे करते हैं।"
+  },
+  "Vitiligo Support & Mental Health Resources": {
+    "hi": "विटिलिगो सहायता और मानसिक स्वास्थ्य संसाधन"
+  },
+  "Find practical guidance for living with vitiligo, mental health support resources and tips for choosing a dermatologist.": {
+    "hi": "विटिलिगो के साथ जीने के लिए व्यावहारिक मार्गदर्शन, मानसिक स्वास्थ्य सहायता के संसाधन और त्वचा विशेषज्ञ चुनने के सुझाव पाएं।"
+  },
+  "Share Your Vitiligo Story": {
+    "hi": "विटिलिगो की अपनी कहानी साझा करें"
+  },
+  "Help others on their vitiligo journey by sharing your lived experiences, diagnosis story, and practical insights.": {
+    "hi": "अपने अनुभव, जांच की कहानी और व्यावहारिक सीख साझा करके विटिलिगो के सफ़र में दूसरों की मदद करें।"
+  },
+  "Review the terms of use, medical disclaimer, and acceptable usage guidelines for OneVitiligo educational resources.": {
+    "hi": "OneVitiligo के शैक्षिक संसाधनों के उपयोग की शर्तें, चिकित्सा अस्वीकरण और स्वीकार्य उपयोग के नियम पढ़ें।"
+  },
+  "Vitiligo Treatment Options: Creams & UVB": {
+    "hi": "विटिलिगो के इलाज के विकल्प: क्रीम और UVB"
+  },
+  "Compare vitiligo treatment options, including tacrolimus, ruxolitinib, narrowband UVB phototherapy and selected surgery. Understand treatment goals and why there is no guaranteed cure.": {
+    "hi": "विटिलिगो के इलाज के विकल्पों की तुलना करें, जिनमें टैक्रोलिमस, रक्सोलिटिनिब, नैरोबैंड UVB फ़ोटोथेरेपी और चुनिंदा सर्जरी शामिल हैं। इलाज के लक्ष्य समझें और जानें कि ठीक होने की गारंटी क्यों नहीं दी जा सकती।"
+  },
+  "What Is Vitiligo? Causes, Types & Diagnosis": {
+    "hi": "विटिलिगो क्या है? कारण, प्रकार और जांच"
+  },
+  "Learn about vitiligo causes, symptoms, autoimmune and thyroid connections, diagnosis, and segmental vs non-segmental types in this patient education guide.": {
+    "hi": "मरीज़ों के लिए इस गाइड में विटिलिगो के कारण, लक्षण, ऑटोइम्यून और थायरॉइड से संबंध, जांच, और सेगमेंटल व नॉन-सेगमेंटल प्रकारों के बारे में जानें।"
+  },
+  "How Melanocytes Work in Vitiligo": {
+    "hi": "विटिलिगो में मेलानोसाइट्स कैसे काम करते हैं"
+  },
+  "See how melanocytes make skin pigment and what changes in vitiligo. An illustrated patient guide to skin biology, melanin and pigment loss.": {
+    "hi": "देखें कि मेलानोसाइट्स त्वचा का रंग कैसे बनाते हैं और विटिलिगो में क्या बदलता है। त्वचा के जीव विज्ञान, मेलेनिन और रंग खोने पर चित्रों वाली गाइड।"
+  },
+  "Vitiligo Stigma, Myths & Facts": {
+    "hi": "विटिलिगो: सामाजिक कलंक, मिथक और तथ्य"
+  },
+  "Understand vitiligo myths and facts, including questions about contagion and marriage, and explore patient-centred guidance on stigma and social life.": {
+    "hi": "विटिलिगो के मिथक और तथ्य समझें, जिनमें छूत और शादी से जुड़े सवाल शामिल हैं, और सामाजिक कलंक व सामाजिक जीवन पर मरीज़-केंद्रित मार्गदर्शन पढ़ें।"
+  },
+  "How vitiligo affects the skin": {
+    "hi": "विटिलिगो त्वचा को कैसे प्रभावित करता है"
+  },
+  "Stigma, myths & facts": {
+    "hi": "सामाजिक कलंक, मिथक और तथ्य"
+  },
+  "Latest developments": {
+    "hi": "ताज़ा जानकारी"
+  },
+  "Noticed a white patch": {
+    "hi": "सफ़ेद दाग दिखा है"
+  },
+  "Patches changing": {
+    "hi": "दाग बदल रहे हैं"
+  },
+  "Stable vitiligo": {
+    "hi": "स्थिर विटिलिगो"
+  },
+  "Long-term vitiligo": {
+    "hi": "लंबे समय से विटिलिगो"
+  },
+  "Supporting someone": {
+    "hi": "किसी का साथ देना"
+  },
+  "Editorial policy": {
+    "hi": "संपादकीय नीति"
+  },
+  "Resources": {
+    "hi": "संसाधन"
+  },
+  "Expert insights": {
+    "hi": "विशेषज्ञों की राय"
+  },
+  "Share your story": {
+    "hi": "अपनी कहानी साझा करें"
+  },
+  "Why your child may need a blood test": {
+    "hi": "आपके बच्चे को खून की जांच की ज़रूरत क्यों हो सकती है"
+  },
+  "Children with vitiligo have a slightly higher chance of thyroid problems, especially if a parent or relative has thyroid disease. Many dermatologists suggest a simple thyroid blood test. It does not mean anything is wrong; it is a sensible check.": {
+    "hi": "विटिलिगो वाले बच्चों में थायरॉइड की समस्या की संभावना थोड़ी ज़्यादा होती है, ख़ासकर अगर माता-पिता या किसी रिश्तेदार को थायरॉइड की बीमारी हो। कई त्वचा विशेषज्ञ थायरॉइड की एक आसान खून की जांच की सलाह देते हैं। इसका मतलब यह नहीं कि कुछ गड़बड़ है; यह एक समझदारी भरी जांच है।"
+  },
+  "Questions parents often ask about treatment": {
+    "hi": "इलाज के बारे में माता-पिता अक्सर पूछते हैं"
+  },
+  "Is tacrolimus safe? Isn’t it a transplant medicine?": {
+    "hi": "क्या टैक्रोलिमस सुरक्षित है? क्या यह ट्रांसप्लांट की दवा नहीं है?"
+  },
+  "The tablet form is used after transplants. The ointment works mainly on the skin, and doctors have used it for children’s skin conditions for many years. It is often chosen for the face and eyelids because it does not thin the skin. Mild burning in the first week or two is common and usually settles.": {
+    "hi": "इसकी गोली का रूप ट्रांसप्लांट के बाद इस्तेमाल होता है। मरहम मुख्य रूप से त्वचा पर ही काम करता है, और डॉक्टर कई सालों से बच्चों की त्वचा की समस्याओं में इसका इस्तेमाल करते आए हैं। इसे अक्सर चेहरे और पलकों के लिए चुना जाता है क्योंकि यह त्वचा को पतला नहीं करता। पहले एक-दो हफ़्तों में हल्की जलन आम है और आमतौर पर ठीक हो जाती है।"
+  },
+  "Applying near the eyes:": {
+    "hi": "आंखों के पास लगाते समय:"
+  },
+  "use only the product your doctor chose for the face. Apply a very thin layer with a clean fingertip, avoid getting it in the eye, and do it when your child is calm, for example after bath or at bedtime.": {
+    "hi": "केवल वही प्रोडक्ट इस्तेमाल करें जो आपके डॉक्टर ने चेहरे के लिए चुना है। साफ़ उंगली के सिरे से बहुत पतली परत लगाएं, आंख में जाने से बचाएं, और तब लगाएं जब बच्चा शांत हो, जैसे नहाने के बाद या सोने से पहले।"
+  },
+  "Can children have light treatment?": {
+    "hi": "क्या बच्चों को लाइट थेरेपी दी जा सकती है?"
+  },
+  "Often yes, usually from around 6 years of age, once a child can stand still in the cabin and keep the eye goggles on. Parents can usually stay close by.": {
+    "hi": "अक्सर हां, आमतौर पर लगभग 6 साल की उम्र से, जब बच्चा केबिन में स्थिर खड़ा रह सके और आंखों पर चश्मा लगाए रख सके। माता-पिता आमतौर पर पास रह सकते हैं।"
+  },
+  "What about the newer creams and tablets?": {
+    "hi": "नई क्रीम और गोलियों के बारे में क्या?"
+  },
+  "Ruxolitinib cream and JAK tablets are approved for ages 12 and over in some countries. They are not approved for younger children.": {
+    "hi": "रक्सोलिटिनिब क्रीम और JAK गोलियों को कुछ देशों में 12 साल और उससे अधिक उम्र के लिए मंज़ूरी मिली है। छोटे बच्चों के लिए इन्हें मंज़ूरी नहीं है।"
+  },
+  "White eyebrows or eyelashes?": {
+    "hi": "भौंहें या पलकें सफ़ेद हैं?"
+  },
+  "If the hair in a patch turns white, treatment may work more slowly there. Your dermatologist will explain the options.": {
+    "hi": "अगर दाग में बाल सफ़ेद हो जाएं, तो वहां इलाज धीरे असर कर सकता है। आपके त्वचा विशेषज्ञ विकल्प समझाएंगे।"
+  },
+  "Home remedies from relatives": {
+    "hi": "रिश्तेदारों के घरेलू नुस्खे"
+  },
+  "Grandparents and relatives often suggest oils or herbal pastes out of love. Some, like babchi oil, contain substances that make skin burn easily in the sun, and can cause blisters. Please check any remedy with your child’s dermatologist before using it, and stop it if the skin becomes red or sore.": {
+    "hi": "दादा-दादी और रिश्तेदार अक्सर प्यार से तेल या जड़ी-बूटियों के लेप सुझाते हैं। इनमें से कुछ, जैसे बावची का तेल, ऐसे पदार्थ रखते हैं जिनसे धूप में त्वचा आसानी से जल जाती है और छाले पड़ सकते हैं। कोई भी नुस्खा इस्तेमाल करने से पहले अपने बच्चे के त्वचा विशेषज्ञ से पूछ लें, और अगर त्वचा लाल हो जाए या दुखने लगे तो उसे बंद कर दें।"
+  },
+  "Will my other children get it?": {
+    "hi": "क्या मेरे दूसरे बच्चों को भी यह होगा?"
+  },
+  "Brothers and sisters have a slightly higher chance than other children, but most never develop vitiligo. If you notice a new white patch in any child, an early check is helpful. Parents sometimes feel guilty. Vitiligo comes from many genes and triggers that no one controls; it is not your fault.": {
+    "hi": "भाई-बहनों में दूसरे बच्चों की तुलना में संभावना थोड़ी ज़्यादा होती है, लेकिन ज़्यादातर को कभी विटिलिगो नहीं होता। अगर किसी भी बच्चे में नया सफ़ेद दाग दिखे, तो जल्दी जांच कराना मददगार है। माता-पिता कभी-कभी खुद को दोषी महसूस करते हैं। विटिलिगो कई जीन और ऐसे कारणों से होता है जिन पर किसी का नियंत्रण नहीं होता; इसमें आपकी कोई ग़लती नहीं है।"
+  },
+  "Time on treatment": {
+    "hi": "इलाज का समय"
+  },
+  "What is usual": {
+    "hi": "आमतौर पर क्या होता है"
+  },
+  "First 1-2 months": {
+    "hi": "पहले 1-2 महीने"
+  },
+  "Usually no visible change. Treatment is calming the immune attack first.": {
+    "hi": "आमतौर पर कोई बदलाव नहीं दिखता। इलाज पहले प्रतिरक्षा प्रणाली के हमले को शांत करता है।"
+  },
+  "First signs: tiny brown dots, often around hair roots, or colour creeping in from the edges": {
+    "hi": "पहले संकेत: छोटे भूरे बिंदु, अक्सर बालों की जड़ों के आसपास, या किनारों से धीरे-धीरे लौटता रंग"
+  },
+  "Dots grow and join; good results often take this long": {
+    "hi": "बिंदु बढ़ते हैं और आपस में मिल जाते हैं; अच्छे नतीजों में अक्सर इतना समय लगता है"
+  },
+  "After 12 months": {
+    "hi": "12 महीने के बाद"
+  },
+  "Some areas keep improving; your doctor reviews the plan": {
+    "hi": "कुछ जगहों में सुधार जारी रहता है; आपके डॉक्टर योजना की समीक्षा करते हैं"
+  },
+  "Common and usually mild": {
+    "hi": "आम और आमतौर पर हल्के"
+  },
+  "Contact your doctor if": {
+    "hi": "डॉक्टर से संपर्क करें अगर"
+  },
+  "Tacrolimus or pimecrolimus": {
+    "hi": "टैक्रोलिमस या पिमेक्रोलिमस"
+  },
+  "Burning, warmth or itching in the first 1-2 weeks; facial flushing with alcohol": {
+    "hi": "पहले 1-2 हफ़्तों में जलन, गर्माहट या खुजली; शराब पीने पर चेहरे का लाल होना"
+  },
+  "Blisters, oozing, swelling, or burning getting worse": {
+    "hi": "छाले, रिसाव, सूजन, या जलन का बढ़ना"
+  },
+  "Steroid creams": {
+    "hi": "स्टेरॉयड क्रीम"
+  },
+  "Usually none when used as directed": {
+    "hi": "निर्देश के अनुसार इस्तेमाल करने पर आमतौर पर कोई नहीं"
+  },
+  "Skin looks thin or shiny, stretch marks, visible small veins, acne-like spots": {
+    "hi": "त्वचा पतली या चमकदार दिखना, स्ट्रेच मार्क्स, छोटी नसें दिखना, मुंहासे जैसे दाने"
+  },
+  "NB-UVB light treatment": {
+    "hi": "NB-UVB लाइट थेरेपी"
+  },
+  "Light pinkness that fades within a day; tanning of normal skin": {
+    "hi": "हल्की गुलाबी रंगत जो एक दिन में चली जाए; सामान्य त्वचा का टैन होना"
+  },
+  "Strong or painful redness, redness lasting more than a day, blisters": {
+    "hi": "तेज़ या दर्द वाली लाली, एक दिन से ज़्यादा रहने वाली लाली, छाले"
+  },
+  "Steroid tablets (weekends)": {
+    "hi": "स्टेरॉयड गोलियां (सप्ताहांत पर)"
+  },
+  "Increased appetite, poor sleep, mood changes": {
+    "hi": "भूख बढ़ना, नींद ठीक न आना, मूड में बदलाव"
+  },
+  "Stomach pain, marked weight gain, any concern": {
+    "hi": "पेट दर्द, वज़न का काफ़ी बढ़ना, कोई भी चिंता"
+  },
+  "JAK cream or tablets": {
+    "hi": "JAK क्रीम या गोलियां"
+  },
+  "Acne, cold-like symptoms": {
+    "hi": "मुंहासे, सर्दी-ज़ुकाम जैसे लक्षण"
+  },
+  "Fever, shingles, chest pain, breathlessness, leg swelling (tablets)": {
+    "hi": "बुख़ार, दाद (शिंगल्स), सीने में दर्द, सांस फूलना, पैरों में सूजन (गोलियों के साथ)"
+  },
+  "This page separates authorised treatment, published studies and ongoing research. It is a dated review, not an automatically updated news feed.": {
+    "hi": "यह पेज मंज़ूर इलाज, प्रकाशित अध्ययनों और चल रहे शोध को अलग-अलग दिखाता है। यह एक तारीख़ वाली समीक्षा है, अपने आप अपडेट होने वाली ख़बरों की फ़ीड नहीं।"
+  },
+  "Melanocyte (Colour Factory)": {
+    "hi": "मेलानोसाइट (रंग बनाने वाली कोशिका)"
+  },
+  "Skin Diagram v2.4": {
+    "hi": "त्वचा का चित्र v2.4"
+  },
+  "Active dendritic cell synthesizing eumelanin and pheomelanin safely at the basal layer.": {
+    "hi": "सक्रिय डेंड्रिटिक कोशिका जो त्वचा की निचली (बेसल) परत में यूमेलेनिन और फ़ियोमेलेनिन बनाती है।"
+  },
+  "Targeted by autoreactive CD8+ T-cells mistakenly recognizing them as foreign pathogens.": {
+    "hi": "ऑटोरिएक्टिव CD8+ T-कोशिकाएं इन्हें ग़लती से बाहरी रोगाणु समझकर निशाना बनाती हैं।"
+  },
+  "Last updated": {
+    "hi": "अंतिम अपडेट"
+  },
+  "About OneVitiligo": {
+    "hi": "OneVitiligo के बारे में"
+  },
+  "Vitiligo expert advice and dermatologist Q&A": {
+    "hi": "विटिलिगो पर विशेषज्ञ सलाह और त्वचा रोग विशेषज्ञ से सवाल-जवाब"
+  },
+  "Vitiligo support groups and resources": {
+    "hi": "विटिलिगो सहायता समूह और संसाधन"
+  },
+  "Vitiligo (safed daag) is a long-term autoimmune condition: the immune system attacks melanocytes, the cells that give skin its colour, leaving white or lighter patches. It is not contagious and is not caused by food. This guide explains why it happens, the main types and how doctors diagnose it.": {
+    "hi": "विटिलिगो (सफ़ेद दाग) एक लंबे समय तक रहने वाली ऑटोइम्यून स्थिति है: शरीर की प्रतिरक्षा प्रणाली मेलानोसाइट्स पर हमला करती है, जो त्वचा को रंग देने वाली कोशिकाएँ हैं, जिससे सफ़ेद या हल्के दाग बन जाते हैं। यह छूने से नहीं फैलता और खान-पान से नहीं होता। यह गाइड बताती है कि यह क्यों होता है, इसके मुख्य प्रकार क्या हैं और डॉक्टर इसकी पहचान कैसे करते हैं।"
+  },
+  "Vitiligo (safed daag) is a long-term condition in which the immune system attacks the cells that give skin its colour, leaving white patches. It is not contagious and is not caused by food.": {
+    "hi": "विटिलिगो (सफ़ेद दाग) एक लंबे समय तक रहने वाली स्थिति है, जिसमें प्रतिरक्षा प्रणाली त्वचा को रंग देने वाली कोशिकाओं पर हमला करती है और सफ़ेद दाग बन जाते हैं। यह छूने से नहीं फैलता और खान-पान से नहीं होता।"
+  },
+  "Compare vitiligo treatments: tacrolimus, ruxolitinib cream, narrowband UVB and surgery. What each option involves and why there is no guaranteed cure.": {
+    "hi": "विटिलिगो के इलाज की तुलना करें: टैक्रोलिमस, रक्सोलिटिनिब क्रीम, नैरोबैंड UVB और सर्जरी। हर विकल्प में क्या शामिल है और पक्के इलाज की गारंटी क्यों नहीं है।"
+  },
+  "How OneVitiligo researches, sources and fact-checks its vitiligo information, including our citation rules and conflict-of-interest policy.": {
+    "hi": "OneVitiligo अपनी विटिलिगो जानकारी पर शोध, स्रोतों का चयन और तथ्य-जाँच कैसे करता है, साथ ही हमारे संदर्भ नियम और हितों के टकराव की नीति।"
+  },
+  "About OneVitiligo, a Symetrique initiative: who we are, how we are funded and why we built a plain-language vitiligo resource for every skin tone.": {
+    "hi": "OneVitiligo के बारे में, Symetrique की एक पहल: हम कौन हैं, हमारा खर्च कैसे चलता है और हमने हर त्वचा के रंग के लिए आसान भाषा में विटिलिगो की जानकारी क्यों बनाई।"
+  },
+  "Share your vitiligo story to help others: your diagnosis, treatment experiences and what has helped you live well with vitiligo, in India and beyond.": {
+    "hi": "दूसरों की मदद के लिए अपनी विटिलिगो की कहानी साझा करें: आपकी पहचान कैसे हुई, इलाज के अनुभव और किस चीज़ ने आपको विटिलिगो के साथ अच्छी तरह जीने में मदद की।"
+  },
+  "Terms of use for OneVitiligo: the medical disclaimer, how you may use our vitiligo information, and the limits of health information found online.": {
+    "hi": "OneVitiligo की उपयोग की शर्तें: चिकित्सा अस्वीकरण, आप हमारी विटिलिगो जानकारी का उपयोग कैसे कर सकते हैं, और ऑनलाइन स्वास्थ्य जानकारी की सीमाएँ।"
+  },
+  "Noticed a white patch on your skin? Not every light patch is vitiligo. What to note, when to see a dermatologist and which questions to ask first.": {
+    "hi": "त्वचा पर सफ़ेद दाग दिखा है? हर हल्का दाग विटिलिगो नहीं होता। क्या ध्यान दें, त्वचा रोग विशेषज्ञ को कब दिखाएँ और पहले कौन से सवाल पूछें।"
+  },
+  "Vitiligo in children: what parents should know about diagnosis, safe treatment choices, school life, sun care and emotional support for your child.": {
+    "hi": "बच्चों में विटिलिगो: माता-पिता को पहचान, सुरक्षित इलाज के विकल्प, स्कूल की ज़िंदगी, धूप से बचाव और बच्चे को भावनात्मक सहारा देने के बारे में क्या जानना चाहिए।"
+  },
+  "How family members, partners and friends can support someone with vitiligo: what to say, what to avoid and how to help without intruding.": {
+    "hi": "परिवार के सदस्य, जीवनसाथी और दोस्त विटिलिगो वाले व्यक्ति का साथ कैसे दें: क्या कहें, किन बातों से बचें और दख़ल दिए बिना कैसे मदद करें।"
+  },
+  "Supporting Someone with Vitiligo: Family Guide": {
+    "hi": "विटिलिगो वाले व्यक्ति का साथ देना: परिवार के लिए गाइड"
+  },
+  "Long-Term Vitiligo: Outlook & Next Steps": {
+    "hi": "लंबे समय से विटिलिगो: आगे की राह और अगले कदम"
+  },
+  "Vitiligo Information & Support for Everyone": {
+    "hi": "सभी के लिए विटिलिगो की जानकारी और सहायता"
+  },
+  "Clear, evidence-based vitiligo information, treatment guidance and everyday support for people around the world, for you, your child or someone you love.": {
+    "hi": "दुनिया भर के लोगों के लिए विटिलिगो की साफ़, प्रमाण-आधारित जानकारी, इलाज से जुड़ा मार्गदर्शन और रोज़मर्रा की सहायता, आपके लिए, आपके बच्चे के लिए या किसी अपने के लिए।"
+  },
+  "Share your vitiligo story to help others around the world: your diagnosis, treatment experiences and what has helped you live well with vitiligo.": {
+    "hi": "दुनिया भर के दूसरों की मदद के लिए अपनी विटिलिगो की कहानी साझा करें: आपकी पहचान कैसे हुई, इलाज के अनुभव और किस चीज़ ने आपको विटिलिगो के साथ अच्छी तरह जीने में मदद की।"
   }
 }

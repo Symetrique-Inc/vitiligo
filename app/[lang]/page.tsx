@@ -10,9 +10,9 @@ import { LandingAbout } from '@/components/landing/LandingAbout';
 import { WebMcpTools } from '@/components/WebMcpTools';
 
 export const generateMetadata = (): Promise<Metadata> => pageMetadata({
-  title: 'Vitiligo Information & Support in India',
+  title: 'Vitiligo Information & Support for Everyone',
   description:
-    'Explore clear vitiligo patient education, treatment information and everyday support for people in India and beyond, for you, your child or someone you love.',
+    'Clear, evidence-based vitiligo information, treatment guidance and everyday support for people around the world, for you, your child or someone you love.',
   path: '/',
   image: { url: '/images/hero-panoramic.jpg', width: 1200, height: 630, alt: 'OneVitiligo - Living with vitiligo community' },
 });

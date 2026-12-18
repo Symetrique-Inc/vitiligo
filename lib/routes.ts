@@ -45,8 +45,8 @@ export function isIndexable(path: string, locale: UrlLocale): boolean {
 }
 
 export const ROUTES: SiteRoute[] = [
-  { path: '/', label: 'Home', title: 'Vitiligo Information & Support in India', kind: 'page', sources: ['app/[lang]/page.tsx', 'components/landing'] },
-  { path: '/understand-vitiligo', label: 'Understand vitiligo', title: 'What Is Vitiligo? Causes, Types & Diagnosis', kind: 'guide', sources: ['app/[lang]/understand-vitiligo/page.tsx', 'app/[lang]/understand-vitiligo/layout.tsx', 'components/guide/GuidePigmentDiagram.tsx'] },
+  { path: '/', label: 'Home', title: 'Vitiligo Information & Support for Everyone', kind: 'page', sources: ['app/[lang]/page.tsx', 'components/landing'] },
+  { path: '/understand-vitiligo', label: 'Understand vitiligo', title: 'What Is Vitiligo? Causes, Types & Diagnosis', kind: 'guide', sources: ['app/[lang]/understand-vitiligo/page.tsx', 'app/[lang]/understand-vitiligo/UnderstandVitiligoContent.tsx', 'app/[lang]/understand-vitiligo/layout.tsx', 'components/guide/GuidePigmentDiagram.tsx'] },
   { path: '/understand-vitiligo/biology', label: 'How vitiligo affects the skin', title: 'How Melanocytes Work in Vitiligo', parent: '/understand-vitiligo', kind: 'guide', sources: ['app/[lang]/understand-vitiligo/biology', 'components/BiologyInfographic.tsx'] },
   { path: '/understand-vitiligo/stigma-and-misconceptions', label: 'Stigma, myths & facts', title: 'Vitiligo Stigma, Myths & Facts', parent: '/understand-vitiligo', kind: 'guide', sources: ['app/[lang]/understand-vitiligo/stigma-and-misconceptions', 'components/StigmaCarousel.tsx'] },
   { path: '/treatment-and-care', label: 'Treatment and care', title: 'Vitiligo Treatment Options: Creams & UVB', kind: 'guide', sources: ['app/[lang]/treatment-and-care'] },
@@ -55,9 +55,9 @@ export const ROUTES: SiteRoute[] = [
   { path: '/journey-noticed', label: 'Noticed a white patch', title: 'Noticed a White Patch on Your Skin?', kind: 'guide', sources: ['app/[lang]/journey-noticed', 'components/guide/journeyData.ts'] },
   { path: '/journey-changing', label: 'Patches changing', title: 'Vitiligo Patches Changing: What It Means', kind: 'guide', sources: ['app/[lang]/journey-changing', 'components/guide/journeyData.ts'] },
   { path: '/journey-steady', label: 'Stable vitiligo', title: 'Living with Stable Vitiligo: Management & Care', kind: 'guide', sources: ['app/[lang]/journey-steady', 'components/guide/journeyData.ts'] },
-  { path: '/journey-long-journey', label: 'Long-term vitiligo', title: 'Living with Long-Term Vitiligo: Long-Term Outlook', kind: 'guide', sources: ['app/[lang]/journey-long-journey', 'components/guide/journeyData.ts'] },
+  { path: '/journey-long-journey', label: 'Long-term vitiligo', title: 'Long-Term Vitiligo: Outlook & Next Steps', kind: 'guide', sources: ['app/[lang]/journey-long-journey', 'components/guide/journeyData.ts'] },
   { path: '/journey-for-my-child', label: 'Vitiligo in children', title: 'Vitiligo in Children: A Guide for Parents', kind: 'guide', sources: ['app/[lang]/journey-for-my-child', 'components/guide/journeyData.ts'] },
-  { path: '/journey-for-loved-ones', label: 'Supporting someone', title: 'Supporting Someone with Vitiligo: Family & Partner Guide', kind: 'guide', sources: ['app/[lang]/journey-for-loved-ones', 'components/guide/journeyData.ts'] },
+  { path: '/journey-for-loved-ones', label: 'Supporting someone', title: 'Supporting Someone with Vitiligo: Family Guide', kind: 'guide', sources: ['app/[lang]/journey-for-loved-ones', 'components/guide/journeyData.ts'] },
   { path: '/about', label: 'About', title: 'About OneVitiligo — An Initiative by Symetrique', kind: 'page', sources: ['app/[lang]/about'] },
   { path: '/medical-advisory-board', label: 'Medical advisory board', title: 'Medical Advisory Board & Clinical Reviewers', kind: 'page', sources: ['app/[lang]/medical-advisory-board'], untranslated: ['hi'] },
   { path: '/editorial-policy', label: 'Editorial policy', title: 'Editorial Policy & Medical Sourcing Standards', kind: 'page', sources: ['app/[lang]/editorial-policy'], untranslated: ['hi'] },
