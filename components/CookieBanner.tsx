@@ -14,7 +14,7 @@ export const CookieBanner: React.FC = () => {
     localStorage.setItem('vitiligo_hub_cookie_consent', choice);
     window.dispatchEvent(
       new CustomEvent('onevitiligo-cookie-consent', {
-        detail: { analytics: choice === 'all'|| 'essential' },
+        detail: { analytics: choice === 'all' },
       }),
     );
     setHasConsented(true);
