@@ -1,4 +1,5 @@
 import React from 'react';
+import { INDEXABLE_LOCALES } from '@/lib/routes';
 
 export function JsonLd() {
   const schema = {
@@ -15,7 +16,7 @@ export function JsonLd() {
           'url': 'https://www.onevitiligo.com/images/onevitiligo-logo.png',
           'caption': 'OneVitiligo Logo',
         },
-        'description': 'OneVitiligo is an independent global educational platform providing evidence-based vitiligo information, clinical research updates, and community support in 7 languages.',
+        'description': 'OneVitiligo is an independent global educational platform providing evidence-based vitiligo information, clinical research updates, and community support.',
         'parentOrganization': {
           '@type': 'Organization',
           'name': 'Symetrique Inc.',
@@ -45,7 +46,7 @@ export function JsonLd() {
         'publisher': {
           '@id': 'https://www.onevitiligo.com/#organization',
         },
-        'inLanguage': ['en', 'hi', 'mr', 'te', 'ta', 'kn', 'bn'],
+        'inLanguage': INDEXABLE_LOCALES,
       },
       {
         '@type': 'MedicalCondition',

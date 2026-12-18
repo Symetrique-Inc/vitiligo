@@ -1,0 +1,71 @@
+import type { UrlLocale } from '@/lib/i18n';
+
+/**
+ * Every public page, in one place. Used by the sitemap and by the per-page
+ * structured data (BreadcrumbList, MedicalWebPage, Article).
+ *
+ * - label:   short name shown in the breadcrumb trail (translated for /hi/ pages from data/en_translations.json)
+ * - title:   the page's title, as in its metadata
+ * - parent:  path of the parent page in the breadcrumb trail ('/' when omitted)
+ * - kind:    'guide' = health guide (MedicalWebPage), 'article' = dated news page (Article), 'page' = other
+ * - sources: files whose latest git commit date is the page's "last modified" date
+ * - untranslated: URL languages whose copy of the page is not fully translated yet. That copy still
+ *   works for visitors but is kept out of search (noindex, no hreflang, not in the sitemap).
+ *
+ * When a real, confirmed clinician has reviewed a guide, add
+ *   review: { reviewerName, reviewerUrl, lastReviewed: 'YYYY-MM-DD' }
+ * and the guide's structured data will include reviewedBy / lastReviewed.
+ * Never add a reviewer who has not actually reviewed the page.
+ */
+export interface SiteRoute {
+  path: string;
+  label: string;
+  title: string;
+  parent?: string;
+  kind: 'guide' | 'article' | 'page';
+  sources: string[];
+  review?: { reviewerName: string; reviewerUrl: string; lastReviewed: string };
+  untranslated?: UrlLocale[];
+}
+
+/**
+ * URL languages search engines may index. Hindi pages work for visitors but stay out of search
+ * (noindex, no hreflang, not in the sitemap) until a native speaker has reviewed the Hindi text.
+ * Add 'hi' here once that review is done.
+ */
+export const INDEXABLE_LOCALES: UrlLocale[] = ['en'];
+
+/**
+ * Whether this page's copy in this URL language should be indexed: the language is open for
+ * indexing and the page is fully translated (English always is).
+ */
+export function isIndexable(path: string, locale: UrlLocale): boolean {
+  if (locale === 'en') return true;
+  return INDEXABLE_LOCALES.includes(locale) && !ROUTES.find((r) => r.path === path)?.untranslated?.includes(locale);
+}
+
+export const ROUTES: SiteRoute[] = [
+  { path: '/', label: 'Home', title: 'Vitiligo Information & Support in India', kind: 'page', sources: ['app/[lang]/page.tsx', 'components/landing'] },
+  { path: '/understand-vitiligo', label: 'Understand vitiligo', title: 'What Is Vitiligo? Causes, Types & Diagnosis', kind: 'guide', sources: ['app/[lang]/understand-vitiligo/page.tsx', 'app/[lang]/understand-vitiligo/layout.tsx', 'components/guide/GuidePigmentDiagram.tsx'] },
+  { path: '/understand-vitiligo/biology', label: 'How vitiligo affects the skin', title: 'How Melanocytes Work in Vitiligo', parent: '/understand-vitiligo', kind: 'guide', sources: ['app/[lang]/understand-vitiligo/biology', 'components/BiologyInfographic.tsx'] },
+  { path: '/understand-vitiligo/stigma-and-misconceptions', label: 'Stigma, myths & facts', title: 'Vitiligo Stigma, Myths & Facts', parent: '/understand-vitiligo', kind: 'guide', sources: ['app/[lang]/understand-vitiligo/stigma-and-misconceptions', 'components/StigmaCarousel.tsx'] },
+  { path: '/treatment-and-care', label: 'Treatment and care', title: 'Vitiligo Treatment Options: Creams & UVB', kind: 'guide', sources: ['app/[lang]/treatment-and-care'] },
+  { path: '/latest-developments', label: 'Latest developments', title: 'Latest Vitiligo Research & Treatment News', kind: 'article', sources: ['app/[lang]/latest-developments'] },
+  { path: '/living-with-vitiligo', label: 'Living with vitiligo', title: 'Living with Vitiligo: Daily Life & Sun Care', kind: 'guide', sources: ['app/[lang]/living-with-vitiligo'] },
+  { path: '/journey-noticed', label: 'Noticed a white patch', title: 'Noticed a White Patch on Your Skin?', kind: 'guide', sources: ['app/[lang]/journey-noticed', 'components/guide/journeyData.ts'] },
+  { path: '/journey-changing', label: 'Patches changing', title: 'Vitiligo Patches Changing: What It Means', kind: 'guide', sources: ['app/[lang]/journey-changing', 'components/guide/journeyData.ts'] },
+  { path: '/journey-steady', label: 'Stable vitiligo', title: 'Living with Stable Vitiligo: Management & Care', kind: 'guide', sources: ['app/[lang]/journey-steady', 'components/guide/journeyData.ts'] },
+  { path: '/journey-long-journey', label: 'Long-term vitiligo', title: 'Living with Long-Term Vitiligo: Long-Term Outlook', kind: 'guide', sources: ['app/[lang]/journey-long-journey', 'components/guide/journeyData.ts'] },
+  { path: '/journey-for-my-child', label: 'Vitiligo in children', title: 'Vitiligo in Children: A Guide for Parents', kind: 'guide', sources: ['app/[lang]/journey-for-my-child', 'components/guide/journeyData.ts'] },
+  { path: '/journey-for-loved-ones', label: 'Supporting someone', title: 'Supporting Someone with Vitiligo: Family & Partner Guide', kind: 'guide', sources: ['app/[lang]/journey-for-loved-ones', 'components/guide/journeyData.ts'] },
+  { path: '/about', label: 'About', title: 'About OneVitiligo — An Initiative by Symetrique', kind: 'page', sources: ['app/[lang]/about'] },
+  { path: '/medical-advisory-board', label: 'Medical advisory board', title: 'Medical Advisory Board & Clinical Reviewers', kind: 'page', sources: ['app/[lang]/medical-advisory-board'], untranslated: ['hi'] },
+  { path: '/editorial-policy', label: 'Editorial policy', title: 'Editorial Policy & Medical Sourcing Standards', kind: 'page', sources: ['app/[lang]/editorial-policy'], untranslated: ['hi'] },
+  { path: '/resources', label: 'Resources', title: 'Vitiligo Support & Mental Health Resources', kind: 'page', sources: ['app/[lang]/resources', 'content/siteContent.ts'] },
+  { path: '/faqs', label: "FAQ's", title: 'Vitiligo FAQs: Treatment, Children & Pregnancy', kind: 'page', sources: ['app/[lang]/faqs', 'components/faq', 'data/faqData.ts'], untranslated: ['hi'] },
+  { path: '/expert-insights', label: 'Expert insights', title: 'Vitiligo Expert Advice & Dermatologist Q&A', kind: 'page', sources: ['app/[lang]/expert-insights', 'content/siteContent.ts', 'components/AskExpertForm.tsx'] },
+  { path: '/share', label: 'Share your story', title: 'Share Your Vitiligo Story', kind: 'page', sources: ['app/[lang]/share'] },
+  { path: '/contact', label: 'Contact', title: 'Contact OneVitiligo & Community Support', kind: 'page', sources: ['app/[lang]/contact'] },
+  { path: '/privacy', label: 'Privacy policy', title: 'Privacy Policy', kind: 'page', sources: ['app/[lang]/privacy'] },
+  { path: '/terms', label: 'Terms of use', title: 'Terms of Use', kind: 'page', sources: ['app/[lang]/terms'] },
+];

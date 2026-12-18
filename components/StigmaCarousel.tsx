@@ -1,10 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/LocaleLink';
 import { ChevronLeft, ChevronRight, X, ArrowRight, HelpCircle, CheckCircle2 } from 'lucide-react';
 import { tenMyths } from '@/content/siteContent';
-import { PlaceholderTag } from '@/components/PlaceholderTag';
 import { useLanguage } from '@/components/LanguageContext';
 
 interface StigmaCarouselProps {

@@ -60,9 +60,10 @@ export const BiologyInfographic: React.FC = () => {
             <Sparkles className="w-3.5 h-3.5" />
             <span>{t('Cellular Mechanism Explained')}</span>
           </div>
-          <h2 id="biology-heading" className="text-3xl sm:text-4xl font-bold font-serif text-[#0B1F6B]">
+          <h1 id="biology-heading" className="text-3xl sm:text-4xl font-bold font-serif text-[#0B1F6B]">
             {t('What Happens in Vitiligo?')}
-          </h2>
+            <span className="block text-lg sm:text-xl text-[#1D5FE0] mt-1">{t('How vitiligo affects melanocytes and skin colour')}</span>
+          </h1>
           <p className="text-sm sm:text-base text-[#5B6785] mt-2">
             {t("Vitiligo develops when the body's immune system mistakenly attacks melanocytes, leading to a loss of pigment in certain areas of the skin.")}
           </p>

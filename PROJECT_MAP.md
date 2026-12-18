@@ -1,6 +1,6 @@
 # PROJECT_MAP — OneVitiligo (onevitiligo.com)
 
-Permanent briefing for future sessions. Written 2026-12-12 from a read of the source at commit `0b1349f`, updated the same day after SEO fixes 1–4 (www redirect, `lib/seo.ts`, permanent redirects, biology move, git-based sitemap) (branch `master`, remote `Symetrique-Inc/vitiligo`).
+Permanent briefing for future sessions. Written 2026-12-12 from a read of the source at commit `0b1349f` (branch `master`, remote `Symetrique-Inc/vitiligo`). Updated the same day for SEO fixes 1–4: www redirect, `lib/seo.ts`, permanent redirects, biology page move, git-based sitemap.
 Everything here was checked in the files unless marked **(unverified)**. Secrets are never recorded; env vars are listed by name only.
 
 Related docs in the repo: `README.md` and `PLACEHOLDERS.md` (older, still use the "Vitiligo Hub" name and are partly out of date), `PROJECT_GUIDE.md` (untracked, a Next.js primer for this repo), `AGENTS.md` (auto-written by `next dev`).
@@ -27,7 +27,7 @@ Related docs in the repo: `README.md` and `PLACEHOLDERS.md` (older, still use th
 | Database | Prisma ORM to **MySQL** | `prisma` / `@prisma/client` ^5.22.0 |
 | Fonts | `next/font/google`: Inter (body), Playfair Display (headings), Caveat (script) | |
 | Lint | ESLint 9 flat config + `eslint-config-next` (core-web-vitals + typescript) | |
-| Build | `prisma generate && next build --webpack` (Webpack is selected explicitly) | |
+| Build | `prisma generate && next build --webpack` (Webpack is selected explicitly). `app/sitemap.ts` runs `git log` at build time for `lastmod`; it still builds without git, just with no dates | |
 | Hosting | **Hostinger** Node hosting (commit messages, comments in `next.config.ts`, `start:hostinger` script running `server.js`) **(Hostinger setup itself unverified)**. A Docker setup also exists (`Dockerfile`, node:20-alpine, port 3000; `docker-compose.yml` maps 3004 to 3000). `CNAME` = `www.onevitiligo.com`, probably left over from GitHub Pages, since the app needs a Node server **(unverified)** | |
 | Tests | None (no test framework). `prisma/test-system.js` is a DB smoke script | |
 
@@ -79,6 +79,7 @@ npm scripts: `dev`, `build`, `start`, `start:hostinger` (custom `server.js`), `l
 ├─ middleware.ts                 Gate for /admin/* and /api/admin/* (checks only that a token exists)
 ├─ server.js                     Custom Node HTTP server for Hostinger
 ├─ next.config.ts                @ alias, permanent redirects, low-resource build settings, cacheComponents, partialPrefetching
+├─ .claude/launch.json           Dev-server config for Claude's preview tool (`next dev --webpack -p 3000`)
 ├─ Dockerfile / docker-compose.yml / .dockerignore
 └─ README.md, PLACEHOLDERS.md, PROJECT_GUIDE.md, AGENTS.md, CNAME
 ```
@@ -95,7 +96,6 @@ Each page renders its own `<Header />` and `<Footer />`. There is **no shared pu
 - `components/guide/journeyData.ts` for the journey guides
 - `content/siteContent.ts` for expert-insights, resources, the stigma carousel and the doctor checklist
 - `data/faqData.ts` for the FAQ Centre and its FAQPage schema
-- `data/stories.json` for `StoryFilterGrid` (no longer rendered anywhere since `/patient-journeys` was removed)
 
 **i18n flow** (`components/LanguageContext.tsx`):
 ```
@@ -205,6 +205,7 @@ Canonical domain: `https://www.onevitiligo.com`. "Layout" means the metadata is 
 - **Long-form guide**: compose `components/guide/*`. For a journey-style page, add a `JourneyPageData` export in `journeyData.ts` and a 20-line page using `JourneyPageTemplate`.
 - **Text**: wrap every user-visible string in `t('English text')`, or `tById('VTH-xxxxx', 'English fallback')` for VTH-keyed blocks. Add the translations to `data/en_translations.json` and `data/vth_translations.json`, and add the key to the DB through the admin UI.
 - **Imports**: use the `@/` alias from the repo root.
+- **Site URL**: use `SITE_URL` / `SITE_NAME` from `@/lib/seo` instead of hard-coding the domain or brand.
 - **Components**: PascalCase file names and **named exports** (`export const X: React.FC` or `export function X`). Feature groups go in subfolders.
 - **Routes**: kebab-case. Moved or legacy routes get a permanent redirect in `next.config.ts`; don't create `redirect()` stub pages. Update internal links to the final URL.
 - **Styling**:
@@ -228,19 +229,23 @@ Canonical domain: `https://www.onevitiligo.com`. "Layout" means the metadata is 
 7. **Dead code** (no importers found):
    - Components: AboutSymetrique, AskChatbot, AudienceCards, ContentReviewStamp, CulturalBeliefs, DermatologistSteps, DoctorChecklist, FindDoctorModal, FiveSectionCards, Hero, HomeBeginSection, HomeMythsSection, KeyNumbersLancet, MythsFactsCarousel, QuickHelpIcons, SkinBiologyComparison, SourcesBlock, StarterQuiz, StatBanner, TopicTiles, TreatmentJourneyCycle, TwoPerspectives, UnderstandAccordion, WalkInMySkinTimeline
    - `lib/tokens.ts`
-   - Data: `data/clinical_assumptions.json`, plus `faqs.json`, `myths.json` and `topics.json` (only used by dead components)
+   - Data: `data/clinical_assumptions.json`, plus `faqs.json`, `myths.json`, `topics.json` and `stories.json` (only used by dead components)
    - `StoryFilterGrid`, `WorldMap` (only used by the deleted `/patient-journeys` and `/global-data` pages)
    - Confirm before deleting: the earlier import search was grep-based.
 8. **Duplication**: two FAQ datasets (`faqData.ts` is active). Myths exist both in `siteContent.tenMyths` and `myths.json`. Nav links are duplicated across Header `NAV_ITEMS`, the Header search list, Footer, `WebMcpTools`, `sitemap.ts` and `llms.txt`.
 9. **Duplicate `id="main-content"`** (root layout and pages), and `<h1>` font sizes differ from page to page.
 10. **`prisma/dev.db`** is a tracked SQLite file that does not match the MySQL datasource. It's misleading.
 11. **Placeholders still live**: the review stamp in `siteContent.ts` (`[Reviewer name…]`), legal pages, source links, and forms (about partner, contact, ask-the-expert) that don't submit anywhere. The `README` says `/find-a-doctor` is a coming-soon directory, but it now redirects to `/resources`.
-12. **The public `/api/translations` route** returns `error.message` on 500 and runs DB queries on every non-English page load, with no caching seen.
+12. **Stale generated types**: after deleting or moving a route, `tsc` reports errors from `.next/dev/types/validator.ts` pointing at the old route. These are not source errors; running `next dev` again (or deleting `.next/`) regenerates them.
+13. **Hard-coded links in unused components** (`FiveSectionCards`, `AudienceCards`, `StarterQuiz`, `StatBanner`, `QuickHelpIcons`, `data/topics.json`) still point at old URLs such as `/my-life` or `/global-data`. The redirects cover them, but update the links before reusing any of these components.
+14. **The public `/api/translations` route** returns `error.message` on 500 and runs DB queries on every non-English page load, with no caching seen.
 
 ## 10. Open questions
 
 - Production hosting: Hostinger Node app (via `server.js`) or the Docker container? What deploys on push? There are no CI files.
 - Is `CNAME` still used?
+- Does Hostinger pass the original `Host` header to Node, so the bare-domain → www redirect in `next.config.ts` fires? Check with `curl -sI https://onevitiligo.com/faqs` after deploy.
+- Does the Hostinger build have `.git` available? If not, the sitemap ships without `lastmod`.
 - Which branch is production: `master` (current) or `main` (both exist on origin)?
 - Is the live DB seeded from `prisma/seed.js`, from `dbInit.ts`, or both? Is the default admin password still active in production?
 - Are non-English pages meant to be indexed? If so, locale routes and hreflang are needed.

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/LocaleLink';
 import { ChevronRight, ArrowRight, BookOpen, Heart, Activity, Sparkles, FolderHeart } from 'lucide-react';
 import topicsData from '@/data/topics.json';
 

@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
+import Link from '@/components/LocaleLink';
 import { Sparkles, Building2, Users2, FlaskConical, HeartHandshake } from 'lucide-react';
 import { useLanguage } from '@/components/LanguageContext';
 

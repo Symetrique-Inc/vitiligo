@@ -61,9 +61,12 @@ export const FaqHero: React.FC<FaqHeroProps> = ({
         </div>
 
         {/* Editorial Heading */}
-        <h1 className="font-serif font-bold text-3xl sm:text-4xl md:text-5xl lg:text-[52px] leading-[1.15] text-[#0B1F6B] tracking-tight max-w-3xl mx-auto mb-4">
-          {t('Your Questions Deserve Clear Answers.')}
+        <h1 className="font-sans text-base sm:text-lg font-bold text-[#1D5FE0] tracking-tight mb-2">
+          {t('Vitiligo FAQs: treatment, diet, children and pregnancy')}
         </h1>
+        <p className="font-serif font-bold text-3xl sm:text-4xl md:text-5xl lg:text-[52px] leading-[1.15] text-[#0B1F6B] tracking-tight max-w-3xl mx-auto mb-4">
+          {t('Your Questions Deserve Clear Answers.')}
+        </p>
 
         {/* Supporting Text */}
         <p className="text-[#1E2A4A] text-base sm:text-lg leading-relaxed max-w-2xl mx-auto mb-8 font-normal">

@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/LocaleLink';
 import { usePathname } from 'next/navigation';
+import { stripLocale } from '@/lib/i18n';
 import Image from 'next/image';
 import { Search, Globe, Menu, X, ChevronDown } from 'lucide-react';
 import { useLanguage, SUPPORTED_LOCALES, Locale } from '@/components/LanguageContext';
@@ -116,7 +117,7 @@ const NAV_ITEMS: NavItem[] = [
 ];
 
 export const Header: React.FC = () => {
-  const pathname = usePathname();
+  const pathname = stripLocale(usePathname() || '/');
   const { locale, setLocale, tById, t } = useLanguage();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);

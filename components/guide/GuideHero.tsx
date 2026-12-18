@@ -1,10 +1,13 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
+import Link from '@/components/LocaleLink';
 import Image from 'next/image';
 import { GuidePrintButton } from './GuidePrintButton';
 import { useLanguage } from '@/components/LanguageContext';
+
+// Search-phrase H1, shown as a short line between the label pill and the large subtitle.
+const HEADING_CLASS = 'font-sans text-base sm:text-lg font-bold text-[#1D5FE0] tracking-tight mt-1 mb-1';
 
 export interface GuideHeroIllustration {
   src: string;
@@ -21,6 +24,11 @@ export interface GuideHeroProps {
   edition: string;
   startHref: string;
   illustration?: GuideHeroIllustration;
+  /**
+   * Search-friendly H1 (e.g. "Vitiligo treatment options"). When set, it is the page's H1 and
+   * `title` is shown as the large subtitle; when absent, `title` stays the H1.
+   */
+  heading?: string;
 }
 
 export const GuideHero: React.FC<GuideHeroProps> = ({
@@ -32,6 +40,7 @@ export const GuideHero: React.FC<GuideHeroProps> = ({
   edition,
   startHref,
   illustration,
+  heading,
 }) => {
   const { t } = useLanguage();
 
@@ -171,10 +180,13 @@ export const GuideHero: React.FC<GuideHeroProps> = ({
               <span>{translatedEyebrow}</span>
             </div>
 
-            {/* H1 */}
-            <h1 className="font-serif font-bold text-2xl sm:text-3xl md:text-4xl lg:text-[38px] xl:text-[42px] leading-[1.16] -tracking-[1px] sm:-tracking-[1.5px] mt-1 mb-4 text-[#0B1F6B]">
-              {renderTwoToneTitle(title)}
-            </h1>
+            {/* H1: the search phrase when given, else the title */}
+            {heading && <h1 className={HEADING_CLASS}>{t(heading)}</h1>}
+            {React.createElement(
+              heading ? 'p' : 'h1',
+              { className: 'font-serif font-bold text-2xl sm:text-3xl md:text-4xl lg:text-[38px] xl:text-[42px] leading-[1.16] -tracking-[1px] sm:-tracking-[1.5px] mt-1 mb-4 text-[#0B1F6B]' },
+              renderTwoToneTitle(title),
+            )}
 
             {/* Intro paragraph */}
             <p className="text-[#1E2A4A] text-sm sm:text-[15.5px] leading-[1.68] m-0 mb-5 font-normal">
@@ -223,10 +235,13 @@ export const GuideHero: React.FC<GuideHeroProps> = ({
             <span>{translatedEyebrow}</span>
           </div>
 
-          {/* H1 */}
-          <h1 className="font-serif font-bold text-2xl sm:text-3xl md:text-4xl lg:text-[42px] leading-[1.16] -tracking-[1px] sm:-tracking-[1.5px] mt-1 mb-4 text-[#0B1F6B]">
-            {renderTwoToneTitle(title)}
-          </h1>
+          {/* H1: the search phrase when given, else the title */}
+          {heading && <h1 className={HEADING_CLASS}>{t(heading)}</h1>}
+          {React.createElement(
+            heading ? 'p' : 'h1',
+            { className: 'font-serif font-bold text-2xl sm:text-3xl md:text-4xl lg:text-[42px] leading-[1.16] -tracking-[1px] sm:-tracking-[1.5px] mt-1 mb-4 text-[#0B1F6B]' },
+            renderTwoToneTitle(title),
+          )}
 
           {/* Intro paragraph */}
           <p className="text-[#1E2A4A] text-base sm:text-[17px] leading-[1.68] m-0 mb-6 font-normal max-w-[720px]">

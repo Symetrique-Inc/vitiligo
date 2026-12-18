@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import '../globals.css';
+import { fontClassNames } from '@/lib/fonts';
 
 export const metadata: Metadata = {
   robots: {
@@ -13,11 +15,16 @@ export const metadata: Metadata = {
   },
 };
 
+// The admin area has its own root layout: the public pages' root layout lives in app/[lang].
 export default function AdminRootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return (
+    <html lang="en" className={`${fontClassNames} h-full`}>
+      <body className="min-h-full font-sans antialiased">{children}</body>
+    </html>
+  );
 }
 

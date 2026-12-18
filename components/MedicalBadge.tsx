@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/LocaleLink';
 import { ShieldCheck, Share2, Printer, Check, BookOpen } from 'lucide-react';
 import { useLanguage } from '@/components/LanguageContext';
 
@@ -13,9 +13,10 @@ interface MedicalBadgeProps {
 }
 
 export const MedicalBadge: React.FC<MedicalBadgeProps> = ({
-  reviewerName = "Dr. Rashmi Sharma, MD & Dr. Marcus Vance, MD, FAAD",
-  reviewerTitle = "Global Medical Advisory Board",
-  date = "October 2026",
+  // No default reviewer: name a reviewer only if that person actually reviewed the page.
+  reviewerName,
+  reviewerTitle = "Medical Advisory Board",
+  date,
   sources = [
     { name: "American Academy of Dermatology (AAD) Vitiligo Guidelines", url: "https://www.aad.org" },
     { name: "International Federation of Pigment Cell Societies (IFPCS)", url: "https://ifpcs.org" },
@@ -60,17 +61,23 @@ export const MedicalBadge: React.FC<MedicalBadgeProps> = ({
         </div>
         <div>
           <div className="flex items-center space-x-2">
-            <span className="font-semibold text-[#0B1F6B]">{t('Medically Reviewed')}</span>
-            <span className="text-xs bg-[#E3F6EF] text-[#1FA37A] font-medium px-2 py-0.5 rounded-full">
-              {t('Updated')} {date}
+            <span className="font-semibold text-[#0B1F6B]">
+              {reviewerName ? t('Medically Reviewed') : t('Sources & references')}
             </span>
+            {date && (
+              <span className="text-xs bg-[#E3F6EF] text-[#1FA37A] font-medium px-2 py-0.5 rounded-full">
+                {t('Updated')} {date}
+              </span>
+            )}
           </div>
-          <p className="text-xs text-[#5B6785] mt-0.5">
-            {t('By')} <span className="font-medium text-[#1E2A4A]">{reviewerName}</span> (
-            <Link href="/medical-advisory-board" className="text-[#1D5FE0] hover:underline font-medium">
-              {reviewerTitle}
-            </Link>)
-          </p>
+          {reviewerName && (
+            <p className="text-xs text-[#5B6785] mt-0.5">
+              {t('By')} <span className="font-medium text-[#1E2A4A]">{reviewerName}</span> (
+              <Link href="/medical-advisory-board" className="text-[#1D5FE0] hover:underline font-medium">
+                {reviewerTitle}
+              </Link>)
+            </p>
+          )}
         </div>
       </div>
 

@@ -1,0 +1,15 @@
+import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo';
+import { JourneyPageTemplate } from '@/components/guide/JourneyPageTemplate';
+import { journeyNoticedData } from '@/components/guide/journeyData';
+
+export const generateMetadata = (): Promise<Metadata> => pageMetadata({
+  title: 'Noticed a White Patch on Your Skin?',
+  description:
+    'Not every light patch is vitiligo. What to note, when to see a dermatologist and what questions to ask first.',
+  path: '/journey-noticed',
+});
+
+export default function JourneyNoticedPage() {
+  return <JourneyPageTemplate data={journeyNoticedData} />;
+}

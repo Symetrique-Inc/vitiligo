@@ -47,6 +47,8 @@ export interface JourneyPageData {
   metaTitle: string;
   metaDescription: string;
   eyebrow: string;
+  /** Search-friendly H1 shown above the hero title. */
+  seoHeading: string;
   heroTitle: string;
   lead: string;
   edition: string;
@@ -66,6 +68,7 @@ export const journeyNoticedData: JourneyPageData = {
   metaDescription:
     'You may want an answer quickly without knowing which information to trust. First understand the patch; a treatment decision comes after that.',
   eyebrow: 'I have noticed a white patch',
+  seoHeading: 'White patches on skin: what to do first',
   heroTitle: 'A new patch can bring questions. Start with clarity.',
   lead: 'You may want an answer quickly without knowing which information to trust. First understand the patch; a treatment decision comes after that.',
   edition: 'EXPANDED PATIENT GUIDE · 3 MIN READ',
@@ -235,6 +238,8 @@ export const journeyNoticedData: JourneyPageData = {
         { href: '/journey-changing', label: 'Understand changes →' },
         { href: '/understand-vitiligo', label: 'Understand the condition →' },
         { href: '/living-with-vitiligo', label: 'Handle everyday questions →' },
+        { href: '/understand-vitiligo/stigma-and-misconceptions', label: 'Vitiligo myths: is it contagious? →' },
+        { href: '/treatment-and-care', label: 'Vitiligo treatment options →' },
       ],
       nextChapter: {
         id: 'related',
@@ -250,6 +255,7 @@ export const journeyChangingData: JourneyPageData = {
   metaDescription:
     'New patches can make the future feel uncertain. This journey explains the choices that matter when the main concern is ongoing change.',
   eyebrow: 'My patches are changing',
+  seoHeading: 'Vitiligo spreading or changing: what it means',
   heroTitle: 'Understand the change. Understand the purpose of treatment.',
   lead: 'New patches can make the future feel uncertain. This journey explains the choices that matter when the main concern is ongoing change.',
   edition: 'EXPANDED PATIENT GUIDE · 4 MIN READ',
@@ -442,6 +448,7 @@ export const journeySteadyData: JourneyPageData = {
   metaDescription:
     'A quiet period can create room to consider restoring colour, maintaining it, exploring a procedure or choosing not to pursue pigment treatment.',
   eyebrow: 'My patches seem steady',
+  seoHeading: 'Stable vitiligo: care and treatment choices',
   heroTitle: 'When skin seems steady, choose what matters next.',
   lead: 'A quiet period can create room to consider restoring colour, maintaining it, exploring a procedure or choosing not to pursue pigment treatment.',
   edition: 'EXPANDED PATIENT GUIDE · 4 MIN READ',
@@ -625,6 +632,7 @@ export const journeyLongJourneyData: JourneyPageData = {
   metaDescription:
     'Another list of remedies may not help. What matters is why an earlier plan was limited, what has changed and what would make the next option worth considering.',
   eyebrow: 'I have lived with vitiligo for a while',
+  seoHeading: 'Long-term vitiligo: outlook and next steps',
   heroTitle: 'Your history should move the conversation forward.',
   lead: 'Another list of remedies may not help. What matters is why an earlier plan was limited, what has changed and what would make the next option worth considering.',
   edition: 'EXPANDED PATIENT GUIDE · 4 MIN READ',
@@ -790,6 +798,7 @@ export const journeyForMyChildData: JourneyPageData = {
   metaDescription:
     'You may be balancing treatment questions, school life and your own worry. Separate clinical choices from everyday support, with room for your child’s voice.',
   eyebrow: 'I am here for my child',
+  seoHeading: 'Vitiligo in children: a guide for parents',
   heroTitle: 'A skin-care plan should also fit their childhood.',
   lead: 'You may be balancing treatment questions, school life and your own worry. Separate clinical choices from everyday support, with room for your child’s voice.',
   edition: 'EXPANDED PATIENT GUIDE · 4 MIN READ',
@@ -1004,6 +1013,10 @@ export const journeyForMyChildData: JourneyPageData = {
           href: '/living-with-vitiligo',
           label: 'Explore everyday life and support →',
         },
+        {
+          href: '/faqs',
+          label: 'Vitiligo FAQs: children, school and diet →',
+        },
       ],
       nextChapter: {
         id: 'related',
@@ -1020,6 +1033,7 @@ export const journeyForLovedOnesData: JourneyPageData = {
   metaDescription:
     'Learn how to offer reassurance, understand their choices and support them without making them feel defined by their condition. Understand what vitiligo means and direct them to treatment and care.',
   eyebrow: 'I am here for my loved ones',
+  seoHeading: 'Supporting someone with vitiligo',
   heroTitle: 'Support them with clarity, empathy and informed choices.',
   lead:
     'Learn how to offer reassurance, understand their choices and support them without making them feel defined by their condition. Understand what vitiligo means and direct them to treatment and care.',

@@ -1,6 +1,8 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+import { DEFAULT_LOCALE, isUrlLocale, localizeHref, stripLocale, type UrlLocale } from '@/lib/i18n';
 import vthTranslations from '@/data/vth_translations.json';
 import enTranslations from '@/data/en_translations.json';
 import legacyTranslationsData from '@/data/translations.json';
@@ -25,6 +27,8 @@ export type TranslateFunction = {
 
 interface LanguageContextType {
   locale: Locale;
+  /** Language of the current URL: 'hi' on /hi/... pages, otherwise 'en'. Links use it to stay in that language. */
+  urlLocale: UrlLocale;
   setLocale: (l: Locale) => void;
   /** Look up a translation by VTH block ID; falls back to English */
   tById: (id: string, fallback?: string) => string;
@@ -43,6 +47,7 @@ Object.assign(defaultTranslate, legacyTranslationsData.en);
 
 const LanguageContext = createContext<LanguageContextType>({
   locale: 'en',
+  urlLocale: 'en',
   setLocale: () => {},
   tById: (id: string, fallback?: string) => fallback ?? id,
   t: defaultTranslate,
@@ -52,8 +57,15 @@ const LanguageContext = createContext<LanguageContextType>({
   isLoading: false,
 });
 
-export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [locale, setLocaleState] = useState<Locale>('en');
+export const LanguageProvider: React.FC<{ children: React.ReactNode; urlLocale?: UrlLocale }> = ({
+  children,
+  urlLocale = DEFAULT_LOCALE,
+}) => {
+  // Languages with their own URL (/hi/...) come from the URL, so the server renders them translated.
+  // Other languages are chosen in the browser and translated after load on the English URLs.
+  const [locale, setLocaleState] = useState<Locale>(urlLocale);
+  const pathname = usePathname() || '/';
+  const router = useRouter();
   const [previewMode, setPreviewModeState] = useState<boolean>(false);
   const [dynamicTranslations, setDynamicTranslations] = useState<Record<string, string>>({});
   const [dynamicVthMap, setDynamicVthMap] = useState<Record<string, string>>({});
@@ -63,9 +75,14 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   useEffect(() => {
     try {
       const saved = localStorage.getItem('onevitiligo_locale') as Locale | null;
-      if (saved && SUPPORTED_LOCALES.some((l) => l.code === saved)) {
-        setLocaleState(saved);
-        document.documentElement.lang = saved;
+      if (urlLocale === DEFAULT_LOCALE && saved && saved !== DEFAULT_LOCALE && SUPPORTED_LOCALES.some((l) => l.code === saved)) {
+        if (isUrlLocale(saved)) {
+          // A visitor who chose Hindi before: send them to the Hindi URL of this page.
+          router.replace(localizeHref(`${window.location.pathname}${window.location.search}${window.location.hash}`, saved));
+        } else {
+          setLocaleState(saved);
+          document.documentElement.lang = saved;
+        }
       }
 
       // Check preview mode in URL or localStorage
@@ -78,7 +95,8 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     } catch {
       // localStorage unavailable in SSR
     }
-  }, []);
+    // Runs once per provider: the provider is keyed by URL language, and the router is stable.
+  }, [urlLocale, router]);
 
   // Fetch latest published or draft translations from CMS database
   const fetchTranslations = useCallback(async (targetLocale: Locale, isPreview: boolean) => {
@@ -110,17 +128,24 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   const setLocale = useCallback(
     (l: Locale) => {
-      setLocaleState(l);
       try {
         localStorage.setItem('onevitiligo_locale', l);
       } catch {
         /* ignore */
       }
+      // Moving to or from a language with its own URL is a navigation, not an in-place swap.
+      const target: UrlLocale = isUrlLocale(l) ? l : DEFAULT_LOCALE;
+      if (target !== urlLocale) {
+        const here = typeof window !== 'undefined' ? `${window.location.search}${window.location.hash}` : '';
+        router.push(localizeHref(`${stripLocale(pathname)}${here}`, target));
+        return;
+      }
+      setLocaleState(l);
       if (typeof document !== 'undefined') {
         document.documentElement.lang = l;
       }
     },
-    []
+    [urlLocale, pathname, router]
   );
 
   const setPreviewMode = useCallback((enabled: boolean) => {
@@ -215,6 +240,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     <LanguageContext.Provider
       value={{
         locale,
+        urlLocale,
         setLocale,
         tById,
         t,

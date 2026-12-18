@@ -39,3 +39,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# python assistant service
+assistant/.venv/
+assistant/.cache/
+__pycache__/
+.pytest_cache/
+!assistant/.env.example
+
+# local database copy (contains data and local credentials)
+.local-db/

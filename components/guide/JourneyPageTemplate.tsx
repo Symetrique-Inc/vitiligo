@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
+import Link from '@/components/LocaleLink';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { GuideHero } from './GuideHero';
@@ -37,6 +37,7 @@ export const JourneyPageTemplate: React.FC<JourneyPageTemplateProps> = ({ data }
         crumbLabel="← All starting points"
         crumbHref="/#start"
         eyebrow={data.eyebrow}
+        heading={data.seoHeading}
         title={data.heroTitle}
         lead={data.lead}
         edition={data.edition}

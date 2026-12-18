@@ -1,9 +1,9 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
+import Link from '@/components/LocaleLink';
 import { HeartHandshake, ShieldCheck, Share2, ArrowRight } from 'lucide-react';
-import { PlaceholderTag } from '@/components/PlaceholderTag';
+import { StatusBadge } from '@/components/StatusBadge';
 
 export const AboutSymetrique: React.FC = () => {
   return (
@@ -121,7 +121,7 @@ export const AboutSymetrique: React.FC = () => {
               className="px-6 py-3 rounded-full text-xs sm:text-sm font-semibold bg-white text-[#0B1F6B] hover:bg-blue-50 transition-colors shadow-sm inline-flex items-center"
             >
               <span>Share your experience →</span>
-              <PlaceholderTag label="Coming Soon" />
+              <StatusBadge label="Coming Soon" />
             </Link>
 
             <Link

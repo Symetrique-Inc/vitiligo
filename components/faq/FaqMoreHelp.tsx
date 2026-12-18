@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
+import Link from '@/components/LocaleLink';
 import { BookOpen, Pill, Heart, Users, ArrowRight } from 'lucide-react';
 import { useLanguage } from '@/components/LanguageContext';
 
