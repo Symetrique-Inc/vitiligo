@@ -11097,12 +11097,6 @@
   "Explore clinician perspectives on vitiligo diagnosis, autoimmune biology and treatment goals, alongside patient perspectives and expert Q&A.": {
     "hi": "विटिलिगो की जांच, ऑटोइम्यून जीव विज्ञान और इलाज के लक्ष्यों पर डॉक्टरों का नज़रिया पढ़ें, साथ ही मरीज़ों के अनुभव और विशेषज्ञों के सवाल-जवाब।"
   },
-  "Vitiligo FAQs: Treatment, Children & Pregnancy": {
-    "hi": "विटिलिगो के सवाल-जवाब: इलाज, बच्चे और गर्भावस्था"
-  },
-  "Browse answers about vitiligo diagnosis, creams, phototherapy, diet, sunscreen, relationships, children, pregnancy and everyday care.": {
-    "hi": "विटिलिगो की जांच, क्रीम, फ़ोटोथेरेपी, खान-पान, सनस्क्रीन, रिश्ते, बच्चे, गर्भावस्था और रोज़मर्रा की देखभाल से जुड़े जवाब पढ़ें।"
-  },
   "Vitiligo Patches Changing: What It Means": {
     "hi": "विटिलिगो के दाग बदल रहे हैं: इसका क्या मतलब है"
   },
@@ -11115,9 +11109,6 @@
   "How family members, partners and friends can offer empathetic, non-intrusive support to someone living with vitiligo.": {
     "hi": "परिवार के सदस्य, जीवनसाथी और दोस्त विटिलिगो के साथ जी रहे व्यक्ति को संवेदनशीलता से और बिना दख़ल दिए कैसे सहारा दे सकते हैं।"
   },
-  "Vitiligo in Children: A Guide for Parents": {
-    "hi": "बच्चों में विटिलिगो: माता-पिता के लिए गाइड"
-  },
   "What parents should know about vitiligo in children: diagnosis, treatment choices, school life, and emotional support.": {
     "hi": "बच्चों में विटिलिगो के बारे में माता-पिता को क्या जानना चाहिए: जांच, इलाज के विकल्प, स्कूल की ज़िंदगी और भावनात्मक सहारा।"
   },
@@ -11126,9 +11117,6 @@
   },
   "Understanding why earlier plans were limited, what new medical options exist, and what makes a next step worth considering.": {
     "hi": "समझें कि पहले की योजनाएं क्यों सीमित रहीं, अब कौन से नए चिकित्सा विकल्प हैं, और किस बात से अगला कदम विचार करने लायक बनता है।"
-  },
-  "Noticed a White Patch on Your Skin?": {
-    "hi": "त्वचा पर सफ़ेद दाग दिखा है?"
   },
   "Not every light patch is vitiligo. What to note, when to see a dermatologist and what questions to ask first.": {
     "hi": "हर हल्का दाग विटिलिगो नहीं होता। क्या नोट करें, त्वचा विशेषज्ञ से कब मिलें और सबसे पहले कौन से सवाल पूछें।"
@@ -11139,17 +11127,8 @@
   "A quiet period creates room to consider restoring colour, maintaining stability, or choosing not to pursue pigment treatment.": {
     "hi": "शांत दौर में यह सोचने का मौका मिलता है कि रंग वापस लाने की कोशिश करें, स्थिरता बनाए रखें, या पिगमेंट का इलाज न कराने का फ़ैसला करें।"
   },
-  "Latest Vitiligo Research & Treatment News": {
-    "hi": "विटिलिगो पर ताज़ा शोध और इलाज की ख़बरें"
-  },
   "Evidence-checked updates on vitiligo clinical trials, emerging treatment research, medicines and country-specific approvals, explained for patients.": {
     "hi": "विटिलिगो के क्लिनिकल ट्रायल, नए इलाज पर शोध, दवाओं और अलग-अलग देशों की मंज़ूरियों पर प्रमाण-जांचे अपडेट, मरीज़ों के लिए आसान भाषा में।"
-  },
-  "Living with Vitiligo: Daily Life & Sun Care": {
-    "hi": "विटिलिगो के साथ जीना: रोज़मर्रा की ज़िंदगी और धूप से बचाव"
-  },
-  "Patient guidance on living with vitiligo, including daily skin care, sun protection, relationships, confidence and emotional wellbeing.": {
-    "hi": "विटिलिगो के साथ जीने के लिए मरीज़ों का मार्गदर्शन, जिसमें रोज़ की त्वचा देखभाल, धूप से बचाव, रिश्ते, आत्मविश्वास और भावनात्मक सेहत शामिल हैं।"
   },
   "Medical Advisory Board & Clinical Reviewers": {
     "hi": "चिकित्सा सलाहकार बोर्ड और चिकित्सा समीक्षक"
@@ -11175,29 +11154,8 @@
   "Review the terms of use, medical disclaimer, and acceptable usage guidelines for OneVitiligo educational resources.": {
     "hi": "OneVitiligo के शैक्षिक संसाधनों के उपयोग की शर्तें, चिकित्सा अस्वीकरण और स्वीकार्य उपयोग के नियम पढ़ें।"
   },
-  "Vitiligo Treatment Options: Creams & UVB": {
-    "hi": "विटिलिगो के इलाज के विकल्प: क्रीम और UVB"
-  },
   "Compare vitiligo treatment options, including tacrolimus, ruxolitinib, narrowband UVB phototherapy and selected surgery. Understand treatment goals and why there is no guaranteed cure.": {
     "hi": "विटिलिगो के इलाज के विकल्पों की तुलना करें, जिनमें टैक्रोलिमस, रक्सोलिटिनिब, नैरोबैंड UVB फ़ोटोथेरेपी और चुनिंदा सर्जरी शामिल हैं। इलाज के लक्ष्य समझें और जानें कि ठीक होने की गारंटी क्यों नहीं दी जा सकती।"
-  },
-  "What Is Vitiligo? Causes, Types & Diagnosis": {
-    "hi": "विटिलिगो क्या है? कारण, प्रकार और जांच"
-  },
-  "Learn about vitiligo causes, symptoms, autoimmune and thyroid connections, diagnosis, and segmental vs non-segmental types in this patient education guide.": {
-    "hi": "मरीज़ों के लिए इस गाइड में विटिलिगो के कारण, लक्षण, ऑटोइम्यून और थायरॉइड से संबंध, जांच, और सेगमेंटल व नॉन-सेगमेंटल प्रकारों के बारे में जानें।"
-  },
-  "How Melanocytes Work in Vitiligo": {
-    "hi": "विटिलिगो में मेलानोसाइट्स कैसे काम करते हैं"
-  },
-  "See how melanocytes make skin pigment and what changes in vitiligo. An illustrated patient guide to skin biology, melanin and pigment loss.": {
-    "hi": "देखें कि मेलानोसाइट्स त्वचा का रंग कैसे बनाते हैं और विटिलिगो में क्या बदलता है। त्वचा के जीव विज्ञान, मेलेनिन और रंग खोने पर चित्रों वाली गाइड।"
-  },
-  "Vitiligo Stigma, Myths & Facts": {
-    "hi": "विटिलिगो: सामाजिक कलंक, मिथक और तथ्य"
-  },
-  "Understand vitiligo myths and facts, including questions about contagion and marriage, and explore patient-centred guidance on stigma and social life.": {
-    "hi": "विटिलिगो के मिथक और तथ्य समझें, जिनमें छूत और शादी से जुड़े सवाल शामिल हैं, और सामाजिक कलंक व सामाजिक जीवन पर मरीज़-केंद्रित मार्गदर्शन पढ़ें।"
   },
   "How vitiligo affects the skin": {
     "hi": "विटिलिगो त्वचा को कैसे प्रभावित करता है"
@@ -11388,9 +11346,6 @@
   "Vitiligo support groups and resources": {
     "hi": "विटिलिगो सहायता समूह और संसाधन"
   },
-  "Compare vitiligo treatments: tacrolimus, ruxolitinib cream, narrowband UVB and surgery. What each option involves and why there is no guaranteed cure.": {
-    "hi": "विटिलिगो के इलाज की तुलना करें: टैक्रोलिमस, रक्सोलिटिनिब क्रीम, नैरोबैंड UVB और सर्जरी। हर विकल्प में क्या शामिल है और पक्के इलाज की गारंटी क्यों नहीं है।"
-  },
   "How OneVitiligo researches, sources and fact-checks its vitiligo information, including our citation rules and conflict-of-interest policy.": {
     "hi": "OneVitiligo अपनी विटिलिगो जानकारी पर शोध, स्रोतों का चयन और तथ्य-जाँच कैसे करता है, साथ ही हमारे संदर्भ नियम और हितों के टकराव की नीति।"
   },
@@ -11402,9 +11357,6 @@
   },
   "Terms of use for OneVitiligo: the medical disclaimer, how you may use our vitiligo information, and the limits of health information found online.": {
     "hi": "OneVitiligo की उपयोग की शर्तें: चिकित्सा अस्वीकरण, आप हमारी विटिलिगो जानकारी का उपयोग कैसे कर सकते हैं, और ऑनलाइन स्वास्थ्य जानकारी की सीमाएँ।"
-  },
-  "Noticed a white patch on your skin? Not every light patch is vitiligo. What to note, when to see a dermatologist and which questions to ask first.": {
-    "hi": "त्वचा पर सफ़ेद दाग दिखा है? हर हल्का दाग विटिलिगो नहीं होता। क्या ध्यान दें, त्वचा रोग विशेषज्ञ को कब दिखाएँ और पहले कौन से सवाल पूछें।"
   },
   "Vitiligo in children: what parents should know about diagnosis, safe treatment choices, school life, sun care and emotional support for your child.": {
     "hi": "बच्चों में विटिलिगो: माता-पिता को पहचान, सुरक्षित इलाज के विकल्प, स्कूल की ज़िंदगी, धूप से बचाव और बच्चे को भावनात्मक सहारा देने के बारे में क्या जानना चाहिए।"
@@ -11418,12 +11370,6 @@
   "Long-Term Vitiligo: Outlook & Next Steps": {
     "hi": "लंबे समय से विटिलिगो: आगे की राह और अगले कदम"
   },
-  "Vitiligo Information & Support for Everyone": {
-    "hi": "सभी के लिए विटिलिगो की जानकारी और सहायता"
-  },
-  "Clear, evidence-based vitiligo information, treatment guidance and everyday support for people around the world, for you, your child or someone you love.": {
-    "hi": "दुनिया भर के लोगों के लिए विटिलिगो की साफ़, प्रमाण-आधारित जानकारी, इलाज से जुड़ा मार्गदर्शन और रोज़मर्रा की सहायता, आपके लिए, आपके बच्चे के लिए या किसी अपने के लिए।"
-  },
   "Share your vitiligo story to help others around the world: your diagnosis, treatment experiences and what has helped you live well with vitiligo.": {
     "hi": "दुनिया भर के दूसरों की मदद के लिए अपनी विटिलिगो की कहानी साझा करें: आपकी पहचान कैसे हुई, इलाज के अनुभव और किस चीज़ ने आपको विटिलिगो के साथ अच्छी तरह जीने में मदद की।"
   },
@@ -11435,5 +11381,59 @@
   },
   "Vitiligo is a long-term condition in which the immune system attacks the cells that give skin its colour, leaving white patches. It is not contagious and is not caused by food.": {
     "hi": "विटिलिगो एक लंबे समय तक रहने वाली स्थिति है, जिसमें प्रतिरक्षा प्रणाली त्वचा को रंग देने वाली कोशिकाओं पर हमला करती है और सफ़ेद दाग बन जाते हैं। यह छूने से नहीं फैलता और खान-पान से नहीं होता।"
+  },
+  "OneVitiligo: Vitiligo Symptoms, Causes, Treatment & Support": {
+    "hi": "OneVitiligo: विटिलिगो के लक्षण, कारण, इलाज और सहायता"
+  },
+  "Vitiligo is a long-term condition where white patches appear on the skin. OneVitiligo explains symptoms, causes, treatment and daily support in plain words.": {
+    "hi": "विटिलिगो एक लंबे समय तक रहने वाली स्थिति है जिसमें त्वचा पर सफेद धब्बे दिखाई देते हैं। OneVitiligo इसके लक्षण, कारण, इलाज और रोज़मर्रा की सहायता को आसान शब्दों में समझाता है।"
+  },
+  "What Is Vitiligo? Symptoms, Causes & Types": {
+    "hi": "विटिलिगो क्या है? लक्षण, कारण और प्रकार"
+  },
+  "Vitiligo is an autoimmune condition where the skin loses its pigment cells, causing white patches. Learn the symptoms, causes, types and how it is diagnosed.": {
+    "hi": "विटिलिगो एक ऑटोइम्यून स्थिति है जिसमें त्वचा अपनी रंग बनाने वाली कोशिकाएँ खो देती है और सफेद धब्बे बन जाते हैं। इसके लक्षण, कारण, प्रकार और जाँच के तरीके जानें।"
+  },
+  "Vitiligo Treatment: Creams, UVB Light & Surgery": {
+    "hi": "विटिलिगो का इलाज: क्रीम, UVB लाइट और सर्जरी"
+  },
+  "Is vitiligo curable? Compare treatments, including steroid and tacrolimus creams, ruxolitinib, narrowband UVB light therapy and surgery.": {
+    "hi": "क्या विटिलिगो ठीक हो सकता है? इलाज के विकल्पों की तुलना करें, जिनमें स्टेरॉयड और टैक्रोलिमस क्रीम, रक्सोलिटिनिब, नैरोबैंड UVB लाइट थेरेपी और सर्जरी शामिल हैं।"
+  },
+  "Vitiligo FAQ: Contagious? Curable? Genetic?": {
+    "hi": "विटिलिगो FAQ: क्या यह संक्रामक, ठीक होने वाला या आनुवंशिक है?"
+  },
+  "Is vitiligo contagious, genetic, dangerous or curable? Clear answers to 80+ common questions on treatment, diet, children and pregnancy.": {
+    "hi": "क्या विटिलिगो संक्रामक, आनुवंशिक, खतरनाक या ठीक होने वाला है? इलाज, खान-पान, बच्चों और गर्भावस्था से जुड़े 80 से ज़्यादा आम सवालों के साफ़ जवाब।"
+  },
+  "Vitiligo Myths & Facts: Is It Contagious?": {
+    "hi": "विटिलिगो के मिथक और तथ्य: क्या यह संक्रामक है?"
+  },
+  "Vitiligo is not contagious and is not caused by food. Get the facts behind common myths, plus guidance on stigma, marriage and social life.": {
+    "hi": "विटिलिगो संक्रामक नहीं है और खाने से नहीं होता। आम मिथकों के पीछे के तथ्य जानें, साथ ही कलंक, शादी और सामाजिक जीवन से जुड़ा मार्गदर्शन।"
+  },
+  "What Causes Vitiligo? Melanocytes Explained": {
+    "hi": "विटिलिगो क्यों होता है? मेलानोसाइट्स को समझें"
+  },
+  "Vitiligo happens when melanocytes, the cells that make skin pigment, stop working or are destroyed. See how pigment is made and what goes wrong.": {
+    "hi": "विटिलिगो तब होता है जब मेलानोसाइट्स, यानी त्वचा का रंग बनाने वाली कोशिकाएँ, काम करना बंद कर देती हैं या नष्ट हो जाती हैं। जानें कि रंग कैसे बनता है और क्या बिगड़ता है।"
+  },
+  "White Patches on Skin: Is It Vitiligo?": {
+    "hi": "त्वचा पर सफेद धब्बे: क्या यह विटिलिगो है?"
+  },
+  "Noticed white patches on your skin? Not every light patch is vitiligo. Learn other common causes, when to see a dermatologist and what to ask.": {
+    "hi": "क्या आपने अपनी त्वचा पर सफेद धब्बे देखे हैं? हर हल्का धब्बा विटिलिगो नहीं होता। दूसरे आम कारण, त्वचा विशेषज्ञ से कब मिलें और क्या पूछें, यह जानें।"
+  },
+  "Living with Vitiligo: Sun Care, Makeup & Coping": {
+    "hi": "विटिलिगो के साथ जीना: धूप से बचाव, मेकअप और हिम्मत"
+  },
+  "Living with vitiligo: practical help with skin and sun care, camouflage makeup, confidence, relationships and emotional wellbeing.": {
+    "hi": "विटिलिगो के साथ जीना: त्वचा और धूप से देखभाल, कैमोफ़्लाज मेकअप, आत्मविश्वास, रिश्तों और भावनात्मक सेहत के लिए व्यावहारिक मदद।"
+  },
+  "Vitiligo in Children: Causes, Treatment & Tips": {
+    "hi": "बच्चों में विटिलिगो: कारण, इलाज और सुझाव"
+  },
+  "New Vitiligo Treatments 2026: Research & News": {
+    "hi": "विटिलिगो के नए इलाज 2026: शोध और खबरें"
   }
 }

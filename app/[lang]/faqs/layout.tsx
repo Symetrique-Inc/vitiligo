@@ -4,9 +4,9 @@ import { FAQ_ITEMS } from '@/data/faqData';
 import { PageSchema } from '@/components/PageSchema';
 
 export const generateMetadata = (): Promise<Metadata> => pageMetadata({
-  title: 'Vitiligo FAQs: Treatment, Children & Pregnancy',
+  title: 'Vitiligo FAQ: Contagious? Curable? Genetic?',
   description:
-    'Browse answers about vitiligo diagnosis, creams, phototherapy, diet, sunscreen, relationships, children, pregnancy and everyday care.',
+    'Is vitiligo contagious, genetic, dangerous or curable? Clear answers to 80+ common questions on treatment, diet, children and pregnancy.',
   path: '/faqs',
   image: { url: '/images/hero-panoramic.jpg', width: 1200, height: 630, alt: 'OneVitiligo Patient FAQ Centre' },
 });

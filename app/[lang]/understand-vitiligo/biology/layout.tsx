@@ -4,9 +4,9 @@ import { PageSchema } from '@/components/PageSchema';
 import { PageDateScope } from '@/components/LastUpdated';
 
 export const generateMetadata = (): Promise<Metadata> => pageMetadata({
-  title: 'How Melanocytes Work in Vitiligo',
+  title: 'What Causes Vitiligo? Melanocytes Explained',
   description:
-    'See how melanocytes make skin pigment and what changes in vitiligo. An illustrated patient guide to skin biology, melanin and pigment loss.',
+    'Vitiligo happens when melanocytes, the cells that make skin pigment, stop working or are destroyed. See how pigment is made and what goes wrong.',
   path: '/understand-vitiligo/biology',
 });
 

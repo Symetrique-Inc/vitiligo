@@ -6,7 +6,7 @@ import { PageSchema } from '@/components/PageSchema';
 import { PageDateScope } from '@/components/LastUpdated';
 
 export const generateMetadata = (): Promise<Metadata> => pageMetadata({
-  title: 'Vitiligo in Children: A Guide for Parents',
+  title: 'Vitiligo in Children: Causes, Treatment & Tips',
   description:
     'Vitiligo in children: what parents should know about diagnosis, safe treatment choices, school life, sun care and emotional support for your child.',
   path: '/journey-for-my-child',

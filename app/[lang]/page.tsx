@@ -10,9 +10,9 @@ import { LandingAbout } from '@/components/landing/LandingAbout';
 import { WebMcpTools } from '@/components/WebMcpTools';
 
 export const generateMetadata = (): Promise<Metadata> => pageMetadata({
-  title: 'Vitiligo Information & Support for Everyone',
+  title: 'OneVitiligo: Vitiligo Symptoms, Causes, Treatment & Support',
   description:
-    'Clear, evidence-based vitiligo information, treatment guidance and everyday support for people around the world, for you, your child or someone you love.',
+    'Vitiligo is a long-term condition where white patches appear on the skin. OneVitiligo explains symptoms, causes, treatment and daily support in plain words.',
   path: '/',
   image: { url: '/images/hero-panoramic.jpg', width: 1200, height: 630, alt: 'OneVitiligo - Living with vitiligo community' },
 });

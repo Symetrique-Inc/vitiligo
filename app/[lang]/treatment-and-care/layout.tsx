@@ -4,9 +4,9 @@ import { PageSchema } from '@/components/PageSchema';
 import { PageDateScope } from '@/components/LastUpdated';
 
 export const generateMetadata = (): Promise<Metadata> => pageMetadata({
-  title: 'Vitiligo Treatment Options: Creams & UVB',
+  title: 'Vitiligo Treatment: Creams, UVB Light & Surgery',
   description:
-    'Compare vitiligo treatments: tacrolimus, ruxolitinib cream, narrowband UVB and surgery. What each option involves and why there is no guaranteed cure.',
+    'Is vitiligo curable? Compare treatments, including steroid and tacrolimus creams, ruxolitinib, narrowband UVB light therapy and surgery.',
   path: '/treatment-and-care',
 });
 

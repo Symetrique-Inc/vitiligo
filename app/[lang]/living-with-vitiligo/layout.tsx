@@ -4,9 +4,9 @@ import { PageSchema } from '@/components/PageSchema';
 import { PageDateScope } from '@/components/LastUpdated';
 
 export const generateMetadata = (): Promise<Metadata> => pageMetadata({
-  title: 'Living with Vitiligo: Daily Life & Sun Care',
+  title: 'Living with Vitiligo: Sun Care, Makeup & Coping',
   description:
-    'Patient guidance on living with vitiligo, including daily skin care, sun protection, relationships, confidence and emotional wellbeing.',
+    'Living with vitiligo: practical help with skin and sun care, camouflage makeup, confidence, relationships and emotional wellbeing.',
   path: '/living-with-vitiligo',
 });
 

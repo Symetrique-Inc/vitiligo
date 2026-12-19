@@ -6,9 +6,9 @@ import { PageSchema } from '@/components/PageSchema';
 import { PageDateScope } from '@/components/LastUpdated';
 
 export const generateMetadata = (): Promise<Metadata> => pageMetadata({
-  title: 'Noticed a White Patch on Your Skin?',
+  title: 'White Patches on Skin: Is It Vitiligo?',
   description:
-    'Noticed a white patch on your skin? Not every light patch is vitiligo. What to note, when to see a dermatologist and which questions to ask first.',
+    'Noticed white patches on your skin? Not every light patch is vitiligo. Learn other common causes, when to see a dermatologist and what to ask.',
   path: '/journey-noticed',
 });
 
