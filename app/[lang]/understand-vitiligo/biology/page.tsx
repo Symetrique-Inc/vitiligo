@@ -3,6 +3,7 @@
 import React from 'react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import { LastUpdatedLine } from '@/components/PageDate';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { MedicalBadge } from '@/components/MedicalBadge';
 import { BiologyInfographic } from '@/components/BiologyInfographic';
@@ -26,6 +27,7 @@ export default function BiologyPage() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
           <MedicalBadge />
+          <p className="mt-6 text-sm text-[#5B6785]"><LastUpdatedLine /></p>
         </div>
       </main>
 

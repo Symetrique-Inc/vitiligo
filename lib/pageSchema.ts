@@ -113,16 +113,21 @@ function article(route: SiteRoute, locale: UrlLocale, modified?: string, publish
   };
 }
 
-/** Structured data for each public page in one URL language, keyed by the English path. */
-export function buildPageSchemas(locale: UrlLocale = 'en'): Record<string, object> {
-  const out: Record<string, object> = {};
-  for (const route of ROUTES) {
-    const { modified, published } = pageDates(route.sources);
-    const graph: object[] = [];
-    if (route.path !== '/') graph.push(breadcrumb(route, locale));
-    if (route.kind === 'guide') graph.push(guidePage(route, locale, modified));
-    if (route.kind === 'article') graph.push(article(route, locale, modified, published));
-    if (graph.length) out[route.path] = { '@context': 'https://schema.org', '@graph': graph };
-  }
-  return out;
+/** Structured data for one public page in one URL language, or null when the page has none (home). */
+export function buildPageSchema(path: string, locale: UrlLocale = 'en'): object | null {
+  const route = ROUTES.find((r) => r.path === path);
+  if (!route) return null;
+  const { modified, published } = pageDates(route.sources);
+  const graph: object[] = [];
+  if (route.path !== '/') graph.push(breadcrumb(route, locale));
+  if (route.kind === 'guide') graph.push(guidePage(route, locale, modified));
+  if (route.kind === 'article') graph.push(article(route, locale, modified, published));
+  return graph.length ? { '@context': 'https://schema.org', '@graph': graph } : null;
+}
+
+/** Last-modified date (ISO 8601) of a guide or article page, for the visible "Last updated" line. */
+export function pageLastUpdated(path: string): string | undefined {
+  const route = ROUTES.find((r) => r.path === path);
+  if (!route || route.kind === 'page') return undefined;
+  return pageDates(route.sources).modified;
 }

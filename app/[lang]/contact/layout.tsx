@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
+import { PageSchema } from '@/components/PageSchema';
+import { PageDateScope } from '@/components/LastUpdated';
 
 export const generateMetadata = (): Promise<Metadata> => pageMetadata({
   title: 'Contact OneVitiligo & Community Support',
@@ -13,6 +15,11 @@ export default function ContactLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return (
+    <>
+      <PageSchema path="/contact" />
+      <PageDateScope path="/contact">{children}</PageDateScope>
+    </>
+  );
 }
 

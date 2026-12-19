@@ -5,9 +5,8 @@ import "../globals.css";
 import { LanguageProvider } from "@/components/LanguageContext";
 import { CookieBanner } from "@/components/CookieBanner";
 import { JsonLd } from "@/components/JsonLd";
-import { PageSchema } from "@/components/PageSchema";
-import { buildPageSchemas } from "@/lib/pageSchema";
 import { GoogleTagManager } from "@/components/GoogleTagManager";
+import { AskAiButton } from "@/components/assistant/AskAiButton";
 import { fontClassNames } from "@/lib/fonts";
 import { URL_LOCALES, isUrlLocale } from "@/lib/i18n";
 import { translateStatic } from "@/lib/i18nServer";
@@ -90,11 +89,11 @@ export default async function RootLayout({
         </a>
         <LanguageProvider key={locale} urlLocale={locale}>
           <JsonLd />
-          <PageSchema schemas={buildPageSchemas(locale)} />
           <GoogleTagManager />
           <div id="main-content" className="flex-1 flex flex-col">
             {children}
           </div>
+          <AskAiButton />
           <CookieBanner />
         </LanguageProvider>
       </body>

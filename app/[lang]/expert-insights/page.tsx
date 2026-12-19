@@ -45,9 +45,11 @@ export default function ExpertInsightsPage() {
                 <span className="text-xs font-bold text-[#F2884B] bg-[#FFEDE3] px-3.5 py-1 rounded-full uppercase tracking-wider">
                   {t(expertInsightsContent.header.eyebrow)}
                 </span>
-                <h1 className="text-3xl sm:text-5xl font-bold font-serif text-[#0B1F6B] tracking-tight">
+                {/* H1: the search phrase; the display title below stays as before */}
+                <h1 className="font-sans text-base sm:text-lg font-bold text-[#1D5FE0] tracking-tight mt-1 mb-1">{t('Vitiligo expert advice and dermatologist Q&A')}</h1>
+                <p className="text-3xl sm:text-5xl font-bold font-serif text-[#0B1F6B] tracking-tight">
                   {t(expertInsightsContent.header.h1)}
-                </h1>
+                </p>
                 <p className="text-base sm:text-lg text-[#5B6785] leading-relaxed max-w-xl">
                   {t(expertInsightsContent.header.subheading)}
                 </p>

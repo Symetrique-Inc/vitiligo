@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
+import { PageSchema } from '@/components/PageSchema';
+import { PageDateScope } from '@/components/LastUpdated';
 
 export const generateMetadata = (): Promise<Metadata> => pageMetadata({
   title: 'Terms of Use',
   description:
-    'Review the terms of use, medical disclaimer, and acceptable usage guidelines for OneVitiligo educational resources.',
+    'Terms of use for OneVitiligo: the medical disclaimer, how you may use our vitiligo information, and the limits of health information found online.',
   path: '/terms',
 });
 
@@ -13,6 +15,11 @@ export default function TermsLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return (
+    <>
+      <PageSchema path="/terms" />
+      <PageDateScope path="/terms">{children}</PageDateScope>
+    </>
+  );
 }
 

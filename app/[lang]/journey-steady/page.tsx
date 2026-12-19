@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
 import { JourneyPageTemplate } from '@/components/guide/JourneyPageTemplate';
 import { journeySteadyData } from '@/components/guide/journeyData';
+import { PageSchema } from '@/components/PageSchema';
+import { PageDateScope } from '@/components/LastUpdated';
 
 export const generateMetadata = (): Promise<Metadata> => pageMetadata({
   title: 'Living with Stable Vitiligo: Management & Care',
@@ -11,5 +13,10 @@ export const generateMetadata = (): Promise<Metadata> => pageMetadata({
 });
 
 export default function JourneySteadyPage() {
-  return <JourneyPageTemplate data={journeySteadyData} />;
+  return (
+    <>
+      <PageSchema path="/journey-steady" />
+      <PageDateScope path="/journey-steady"><JourneyPageTemplate data={journeySteadyData} /></PageDateScope>
+    </>
+  );
 }

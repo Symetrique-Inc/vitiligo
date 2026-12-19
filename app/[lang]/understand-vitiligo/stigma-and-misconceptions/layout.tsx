@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
+import { PageSchema } from '@/components/PageSchema';
+import { PageDateScope } from '@/components/LastUpdated';
 
 export const generateMetadata = (): Promise<Metadata> => pageMetadata({
   title: 'Vitiligo Stigma, Myths & Facts',
@@ -9,5 +11,10 @@ export const generateMetadata = (): Promise<Metadata> => pageMetadata({
 });
 
 export default function StigmaLayout({ children }: { children: React.ReactNode }) {
-  return <>{children}</>;
+  return (
+    <>
+      <PageSchema path="/understand-vitiligo/stigma-and-misconceptions" />
+      <PageDateScope path="/understand-vitiligo/stigma-and-misconceptions">{children}</PageDateScope>
+    </>
+  );
 }

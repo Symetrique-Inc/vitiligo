@@ -6,6 +6,7 @@ import Link from '@/components/LocaleLink';
 import { RelatedLinks } from '@/components/guide/RelatedLinks';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import { LastUpdatedLine } from '@/components/PageDate';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { StigmaCarousel } from '@/components/StigmaCarousel';
 import { StatusBadge } from '@/components/StatusBadge';
@@ -269,6 +270,7 @@ export default function StigmaAndMisconceptionsPage() {
               </Link>
             </div>
           </section>
+          <p className="mt-10 text-sm text-[#5B6785]"><LastUpdatedLine /></p>
         </div>
       </main>
 

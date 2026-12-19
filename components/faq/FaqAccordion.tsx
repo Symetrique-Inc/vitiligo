@@ -124,10 +124,11 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
           </div>
         </div>
 
-        {/* Accordion Content Body */}
-        {isOpen && (
+        {/* Accordion Content Body: always in the HTML (crawlers and answer engines read it); closed answers are hidden. */}
+        {(
           <div
             id={`content-${item.id}`}
+            hidden={!isOpen}
             className="px-4 sm:px-6 pb-6 pt-2 border-t border-[#F0F4FA] text-sm sm:text-base text-[#1E2A4A] leading-relaxed space-y-3.5 animate-fadeIn"
           >
             {item.answer.map((para, idx) => (

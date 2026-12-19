@@ -1,19 +1,13 @@
-'use client';
-
-import { usePathname } from 'next/navigation';
-import { stripLocale } from '@/lib/i18n';
+import { buildPageSchema } from '@/lib/pageSchema';
+import { currentLocale } from '@/lib/seo';
 
 /**
- * Writes the current page's structured data (breadcrumbs, guide or article schema).
- * The schemas are built on the server (lib/pageSchema.ts); this only picks the one
- * for the current path. Client components render on the server too, so the JSON-LD
- * is in the page's HTML.
+ * Server component: writes one page's structured data (breadcrumbs, guide or article schema)
+ * straight into the HTML. Rendered from each route's own layout or page with its path, so
+ * crawlers that do not run JavaScript still see it.
  */
-export function PageSchema({ schemas }: { schemas: Record<string, object> }) {
-  // Schemas are keyed by the English path; /hi/faqs uses the '/faqs' entry (built in Hindi).
-  const pathname = stripLocale(usePathname() || '/');
-  const path = pathname.length > 1 ? pathname.replace(/\/$/, '') : pathname;
-  const schema = schemas[path];
+export async function PageSchema({ path }: { path: string }) {
+  const schema = buildPageSchema(path, await currentLocale());
   if (!schema) return null;
   return (
     <script

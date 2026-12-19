@@ -14,7 +14,8 @@ export const LandingFactBand: React.FC = () => {
         </div>
         <div>
           <p className="m-0 text-sm sm:text-[17px] text-[#1E2A4A] leading-snug">
-            {t('About 1 in 200 people in South Asia have vitiligo.')}
+            {t('About 1 in 200 people in South Asia have vitiligo.')}{' '}
+            {t('Vitiligo (safed daag) is a long-term condition in which the immune system attacks the cells that give skin its colour, leaving white patches. It is not contagious and is not caused by food.')}
           </p>
           <small className="block text-[11px] text-[#5B6785] mt-1">
             {t('A rounded regional estimate.')}{' '}

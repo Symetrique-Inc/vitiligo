@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
 import { FAQ_ITEMS } from '@/data/faqData';
+import { PageSchema } from '@/components/PageSchema';
 
 export const generateMetadata = (): Promise<Metadata> => pageMetadata({
   title: 'Vitiligo FAQs: Treatment, Children & Pregnancy',
@@ -15,7 +16,7 @@ export default function FaqsLayout({ children }: { children: React.ReactNode }) 
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    'mainEntity': FAQ_ITEMS.slice(0, 35).map((item) => ({
+    'mainEntity': FAQ_ITEMS.map((item) => ({
       '@type': 'Question',
       'name': item.question,
       'acceptedAnswer': {
@@ -31,6 +32,7 @@ export default function FaqsLayout({ children }: { children: React.ReactNode }) 
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
+      <PageSchema path="/faqs" />
       {children}
     </>
   );

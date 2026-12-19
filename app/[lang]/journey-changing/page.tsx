@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
 import { JourneyPageTemplate } from '@/components/guide/JourneyPageTemplate';
 import { journeyChangingData } from '@/components/guide/journeyData';
+import { PageSchema } from '@/components/PageSchema';
+import { PageDateScope } from '@/components/LastUpdated';
 
 export const generateMetadata = (): Promise<Metadata> => pageMetadata({
   title: 'Vitiligo Patches Changing: What It Means',
@@ -11,5 +13,10 @@ export const generateMetadata = (): Promise<Metadata> => pageMetadata({
 });
 
 export default function JourneyChangingPage() {
-  return <JourneyPageTemplate data={journeyChangingData} />;
+  return (
+    <>
+      <PageSchema path="/journey-changing" />
+      <PageDateScope path="/journey-changing"><JourneyPageTemplate data={journeyChangingData} /></PageDateScope>
+    </>
+  );
 }

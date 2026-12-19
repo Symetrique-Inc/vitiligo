@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
+import { PageSchema } from '@/components/PageSchema';
+import { PageDateScope } from '@/components/LastUpdated';
 
 export const generateMetadata = (): Promise<Metadata> => pageMetadata({
   title: 'Privacy Policy',
@@ -13,6 +15,11 @@ export default function PrivacyLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return (
+    <>
+      <PageSchema path="/privacy" />
+      <PageDateScope path="/privacy">{children}</PageDateScope>
+    </>
+  );
 }
 

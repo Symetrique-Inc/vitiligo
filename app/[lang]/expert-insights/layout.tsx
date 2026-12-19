@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
+import { PageSchema } from '@/components/PageSchema';
+import { PageDateScope } from '@/components/LastUpdated';
 
 export const generateMetadata = (): Promise<Metadata> => pageMetadata({
   title: 'Vitiligo Expert Advice & Dermatologist Q&A',
@@ -13,6 +15,11 @@ export default function ExpertInsightsLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return (
+    <>
+      <PageSchema path="/expert-insights" />
+      <PageDateScope path="/expert-insights">{children}</PageDateScope>
+    </>
+  );
 }
 

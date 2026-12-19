@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
+import { PageSchema } from '@/components/PageSchema';
+import { PageDateScope } from '@/components/LastUpdated';
 
 export const generateMetadata = (): Promise<Metadata> => pageMetadata({
   title: 'Medical Advisory Board & Clinical Reviewers',
@@ -13,6 +15,11 @@ export default function MedicalAdvisoryBoardLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return (
+    <>
+      <PageSchema path="/medical-advisory-board" />
+      <PageDateScope path="/medical-advisory-board">{children}</PageDateScope>
+    </>
+  );
 }
 

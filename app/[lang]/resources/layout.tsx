@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
+import { PageSchema } from '@/components/PageSchema';
+import { PageDateScope } from '@/components/LastUpdated';
 
 export const generateMetadata = (): Promise<Metadata> => pageMetadata({
   title: 'Vitiligo Support & Mental Health Resources',
@@ -13,6 +15,11 @@ export default function ResourcesLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return (
+    <>
+      <PageSchema path="/resources" />
+      <PageDateScope path="/resources">{children}</PageDateScope>
+    </>
+  );
 }
 

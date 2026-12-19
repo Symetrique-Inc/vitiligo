@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from '@/components/LocaleLink';
+import { LastUpdatedLine } from '@/components/PageDate';
 import Image from 'next/image';
 import { GuidePrintButton } from './GuidePrintButton';
 import { useLanguage } from '@/components/LanguageContext';
@@ -197,6 +198,7 @@ export const GuideHero: React.FC<GuideHeroProps> = ({
             <div className="flex items-center gap-2 text-xs font-semibold text-[#5B6785] tracking-wider uppercase mb-6">
               <span className="inline-block w-2 h-2 rounded-full bg-[#1D5FE0]" />
               <span>{translatedEdition}</span>
+              <LastUpdatedLine className="normal-case tracking-normal font-medium before:content-['·'] before:mr-2" />
             </div>
 
             {/* Action buttons */}
@@ -252,6 +254,7 @@ export const GuideHero: React.FC<GuideHeroProps> = ({
           <div className="flex items-center gap-2 text-xs font-semibold text-[#5B6785] tracking-wider uppercase mb-6">
             <span className="inline-block w-2 h-2 rounded-full bg-[#1D5FE0]" />
             <span>{translatedEdition}</span>
+            <LastUpdatedLine className="normal-case tracking-normal font-medium before:content-['·'] before:mr-2" />
           </div>
 
           {/* Action buttons */}

@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo';
+import { PageSchema } from '@/components/PageSchema';
+import { PageDateScope } from '@/components/LastUpdated';
 
 export const generateMetadata = (): Promise<Metadata> => pageMetadata({
   title: 'Vitiligo Treatment Options: Creams & UVB',
   description:
-    'Compare vitiligo treatment options, including tacrolimus, ruxolitinib, narrowband UVB phototherapy and selected surgery. Understand treatment goals and why there is no guaranteed cure.',
+    'Compare vitiligo treatments: tacrolimus, ruxolitinib cream, narrowband UVB and surgery. What each option involves and why there is no guaranteed cure.',
   path: '/treatment-and-care',
 });
 
@@ -13,6 +15,11 @@ export default function TreatmentAndCareLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <>{children}</>;
+  return (
+    <>
+      <PageSchema path="/treatment-and-care" />
+      <PageDateScope path="/treatment-and-care">{children}</PageDateScope>
+    </>
+  );
 }
 

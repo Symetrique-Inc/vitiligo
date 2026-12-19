@@ -39,9 +39,11 @@ export default function AboutPage() {
                 <span className="text-xs font-bold text-[#7C5CE0] uppercase tracking-wider">
                   {t('Focus')}
                 </span>
-                <h1 className="text-3xl sm:text-4xl lg:text-[40px] font-bold font-serif text-[#0B1F6B] leading-tight">
+                {/* H1: the search phrase; the display title below stays as before */}
+                <h1 className="font-sans text-base sm:text-lg font-bold text-[#1D5FE0] tracking-tight mt-1 mb-1">{t('About OneVitiligo')}</h1>
+                <p className="text-3xl sm:text-4xl lg:text-[40px] font-bold font-serif text-[#0B1F6B] leading-tight">
                   {t('Why Vitiligo')}
-                </h1>
+                </p>
                 <div className="text-sm sm:text-base text-[#1E2A4A] leading-relaxed space-y-3.5">
                   <p>
                     {t(

@@ -76,9 +76,11 @@ export default function ResourcesPage() {
                 {t(resourcesContent.header.eyebrow)}
               </span>
 
-              <h1 className="text-3xl sm:text-5xl lg:text-[54px] font-bold font-serif text-[#0B1F6B] tracking-tight leading-[1.12]">
+              {/* H1: the search phrase; the display title below stays as before */}
+              <h1 className="font-sans text-base sm:text-lg font-bold text-[#1D5FE0] tracking-tight mt-1 mb-1">{t('Vitiligo support groups and resources')}</h1>
+              <p className="text-3xl sm:text-5xl lg:text-[54px] font-bold font-serif text-[#0B1F6B] tracking-tight leading-[1.12]">
                 {t('Find the right support')}
-              </h1>
+              </p>
 
               <p className="text-base sm:text-lg text-[#5B6785] leading-relaxed max-w-xl font-medium">
                 {t(resourcesContent.header.subheading)}
