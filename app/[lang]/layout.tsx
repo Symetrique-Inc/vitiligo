@@ -6,7 +6,6 @@ import { LanguageProvider } from "@/components/LanguageContext";
 import { CookieBanner } from "@/components/CookieBanner";
 import { JsonLd } from "@/components/JsonLd";
 import { GoogleTagManager } from "@/components/GoogleTagManager";
-import { AskAiButton } from "@/components/assistant/AskAiButton";
 import { fontClassNames } from "@/lib/fonts";
 import { URL_LOCALES, isUrlLocale } from "@/lib/i18n";
 import { translateStatic } from "@/lib/i18nServer";
@@ -93,7 +92,6 @@ export default async function RootLayout({
           <div id="main-content" className="flex-1 flex flex-col">
             {children}
           </div>
-          <AskAiButton />
           <CookieBanner />
         </LanguageProvider>
       </body>
