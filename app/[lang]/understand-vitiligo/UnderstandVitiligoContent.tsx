@@ -40,9 +40,9 @@ export function UnderstandVitiligoContent() {
         crumbLabel="← All starting points"
         crumbHref="/#start"
         eyebrow="Understand vitiligo"
-        heading="What is vitiligo (safed daag)? Causes, types and diagnosis"
+        heading="What is vitiligo? Causes, types and diagnosis"
         title="Understand the condition. Then understand your choices."
-        lead="Vitiligo (safed daag) is a long-term autoimmune condition: the immune system attacks melanocytes, the cells that give skin its colour, leaving white or lighter patches. It is not contagious and is not caused by food. This guide explains why it happens, the main types and how doctors diagnose it."
+        lead="Vitiligo is a long-term autoimmune condition: the immune system attacks melanocytes, the cells that give skin its colour, leaving white or lighter patches. It is not contagious and is not caused by food. This guide explains why it happens, the main types and how doctors diagnose it."
         edition="EXPANDED PATIENT GUIDE · 3 MIN READ"
         startHref="#pigment"
         illustration={{

@@ -167,19 +167,18 @@ export const GuideHero: React.FC<GuideHeroProps> = ({
         {/* Hero Content Container */}
         <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-8 lg:px-10 w-full py-6 sm:py-10 lg:py-12 flex items-center">
           <div className="w-full min-[900px]:w-[44%] lg:w-[40%] xl:w-[38%] max-w-[440px]">
-            {/* Back link */}
-            <Link
-              href={crumbHref}
-              className="guide-crumb inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D5FE0] hover:text-[#0B1F6B] transition-colors mb-3 group font-sans w-fit"
-            >
-              <span className="group-hover:-translate-x-0.5 transition-transform">←</span>
-              <span>{cleanCrumb}</span>
-            </Link>
-
-            {/* Eyebrow Pill Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAF2FF] border border-[#D5E2FA] text-[#1D5FE0] text-xs font-bold tracking-wider uppercase mb-3 w-fit">
-              <span>{translatedEyebrow}</span>
-            </div>
+            {/* Breadcrumb: back to all starting points / this section */}
+            <nav aria-label="Breadcrumb" className="guide-crumb flex flex-wrap items-center gap-x-2 gap-y-1.5 mb-4 font-sans text-[13px]">
+              <Link
+                href={crumbHref}
+                className="group inline-flex items-center gap-1.5 rounded-full border border-[#D5E2FA] bg-white/90 px-3 py-1.5 font-semibold text-[#1D5FE0] shadow-xs transition-colors hover:border-[#1D5FE0] hover:bg-[#EAF2FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5FE0]"
+              >
+                <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 3 5 8l5 5" /></svg>
+                <span>{cleanCrumb}</span>
+              </Link>
+              <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5 text-[#A9B6D3]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 3 5 5-5 5" /></svg>
+              <span aria-current="page" className="font-semibold text-[#0B1F6B]">{translatedEyebrow}</span>
+            </nav>
 
             {/* H1: the search phrase when given, else the title */}
             {heading && <h1 className={HEADING_CLASS}>{t(heading)}</h1>}
@@ -195,10 +194,12 @@ export const GuideHero: React.FC<GuideHeroProps> = ({
             </p>
 
             {/* Meta line */}
-            <div className="flex items-center gap-2 text-xs font-semibold text-[#5B6785] tracking-wider uppercase mb-6">
-              <span className="inline-block w-2 h-2 rounded-full bg-[#1D5FE0]" />
-              <span>{translatedEdition}</span>
-              <LastUpdatedLine className="normal-case tracking-normal font-medium before:content-['·'] before:mr-2" />
+            <div className="flex flex-col items-start gap-1.5 text-xs text-[#5B6785] mb-6">
+              <span className="inline-flex items-center gap-2 font-semibold tracking-wider uppercase whitespace-nowrap">
+                <span className="shrink-0 w-2 h-2 rounded-full bg-[#1D5FE0]" />
+                {translatedEdition}
+              </span>
+              <LastUpdatedLine className="pl-4 font-medium" />
             </div>
 
             {/* Action buttons */}
@@ -223,19 +224,18 @@ export const GuideHero: React.FC<GuideHeroProps> = ({
     <section className="relative w-full bg-gradient-to-r from-[#F6F9FF] via-white to-[#EEF5FF] border-b border-[#DDE5F5]/70 overflow-hidden mb-6 sm:mb-10">
       <div className="max-w-[1240px] mx-auto px-4 sm:px-8 lg:px-10 py-8 lg:py-12">
         <div className="max-w-[850px]">
-          {/* Back link */}
-          <Link
-            href={crumbHref}
-            className="guide-crumb inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D5FE0] hover:text-[#0B1F6B] transition-colors mb-3 group font-sans w-fit"
-          >
-            <span className="group-hover:-translate-x-0.5 transition-transform">←</span>
-            <span>{cleanCrumb}</span>
-          </Link>
-
-          {/* Eyebrow Pill Badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAF2FF] border border-[#D5E2FA] text-[#1D5FE0] text-xs font-bold tracking-wider uppercase mb-3 w-fit">
-            <span>{translatedEyebrow}</span>
-          </div>
+          {/* Breadcrumb: back to all starting points / this section */}
+          <nav aria-label="Breadcrumb" className="guide-crumb flex flex-wrap items-center gap-x-2 gap-y-1.5 mb-4 font-sans text-[13px]">
+            <Link
+              href={crumbHref}
+              className="group inline-flex items-center gap-1.5 rounded-full border border-[#D5E2FA] bg-white/90 px-3 py-1.5 font-semibold text-[#1D5FE0] shadow-xs transition-colors hover:border-[#1D5FE0] hover:bg-[#EAF2FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1D5FE0]"
+            >
+              <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 3 5 8l5 5" /></svg>
+              <span>{cleanCrumb}</span>
+            </Link>
+            <svg aria-hidden="true" viewBox="0 0 16 16" className="h-3.5 w-3.5 text-[#A9B6D3]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 3 5 5-5 5" /></svg>
+            <span aria-current="page" className="font-semibold text-[#0B1F6B]">{translatedEyebrow}</span>
+          </nav>
 
           {/* H1: the search phrase when given, else the title */}
           {heading && <h1 className={HEADING_CLASS}>{t(heading)}</h1>}
@@ -251,10 +251,12 @@ export const GuideHero: React.FC<GuideHeroProps> = ({
           </p>
 
           {/* Meta line */}
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#5B6785] tracking-wider uppercase mb-6">
-            <span className="inline-block w-2 h-2 rounded-full bg-[#1D5FE0]" />
-            <span>{translatedEdition}</span>
-            <LastUpdatedLine className="normal-case tracking-normal font-medium before:content-['·'] before:mr-2" />
+          <div className="flex flex-col items-start gap-1.5 text-xs text-[#5B6785] mb-6">
+            <span className="inline-flex items-center gap-2 font-semibold tracking-wider uppercase whitespace-nowrap">
+              <span className="shrink-0 w-2 h-2 rounded-full bg-[#1D5FE0]" />
+              {translatedEdition}
+            </span>
+            <LastUpdatedLine className="pl-4 font-medium" />
           </div>
 
           {/* Action buttons */}

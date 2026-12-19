@@ -117,7 +117,6 @@
   "08 · The journey is not a straight line.": "08 · यह सफ़र सीधी रेखा नहीं है।",
   "09 · Facts that take some weight off.": "09 · ऐसे तथ्य जो मन का बोझ हल्का करें।",
   "10 · Connect the facts to a useful outcome.": "10 · तथ्यों को एक उपयोगी नतीजे से जोड़ें।",
-  "What is vitiligo (safed daag)? Causes, types and diagnosis": "विटिलिगो (सफ़ेद दाग) क्या है? कारण, प्रकार और जांच",
   "How vitiligo affects melanocytes and skin colour": "विटिलिगो मेलानोसाइट्स और त्वचा के रंग को कैसे प्रभावित करता है",
   "Is vitiligo linked to other health conditions?": "क्या विटिलिगो दूसरी स्वास्थ्य समस्याओं से जुड़ा है?",
   "Why do patches appear where skin was hurt or rubbed?": "जहां त्वचा पर चोट या रगड़ लगी हो, वहां दाग क्यों आते हैं?",
@@ -128,7 +127,6 @@
   "Vitiligo myths and facts: is it contagious?": "विटिलिगो के मिथक और तथ्य: क्या यह छूत से फैलता है?",
   "Vitiligo treatment options that are proven": "विटिलिगो के इलाज के प्रमाणित विकल्प",
   "Vitiligo diet: milk, fish and food questions": "विटिलिगो में खान-पान: दूध, मछली और भोजन से जुड़े सवाल",
-  "What is vitiligo (safed daag)?": "विटिलिगो (सफ़ेद दाग) क्या है?",
   "Patient FAQs & Answers": "मरीज़ों के सवाल और जवाब",
   "Hindi": "हिन्दी",
   "Marathi": "मराठी",
@@ -330,8 +328,6 @@
   "About OneVitiligo": "OneVitiligo के बारे में",
   "Vitiligo expert advice and dermatologist Q&A": "विटिलिगो पर विशेषज्ञ सलाह और त्वचा रोग विशेषज्ञ से सवाल-जवाब",
   "Vitiligo support groups and resources": "विटिलिगो सहायता समूह और संसाधन",
-  "Vitiligo (safed daag) is a long-term autoimmune condition: the immune system attacks melanocytes, the cells that give skin its colour, leaving white or lighter patches. It is not contagious and is not caused by food. This guide explains why it happens, the main types and how doctors diagnose it.": "विटिलिगो (सफ़ेद दाग) एक लंबे समय तक रहने वाली ऑटोइम्यून स्थिति है: शरीर की प्रतिरक्षा प्रणाली मेलानोसाइट्स पर हमला करती है, जो त्वचा को रंग देने वाली कोशिकाएँ हैं, जिससे सफ़ेद या हल्के दाग बन जाते हैं। यह छूने से नहीं फैलता और खान-पान से नहीं होता। यह गाइड बताती है कि यह क्यों होता है, इसके मुख्य प्रकार क्या हैं और डॉक्टर इसकी पहचान कैसे करते हैं।",
-  "Vitiligo (safed daag) is a long-term condition in which the immune system attacks the cells that give skin its colour, leaving white patches. It is not contagious and is not caused by food.": "विटिलिगो (सफ़ेद दाग) एक लंबे समय तक रहने वाली स्थिति है, जिसमें प्रतिरक्षा प्रणाली त्वचा को रंग देने वाली कोशिकाओं पर हमला करती है और सफ़ेद दाग बन जाते हैं। यह छूने से नहीं फैलता और खान-पान से नहीं होता।",
   "Compare vitiligo treatments: tacrolimus, ruxolitinib cream, narrowband UVB and surgery. What each option involves and why there is no guaranteed cure.": "विटिलिगो के इलाज की तुलना करें: टैक्रोलिमस, रक्सोलिटिनिब क्रीम, नैरोबैंड UVB और सर्जरी। हर विकल्प में क्या शामिल है और पक्के इलाज की गारंटी क्यों नहीं है।",
   "How OneVitiligo researches, sources and fact-checks its vitiligo information, including our citation rules and conflict-of-interest policy.": "OneVitiligo अपनी विटिलिगो जानकारी पर शोध, स्रोतों का चयन और तथ्य-जाँच कैसे करता है, साथ ही हमारे संदर्भ नियम और हितों के टकराव की नीति।",
   "About OneVitiligo, a Symetrique initiative: who we are, how we are funded and why we built a plain-language vitiligo resource for every skin tone.": "OneVitiligo के बारे में, Symetrique की एक पहल: हम कौन हैं, हमारा खर्च कैसे चलता है और हमने हर त्वचा के रंग के लिए आसान भाषा में विटिलिगो की जानकारी क्यों बनाई।",
@@ -343,5 +339,9 @@
   "Long-Term Vitiligo: Outlook & Next Steps": "लंबे समय से विटिलिगो: आगे की राह और अगले कदम",
   "Vitiligo Information & Support for Everyone": "सभी के लिए विटिलिगो की जानकारी और सहायता",
   "Clear, evidence-based vitiligo information, treatment guidance and everyday support for people around the world, for you, your child or someone you love.": "दुनिया भर के लोगों के लिए विटिलिगो की साफ़, प्रमाण-आधारित जानकारी, इलाज से जुड़ा मार्गदर्शन और रोज़मर्रा की सहायता, आपके लिए, आपके बच्चे के लिए या किसी अपने के लिए।",
-  "Share your vitiligo story to help others around the world: your diagnosis, treatment experiences and what has helped you live well with vitiligo.": "दुनिया भर के दूसरों की मदद के लिए अपनी विटिलिगो की कहानी साझा करें: आपकी पहचान कैसे हुई, इलाज के अनुभव और किस चीज़ ने आपको विटिलिगो के साथ अच्छी तरह जीने में मदद की।"
+  "Share your vitiligo story to help others around the world: your diagnosis, treatment experiences and what has helped you live well with vitiligo.": "दुनिया भर के दूसरों की मदद के लिए अपनी विटिलिगो की कहानी साझा करें: आपकी पहचान कैसे हुई, इलाज के अनुभव और किस चीज़ ने आपको विटिलिगो के साथ अच्छी तरह जीने में मदद की।",
+  "What is vitiligo?": "विटिलिगो क्या है?",
+  "What is vitiligo? Causes, types and diagnosis": "विटिलिगो क्या है? कारण, प्रकार और जांच",
+  "Vitiligo is a long-term autoimmune condition: the immune system attacks melanocytes, the cells that give skin its colour, leaving white or lighter patches. It is not contagious and is not caused by food. This guide explains why it happens, the main types and how doctors diagnose it.": "विटिलिगो एक लंबे समय तक रहने वाली ऑटोइम्यून स्थिति है: शरीर की प्रतिरक्षा प्रणाली मेलानोसाइट्स पर हमला करती है, जो त्वचा को रंग देने वाली कोशिकाएँ हैं, जिससे सफ़ेद या हल्के दाग बन जाते हैं। यह छूने से नहीं फैलता और खान-पान से नहीं होता। यह गाइड बताती है कि यह क्यों होता है, इसके मुख्य प्रकार क्या हैं और डॉक्टर इसकी पहचान कैसे करते हैं।",
+  "Vitiligo is a long-term condition in which the immune system attacks the cells that give skin its colour, leaving white patches. It is not contagious and is not caused by food.": "विटिलिगो एक लंबे समय तक रहने वाली स्थिति है, जिसमें प्रतिरक्षा प्रणाली त्वचा को रंग देने वाली कोशिकाओं पर हमला करती है और सफ़ेद दाग बन जाते हैं। यह छूने से नहीं फैलता और खान-पान से नहीं होता।"
 }

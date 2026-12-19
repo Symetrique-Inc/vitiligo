@@ -30,7 +30,8 @@
 }
 
 html, body {
-  overflow-x: hidden;
+  /* clip, not hidden: hidden turns <body> into its own scroll box and breaks the sticky header */
+  overflow-x: clip;
   max-width: 100vw;
 }
 

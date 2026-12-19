@@ -160,7 +160,7 @@ export default function StigmaAndMisconceptionsPage() {
                 items={[
                   { href: '/treatment-and-care', label: 'Vitiligo treatment options that are proven' },
                   { href: '/faqs', label: 'Vitiligo diet: milk, fish and food questions' },
-                  { href: '/understand-vitiligo', label: 'What is vitiligo (safed daag)?' },
+                  { href: '/understand-vitiligo', label: 'What is vitiligo?' },
                 ]}
               />
             </div>

@@ -13,11 +13,13 @@ export const LandingFactBand: React.FC = () => {
           {t('1 in 200')}
         </div>
         <div>
-          <p className="m-0 text-sm sm:text-[17px] text-[#1E2A4A] leading-snug">
-            {t('About 1 in 200 people in South Asia have vitiligo.')}{' '}
-            {t('Vitiligo (safed daag) is a long-term condition in which the immune system attacks the cells that give skin its colour, leaving white patches. It is not contagious and is not caused by food.')}
+          <p className="m-0 text-[15px] sm:text-base font-semibold text-[#0B1F6B] leading-snug">
+            {t('About 1 in 200 people in South Asia have vitiligo.')}
           </p>
-          <small className="block text-[11px] text-[#5B6785] mt-1">
+          <p className="m-0 mt-1 text-[13px] sm:text-sm text-[#1E2A4A] leading-relaxed max-w-[760px]">
+            {t('Vitiligo is a long-term condition in which the immune system attacks the cells that give skin its colour, leaving white patches. It is not contagious and is not caused by food.')}
+          </p>
+          <small className="block text-[11px] text-[#5B6785] mt-1.5">
             {t('A rounded regional estimate.')}{' '}
             <a
               href="https://doi.org/10.1016/S2468-2667(24)00026-4"

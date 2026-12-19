@@ -1,6 +1,6 @@
 # OneVitiligo (onevitiligo.com)
 
-> OneVitiligo is a plain-language, evidence-based educational website about vitiligo (safed daag) for patients, families and carers around the world. It is published by Symetrique Inc. and does not provide medical care.
+> OneVitiligo is a plain-language, evidence-based educational website about vitiligo for patients, families and carers around the world. It is published by Symetrique Inc. and does not provide medical care.
 
 ## About OneVitiligo
 - **Website**: https://www.onevitiligo.com
