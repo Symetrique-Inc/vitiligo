@@ -5,6 +5,7 @@ import Link from '@/components/LocaleLink';
 import Image from 'next/image';
 import { ArrowUp } from 'lucide-react';
 import { useLanguage } from '@/components/LanguageContext';
+import { resetConsent } from '@/lib/consent';
 
 export const Footer: React.FC = () => {
   const { tById, t } = useLanguage();
@@ -130,8 +131,7 @@ export const Footer: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => {
-                    localStorage.removeItem('onevitiligo_cookie_consent');
-                    localStorage.removeItem('vitiligo_hub_cookie_consent');
+                    resetConsent();
                     window.location.reload();
                   }}
                   className="hover:text-[#1D5FE0] transition-colors text-left"

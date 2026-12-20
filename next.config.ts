@@ -22,6 +22,35 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  // Security headers on every response. Deliberately no full Content-Security-Policy:
+  // a strict script policy would need care for Google Tag Manager, so only the
+  // safe directives are set here.
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          // Always use HTTPS for one year. No includeSubDomains, so any subdomain
+          // that is still HTTP-only keeps working.
+          { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
+          // Browsers must not guess file types (blocks MIME-sniffing attacks).
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          // Other sites may not show OneVitiligo inside a frame (clickjacking).
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          {
+            key: 'Content-Security-Policy',
+            // upgrade-insecure-requests is left out: Hostinger adds it on the live site,
+            // and it would break local testing over plain http://localhost.
+            value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'",
+          },
+          // Other sites see only our domain, never the full page address a visitor came from.
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          // The site uses no camera, microphone, location or payment features.
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()' },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
       // Canonical host: send bare-domain requests to www (keeps path and query)
