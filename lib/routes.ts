@@ -66,6 +66,6 @@ export const ROUTES: SiteRoute[] = [
   { path: '/expert-insights', label: 'Expert insights', title: 'Vitiligo Expert Advice & Dermatologist Q&A', kind: 'page', sources: ['app/[lang]/expert-insights', 'content/siteContent.ts', 'components/AskExpertForm.tsx'] },
   { path: '/share', label: 'Share your story', title: 'Share Your Vitiligo Story', kind: 'page', sources: ['app/[lang]/share'] },
   { path: '/contact', label: 'Contact', title: 'Contact OneVitiligo & Community Support', kind: 'page', sources: ['app/[lang]/contact'] },
-  { path: '/privacy', label: 'Privacy policy', title: 'Privacy Policy', kind: 'page', sources: ['app/[lang]/privacy'] },
+  { path: '/privacy', label: 'Privacy policy', title: 'Privacy Policy', kind: 'page', sources: ['app/[lang]/privacy'], untranslated: ['hi'] },
   { path: '/terms', label: 'Terms of use', title: 'Terms of Use', kind: 'page', sources: ['app/[lang]/terms'] },
 ];

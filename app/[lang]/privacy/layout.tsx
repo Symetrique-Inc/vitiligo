@@ -6,7 +6,7 @@ import { PageDateScope } from '@/components/LastUpdated';
 export const generateMetadata = (): Promise<Metadata> => pageMetadata({
   title: 'Privacy Policy',
   description:
-    'Read the OneVitiligo Privacy Policy. Learn how we handle your personal data, ensure privacy compliance, protect user information, and manage cookies.',
+    'How OneVitiligo handles your information: what we collect, cookies and Google Analytics (only with your permission), who we share with and your rights.',
   path: '/privacy',
 });
 
