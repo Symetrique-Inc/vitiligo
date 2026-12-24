@@ -40,6 +40,17 @@ export const Footer: React.FC = () => {
             <p className="text-xs sm:text-sm text-[#5B6785] leading-relaxed">
               {tById('VTH-00725', 'OneVitiligo is a dedicated initiative for people living with vitiligo and those who support them. Our aim is to make information easier to understand and help people prepare for conversations about their care.')}
             </p>
+            <a
+              href="https://www.linkedin.com/company/symetrique-inc/"
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#0B1F6B] hover:text-[#1D5FE0] transition-colors"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" className="w-4 h-4 fill-[#0A66C2] shrink-0">
+                <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z" />
+              </svg>
+              {tById('VTH-01105', 'Follow Symetrique on LinkedIn')}
+            </a>
           </div>
 
           {/* Column 2 — Explore */}
@@ -153,7 +164,30 @@ export const Footer: React.FC = () => {
 
         {/* Bottom Bar: Copyright & Scroll to Top */}
         <div className="pt-6 border-t border-gray-100 flex items-center justify-between text-xs text-[#5B6785]">
-          <p>{tById('VTH-00732', '© 2026 OneVitiligo. All rights reserved.')}</p>
+          <p>
+            {tById('VTH-00732', '© 2026 OneVitiligo. All rights reserved.')}{' '}
+            <span className="whitespace-nowrap">
+              ·{' '}
+              {/* "{name}" marks where the company name goes; its position differs between languages. */}
+              {tById('VTH-01103', 'An initiative by {name}')
+                .split(/(\{name\})/)
+                .map((part, i) =>
+                  part === '{name}' ? (
+                    <a
+                      key={i}
+                      href="https://thesymetrique.com/"
+                      target="_blank"
+                      rel="noopener"
+                      className="font-semibold text-[#1D5FE0] hover:text-[#0B1F6B] underline-offset-2 hover:underline"
+                    >
+                      Symetrique
+                    </a>
+                  ) : (
+                    part
+                  ),
+                )}
+            </span>
+          </p>
 
           <button
             onClick={scrollToTop}

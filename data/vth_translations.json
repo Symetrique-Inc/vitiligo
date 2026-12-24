@@ -10402,5 +10402,32 @@
     "ta": "எங்கள் தனியுரிமைக் கொள்கையைப் படிக்கவும்",
     "te": "మా గోప్యతా విధానం చదవండి",
     "kn": "ನಮ್ಮ ಗೋಪ್ಯತೆ ನೀತಿಯನ್ನು ಓದಿ"
+  },
+  "VTH-01103": {
+    "en": "An initiative by {name}",
+    "hi": "{name} की एक पहल",
+    "mr": "{name} यांचा एक उपक्रम",
+    "bn": "{name}-এর একটি উদ্যোগ",
+    "ta": "{name} இன் ஒரு முயற்சி",
+    "te": "{name} యొక్క ఒక చొరవ",
+    "kn": "{name} ಅವರ ಒಂದು ಉಪಕ್ರಮ"
+  },
+  "VTH-01104": {
+    "en": "Learn more about Symetrique",
+    "hi": "Symetrique के बारे में और जानें",
+    "mr": "Symetrique बद्दल अधिक जाणून घ्या",
+    "bn": "Symetrique সম্পর্কে আরও জানুন",
+    "ta": "Symetrique பற்றி மேலும் அறிக",
+    "te": "Symetrique గురించి మరింత తెలుసుకోండి",
+    "kn": "Symetrique ಬಗ್ಗೆ ಇನ್ನಷ್ಟು ತಿಳಿಯಿರಿ"
+  },
+  "VTH-01105": {
+    "en": "Follow Symetrique on LinkedIn",
+    "hi": "LinkedIn पर Symetrique को फ़ॉलो करें",
+    "mr": "LinkedIn वर Symetrique ला फॉलो करा",
+    "bn": "LinkedIn-এ Symetrique-কে ফলো করুন",
+    "ta": "LinkedIn இல் Symetrique-ஐப் பின்தொடரவும்",
+    "te": "LinkedIn లో Symetrique ను ఫాలో అవ్వండి",
+    "kn": "LinkedIn ನಲ್ಲಿ Symetrique ಅನ್ನು ಫಾಲೋ ಮಾಡಿ"
   }
 }

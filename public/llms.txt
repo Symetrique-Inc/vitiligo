@@ -4,7 +4,7 @@
 
 ## About OneVitiligo
 - **Website**: https://www.onevitiligo.com
-- **Publisher**: Symetrique Inc.
+- **Publisher**: Symetrique Inc. (https://thesymetrique.com/), a healthcare analytics and patient intelligence company
 - **Editorial Standards**: Content is based on published clinical guidelines and peer-reviewed research. See the editorial policy.
 - **Languages**: English. A Hindi (हिन्दी) edition is being reviewed and will be published at https://www.onevitiligo.com/hi.
 - **Medical Advisory Board**: https://www.onevitiligo.com/medical-advisory-board

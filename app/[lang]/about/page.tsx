@@ -156,6 +156,16 @@ export default function AboutPage() {
                     'OneVitiligo brings trusted scientific information, practical care guidance and emotional support together in one accessible, multilingual platform. We help patients understand their condition, explore available choices and prepare for more informed conversations with healthcare professionals. Our goal is to make knowledge accessible, reduce uncertainty and empower every person to take an active role in their care—because everyone deserves to feel informed, understood and supported throughout their vitiligo journey.',
                   )}
                 </p>
+                <p>
+                  <a
+                    href="https://www.thesymetrique.com/about.html"
+                    target="_blank"
+                    rel="noopener"
+                    className="inline-flex items-center gap-1 font-semibold text-[#1D5FE0] hover:text-[#0B1F6B] underline underline-offset-2"
+                  >
+                    {t('VTH-01104', 'Learn more about Symetrique')} ↗
+                  </a>
+                </p>
               </div>
             </div>
           </section>

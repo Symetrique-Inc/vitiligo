@@ -19,8 +19,12 @@ export function JsonLd() {
         'description': 'OneVitiligo is an independent global educational platform providing evidence-based vitiligo information, clinical research updates, and community support.',
         'parentOrganization': {
           '@type': 'Organization',
+          '@id': 'https://thesymetrique.com/#organization',
           'name': 'Symetrique Inc.',
-          'url': 'https://symetrique.com',
+          'alternateName': 'Symetrique',
+          'url': 'https://thesymetrique.com/',
+          'description': 'Healthcare analytics and patient intelligence company.',
+          'sameAs': ['https://www.linkedin.com/company/symetrique-inc/'],
         },
         'medicalSpecialty': ['Dermatology'],
         'publishingPrinciples': 'https://www.onevitiligo.com/editorial-policy',
