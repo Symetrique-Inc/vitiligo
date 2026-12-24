@@ -48,6 +48,15 @@ export function proxy(request: NextRequest) {
   }
   if (pathname.startsWith('/api/')) return NextResponse.next();
 
+  // AI agents that ask for Markdown (Accept: text/markdown) get a Markdown copy of the page.
+  // Browsers never send this, so they always get the normal HTML page.
+  if ((request.headers.get('accept') ?? '').includes('text/markdown')) {
+    const url = request.nextUrl.clone();
+    url.pathname = pathname === '/' ? '/api/markdown' : `/api/markdown${pathname}`;
+    url.search = '';
+    return NextResponse.rewrite(url);
+  }
+
   const first = pathname.split('/')[1] ?? '';
 
   // Hindi (and future prefixed languages) are served from app/[lang] as they are.
