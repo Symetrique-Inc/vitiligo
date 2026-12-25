@@ -6,7 +6,8 @@ export function JsonLd() {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'MedicalOrganization',
+        // Organization for agents and search engines that look for that type; MedicalOrganization is a more specific kind of it.
+        '@type': ['Organization', 'MedicalOrganization'],
         '@id': 'https://www.onevitiligo.com/#organization',
         'name': 'OneVitiligo',
         'url': 'https://www.onevitiligo.com',
@@ -26,6 +27,8 @@ export function JsonLd() {
           'description': 'Healthcare analytics and patient intelligence company.',
           'sameAs': ['https://www.linkedin.com/company/symetrique-inc/'],
         },
+        'slogan': 'Every skin. Every story. One community.',
+        'areaServed': 'Worldwide',
         'medicalSpecialty': ['Dermatology'],
         'publishingPrinciples': 'https://www.onevitiligo.com/editorial-policy',
         'contactPoint': {

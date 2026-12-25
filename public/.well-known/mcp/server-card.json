@@ -1,0 +1,38 @@
+{
+  "name": "onevitiligo",
+  "title": "OneVitiligo",
+  "version": "1.0.0",
+  "description": "Read-only MCP server for OneVitiligo, a plain-language educational website about vitiligo from Symetrique. Search common vitiligo questions and find the right guide. Educational information, not medical advice.",
+  "websiteUrl": "https://www.onevitiligo.com",
+  "serverInfo": {
+    "name": "onevitiligo",
+    "title": "OneVitiligo",
+    "version": "1.0.0"
+  },
+  "protocolVersion": "2025-06-18",
+  "endpoint": "https://www.onevitiligo.com/api/mcp",
+  "transport": {
+    "type": "streamable-http",
+    "url": "https://www.onevitiligo.com/api/mcp"
+  },
+  "authentication": {
+    "required": false
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "search_vitiligo_faqs",
+      "title": "Search vitiligo FAQs",
+      "description": "Search plain-language answers to common vitiligo questions. Returns matching questions, answers and source links."
+    },
+    {
+      "name": "list_onevitiligo_guides",
+      "title": "List OneVitiligo guides",
+      "description": "List OneVitiligo's guides and pages with their titles and URLs."
+    }
+  ]
+}

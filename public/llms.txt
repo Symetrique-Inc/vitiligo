@@ -9,6 +9,7 @@
 - **Languages**: English. A Hindi (हिन्दी) edition is being reviewed and will be published at https://www.onevitiligo.com/hi.
 - **Medical Advisory Board**: https://www.onevitiligo.com/medical-advisory-board
 - **Editorial Policy**: https://www.onevitiligo.com/editorial-policy
+- **MCP server (read-only)**: https://www.onevitiligo.com/api/mcp (tools: search_vitiligo_faqs, list_onevitiligo_guides). Server card: https://www.onevitiligo.com/.well-known/mcp/server-card.json
 
 ---
 

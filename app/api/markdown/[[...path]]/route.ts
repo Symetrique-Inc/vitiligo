@@ -23,6 +23,10 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const { path: segments = [] } = await params;
   const pagePath = `/${segments.map(encodeURIComponent).join('/')}`;
   const origin = request.nextUrl.origin;
+  // On the live site the server cannot reach itself on its internal address (Hostinger runs it
+  // behind its web server), so fetch the page through the public address instead.
+  const host = request.headers.get('x-forwarded-host') ?? request.headers.get('host') ?? '';
+  const fetchOrigin = /(^|\.)onevitiligo\.com(:\d+)?$/i.test(host) ? 'https://www.onevitiligo.com' : origin;
 
   // Only same-site page paths: no protocol-relative URLs, no API or admin routes.
   let target: URL;
@@ -40,12 +44,26 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     return new Response(llms, { headers: NO_STORE });
   }
 
-  const res = await fetch(target, { headers: { Accept: 'text/html' }, cache: 'no-store', redirect: 'follow' });
+  const canonical = `https://www.onevitiligo.com${target.pathname}`;
+  let res: Response;
+  try {
+    res = await fetch(new URL(target.pathname, fetchOrigin), {
+      headers: { Accept: 'text/html', 'User-Agent': 'Mozilla/5.0 (compatible; OneVitiligo-Markdown/1.0; +https://www.onevitiligo.com)' },
+      cache: 'no-store',
+      redirect: 'follow',
+      signal: AbortSignal.timeout(15000),
+    });
+  } catch {
+    // Never answer an agent with a bare server error: point it to the normal page instead.
+    return new Response(`# OneVitiligo\n\nThe Markdown copy of this page is not available right now. Read it at ${canonical}\n`, {
+      status: 503,
+      headers: { ...NO_STORE, 'Retry-After': '60' },
+    });
+  }
   if (!res.ok) {
     return new Response(`# Page not found\n\n${target.href}\n`, { status: res.status === 404 ? 404 : 502, headers: NO_STORE });
   }
   const html = await res.text();
-  const canonical = `https://www.onevitiligo.com${target.pathname}`;
   return new Response(pageToMarkdown(html, canonical), { headers: NO_STORE });
 }
 

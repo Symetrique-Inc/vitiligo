@@ -20,8 +20,18 @@ type RegisteredTool = {
   execute: (input: { topic: string }) => Promise<{ pages: SitePage[] }>;
 };
 
+type FaqSearchTool = Omit<RegisteredTool, 'execute' | 'inputSchema'> & {
+  inputSchema: {
+    type: 'object';
+    properties: Record<string, { type: string; description: string }>;
+    required: string[];
+  };
+  annotations: { readOnlyHint: boolean };
+  execute: (input: { query: string; limit?: number }) => Promise<unknown>;
+};
+
 type ModelContext = {
-  registerTool: (tool: RegisteredTool, options?: { signal?: AbortSignal }) => void | Promise<void>;
+  registerTool: (tool: RegisteredTool | FaqSearchTool, options?: { signal?: AbortSignal }) => void | Promise<void>;
 };
 
 const SITE_PAGES: SitePage[] = [
@@ -72,9 +82,37 @@ export function WebMcpTools() {
       },
     };
 
-    void Promise.resolve(modelContext.registerTool(tool, { signal: controller.signal })).catch(() => {
-      // WebMCP is an optional browser capability; the page remains usable if registration fails.
-    });
+    // Searches the FAQ answers. The FAQ data is loaded only when an agent calls the tool,
+    // so visitors download nothing extra. Same search as the MCP server at /api/mcp.
+    const faqTool: FaqSearchTool = {
+      name: 'search_vitiligo_faqs',
+      title: 'Search vitiligo FAQs',
+      description:
+        "Search OneVitiligo's plain-language answers to common vitiligo questions (diagnosis, treatment, creams, light therapy, diet, children, pregnancy, daily life). Returns matching questions, answers and source links. Educational information, not medical advice.",
+      inputSchema: {
+        type: 'object',
+        properties: {
+          query: { type: 'string', description: 'The question or keywords, for example "is vitiligo contagious".' },
+          limit: { type: 'number', description: 'How many answers to return (1-10, default 5).' },
+        },
+        required: ['query'],
+      },
+      annotations: { readOnlyHint: true },
+      execute: async ({ query, limit }) => {
+        const { runSiteTool } = await import('@/lib/siteTools');
+        return runSiteTool('search_vitiligo_faqs', { query, limit })?.structuredContent;
+      },
+    };
+
+    // WebMCP is an optional browser capability: a tool the browser rejects, whether it throws
+    // or returns a failed promise, must never break the page or stop the other tool.
+    for (const registered of [tool, faqTool]) {
+      try {
+        void Promise.resolve(modelContext.registerTool(registered, { signal: controller.signal })).catch(() => {});
+      } catch {
+        /* ignore */
+      }
+    }
 
     return () => controller.abort();
   }, []);
