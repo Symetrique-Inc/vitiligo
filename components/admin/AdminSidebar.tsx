@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
@@ -14,12 +14,35 @@ import {
   ExternalLink,
   ShieldCheck,
   Globe,
+  Inbox,
 } from 'lucide-react';
 
 export const AdminSidebar: React.FC = () => {
   const pathname = usePathname();
+  const [newEnquiries, setNewEnquiries] = useState(0);
+
+  // Unread count beside "Enquiries"; refreshed on navigation and when the page changes a status.
+  useEffect(() => {
+    const load = async () => {
+      try {
+        const res = await fetch('/api/admin/enquiries?summary=1');
+        if (res.ok) setNewEnquiries((await res.json()).newCount ?? 0);
+      } catch {
+        /* the count is only a hint */
+      }
+    };
+    void load();
+    window.addEventListener('enquiries-changed', load);
+    return () => window.removeEventListener('enquiries-changed', load);
+  }, [pathname]);
 
   const navItems = [
+    {
+      label: 'Enquiries',
+      href: '/admin/enquiries',
+      icon: Inbox,
+      badge: newEnquiries ? `${newEnquiries} new` : undefined,
+    },
     {
       label: 'Overview Dashboard',
       href: '/admin/translations',
@@ -69,7 +92,7 @@ export const AdminSidebar: React.FC = () => {
                 Admin
               </span>
             </div>
-            <div className="text-[11px] text-gray-400">Translation Management</div>
+            <div className="text-[11px] text-gray-400">Website Management</div>
           </div>
         </Link>
       </div>

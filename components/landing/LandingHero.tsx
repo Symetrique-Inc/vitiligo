@@ -49,7 +49,7 @@ export const LandingHero: React.FC = () => {
               alt={tById('VTH-00739', 'Illustration of a diverse family and young people with vitiligo smiling and looking upward together')}
               fill
               priority
-              loading="eager"
+              fetchPriority="high"
               sizes="(max-width: 760px) 400px, (max-width: 1024px) 45vw, 500px"
               className="object-cover object-[68%_25%]"
             />

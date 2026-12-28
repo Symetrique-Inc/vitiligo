@@ -47,7 +47,7 @@ export const StigmaCarousel: React.FC<StigmaCarouselProps> = ({
     <div className="space-y-6" id="p03-s02">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <span className="text-xs font-bold text-[#E8456B] uppercase tracking-wider">
+          <span className="text-xs font-bold text-[#C2264B] uppercase tracking-wider">
             {t('Evidence vs Misconception')}
           </span>
           <h2 className="text-2xl sm:text-3xl font-bold font-serif text-[#0B1F6B] mt-1">
@@ -114,7 +114,7 @@ export const StigmaCarousel: React.FC<StigmaCarouselProps> = ({
 
                 {/* Verdict: Red ✕ icon with verdict word & one-line fact */}
                 <div className="p-3.5 rounded-2xl bg-[#FDE8EE] border border-[#FAD0DC] space-y-1">
-                  <div className="flex items-center space-x-1.5 text-xs font-bold text-[#E8456B]">
+                  <div className="flex items-center space-x-1.5 text-xs font-bold text-[#C2264B]">
                     <div className="w-4 h-4 rounded-full bg-[#E8456B] text-white flex items-center justify-center">
                       <X className="w-3 h-3 stroke-[3]" />
                     </div>

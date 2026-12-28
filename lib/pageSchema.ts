@@ -1,4 +1,4 @@
-import { execFileSync } from 'child_process';
+import pageDatesFile from '@/data/page-dates.json';
 import { DEFAULT_OG_IMAGE, SITE_URL } from '@/lib/site';
 import { localizedUrl } from '@/lib/i18nUrls';
 import type { UrlLocale } from '@/lib/i18n';
@@ -10,8 +10,8 @@ import { ROUTES, type SiteRoute } from '@/lib/routes';
  * - BreadcrumbList for every public page
  * - MedicalWebPage for health guides (reviewedBy/lastReviewed only when a confirmed review exists)
  * - Article for dated news pages
- * Dates come from git, so they change only when the page's content does. Without git
- * history the date is left out: Google prefers no date over a wrong one.
+ * Dates come from data/page-dates.json, which changes only when a page's content does (see
+ * scripts/update-page-dates.mjs). A page missing there gets no date: better none than a wrong one.
  */
 
 const ORG_ID = `${SITE_URL}/#organization`;
@@ -19,33 +19,10 @@ const WEBSITE_ID = `${SITE_URL}/#website`;
 const CONDITION_ID = `${SITE_URL}/#condition`;
 
 
-function git(args: string[]): string {
-  try {
-    return execFileSync('git', args, { cwd: process.cwd(), stdio: ['ignore', 'pipe', 'ignore'], timeout: 5000 })
-      .toString()
-      .trim();
-  } catch {
-    return '';
-  }
-}
-
-const dateCache = new Map<string, { modified?: string; published?: string }>();
-
-/** Date of the latest commit touching the page's sources (ISO 8601), and of the first one. */
-export function pageDates(sources: string[]): { modified?: string; published?: string } {
-  const key = sources.join('|');
-  const cached = dateCache.get(key);
-  if (cached) return cached;
-  // Pages moved into app/[lang]/ in December 2026; include the old paths so their history counts.
-  // ':(literal)' because git would otherwise read "[lang]" as a wildcard.
-  const specs = sources.flatMap((src) =>
-    src.startsWith('app/[lang]/') ? [`:(literal)${src}`, `:(literal)app/${src.slice('app/[lang]/'.length)}`] : [`:(literal)${src}`],
-  );
-  const modified = git(['log', '-1', '--format=%cI', '--', ...specs]) || undefined;
-  const published = git(['log', '--diff-filter=A', '--format=%cI', '--', ...specs]).split('\n').filter(Boolean).pop();
-  const dates = { modified, published };
-  dateCache.set(key, dates);
-  return dates;
+/** Date of the page's last content change, and of its first publication (YYYY-MM-DD). */
+export function pageDates(path: string): { modified?: string; published?: string } {
+  const entry = (pageDatesFile as Record<string, { modified: string; published: string }>)[path];
+  return entry ? { modified: entry.modified, published: entry.published } : {};
 }
 
 function trail(route: SiteRoute): SiteRoute[] {
@@ -89,7 +66,12 @@ function guidePage(route: SiteRoute, locale: UrlLocale, modified?: string) {
     ...(route.review
       ? {
           lastReviewed: route.review.lastReviewed,
-          reviewedBy: { '@type': 'Person', name: route.review.reviewerName, url: route.review.reviewerUrl },
+          reviewedBy: {
+            '@type': 'Person',
+            name: route.review.reviewerName,
+            honorificSuffix: route.review.credentials,
+            url: route.review.reviewerUrl,
+          },
         }
       : {}),
   };
@@ -117,7 +99,7 @@ function article(route: SiteRoute, locale: UrlLocale, modified?: string, publish
 export function buildPageSchema(path: string, locale: UrlLocale = 'en'): object | null {
   const route = ROUTES.find((r) => r.path === path);
   if (!route) return null;
-  const { modified, published } = pageDates(route.sources);
+  const { modified, published } = pageDates(route.path);
   const graph: object[] = [];
   if (route.path !== '/') graph.push(breadcrumb(route, locale));
   if (route.kind === 'guide') graph.push(guidePage(route, locale, modified));
@@ -129,5 +111,10 @@ export function buildPageSchema(path: string, locale: UrlLocale = 'en'): object 
 export function pageLastUpdated(path: string): string | undefined {
   const route = ROUTES.find((r) => r.path === path);
   if (!route || route.kind === 'page') return undefined;
-  return pageDates(route.sources).modified;
+  return pageDates(route.path).modified;
+}
+
+/** The recorded medical review of a page, or undefined when none has taken place. */
+export function pageReview(path: string): SiteRoute['review'] {
+  return ROUTES.find((r) => r.path === path)?.review;
 }

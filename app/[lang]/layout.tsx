@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { lang } from "next/root-params";
 import { notFound } from "next/navigation";
 import "../globals.css";
-import { LanguageProvider } from "@/components/LanguageContext";
+import { LocaleProvider } from "@/components/LocaleProvider";
 import { CookieBanner } from "@/components/CookieBanner";
 import { JsonLd } from "@/components/JsonLd";
 import { GoogleTagManager } from "@/components/GoogleTagManager";
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: "%s | OneVitiligo",
   },
   description: "Trusted, plain-language vitiligo information, real experiences and practical support for every stage — for you, your child or someone you love.",
-  authors: [{ name: "OneVitiligo Medical Advisory Board" }],
+  authors: [{ name: "OneVitiligo" }],
   openGraph: {
     title: "Vitiligo Information & Support | OneVitiligo",
     description: "Trusted, plain-language vitiligo information, real experiences and practical support for every stage — for you, your child or someone you love.",
@@ -79,6 +79,7 @@ export default async function RootLayout({
     <html
       lang={locale}
       className={`${fontClassNames} h-full scroll-smooth`}
+      data-scroll-behavior="smooth" // new pages open at the top at once; links inside a page still glide
     >
       <body className="min-h-full flex flex-col font-sans bg-pastel-mesh text-[#1E2A4A] antialiased">
         <a
@@ -87,7 +88,7 @@ export default async function RootLayout({
         >
           {translateStatic('Skip to main content', locale)}
         </a>
-        <LanguageProvider key={locale} urlLocale={locale}>
+        <LocaleProvider key={locale} urlLocale={locale}>
           <JsonLd />
           <GoogleTagManager />
           <div id="main-content" className="flex-1 flex flex-col">
@@ -95,7 +96,7 @@ export default async function RootLayout({
           </div>
           <AskAiButton />
           <CookieBanner />
-        </LanguageProvider>
+        </LocaleProvider>
       </body>
     </html>
   );

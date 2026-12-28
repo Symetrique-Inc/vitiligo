@@ -74,13 +74,7 @@ export const AskChatbot: React.FC = () => {
         botReply = {
           id: `b-${Date.now()}`,
           sender: 'bot',
-          text: `Thank you for asking. Your question has been anonymously queued for our weekly Clinical Review Board. \n\nRemember: Vitiligo is an autoimmune condition where immune cells mistakenly destroy melanocytes. It is non-contagious and does not affect your health span or ability to thrive. For personalized diagnosis or prescription therapy, please consult a certified dermatologist.`,
-          reviewedBy: {
-            name: "Dr. Rashmi Sharma, MD",
-            specialty: "Editorial Board Lead",
-            reviewedDate: "October 2026",
-            hospital: "Global Vitiligo Advisory Board"
-          }
+          text: `Thank you for asking. Your question has been received. \n\nRemember: Vitiligo is an autoimmune condition where immune cells mistakenly destroy melanocytes. It is non-contagious and does not affect your health span or ability to thrive. For personalized diagnosis or prescription therapy, please consult a certified dermatologist.`
         };
         setSubmittedNotice(true);
         setTimeout(() => setSubmittedNotice(false), 5000);
@@ -103,7 +97,7 @@ export const AskChatbot: React.FC = () => {
             Have a question you&apos;re afraid to ask?
           </h2>
           <p className="text-sm sm:text-base text-[#5B6785] mt-2">
-            Ask anonymously. Get reliable answers reviewed by certified medical experts every week.
+            Ask anonymously. Get plain answers to common questions.
           </p>
         </div>
 
@@ -260,8 +254,8 @@ export const AskChatbot: React.FC = () => {
                     {item.answer}
                   </p>
                   <div className="pl-7 pt-2 flex items-center justify-between text-[11px] text-gray-400">
-                    <span className="font-medium text-[#1E2A4A]">{item.reviewedBy.name}</span>
-                    <span>{item.reviewedBy.reviewedDate}</span>
+                    <span className="font-medium text-[#1E2A4A]">{item.reviewedBy?.name}</span>
+                    <span>{item.reviewedBy?.reviewedDate}</span>
                   </div>
                 </div>
               ))}

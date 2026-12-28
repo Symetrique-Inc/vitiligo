@@ -31,6 +31,7 @@ export default function LatestDevelopmentsPage() {
       <Header />
 
       {/* Guide Hero */}
+      <main className="flex-1 w-full">
       <GuideHero
         crumbLabel="← All starting points"
         crumbHref="/#start"
@@ -42,7 +43,7 @@ export default function LatestDevelopmentsPage() {
         startHref="#brand-names"
       />
 
-      <main id="main-content" className="wrap flex-1 max-w-[1160px] mx-auto px-5 sm:px-10 w-full">
+      <div className="wrap flex-1 max-w-[1160px] mx-auto px-5 sm:px-10 w-full">
         {/* Guide 2-Column Responsive Layout */}
         <div className="guide-layout grid grid-cols-1 lg:grid-cols-[230px_minmax(0,1fr)] gap-8 lg:gap-12 items-start mt-2">
           {/* Sticky Chapter Navigation on Desktop */}
@@ -75,7 +76,7 @@ export default function LatestDevelopmentsPage() {
                         href="https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-topical-treatment-addressing-repigmentation-vitiligo-patients-aged-12-and-older"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#1D5FE0] hover:underline underline-offset-2"
+                        className="text-[#1D5FE0] underline underline-offset-2"
                       >
                         FDA <span aria-hidden="true">↗</span>
                       </a>{' '}
@@ -84,7 +85,7 @@ export default function LatestDevelopmentsPage() {
                         href="https://www.ema.europa.eu/en/medicines/human/EPAR/opzelura"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#1D5FE0] hover:underline underline-offset-2"
+                        className="text-[#1D5FE0] underline underline-offset-2"
                       >
                         EMA <span aria-hidden="true">↗</span>
                       </a>
@@ -101,7 +102,7 @@ export default function LatestDevelopmentsPage() {
                         href="https://www.ema.europa.eu/en/medicines/human/EPAR/rinvoq"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#1D5FE0] hover:underline underline-offset-2"
+                        className="text-[#1D5FE0] underline underline-offset-2"
                       >
                         EMA <span aria-hidden="true">↗</span>
                       </a>
@@ -120,7 +121,7 @@ export default function LatestDevelopmentsPage() {
                         href="https://www.incytemi.com/node/141"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#1D5FE0] hover:underline underline-offset-2"
+                        className="text-[#1D5FE0] underline underline-offset-2"
                       >
                         {t("Developer information")} <span aria-hidden="true">↗</span>
                       </a>
@@ -162,7 +163,7 @@ export default function LatestDevelopmentsPage() {
                         href="https://www.fda.gov/drugs/news-events-human-drugs/fda-approves-topical-treatment-addressing-repigmentation-vitiligo-patients-aged-12-and-older"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#1D5FE0] hover:underline underline-offset-2"
+                        className="text-[#1D5FE0] underline underline-offset-2"
                       >
                         {t("FDA approval")} <span aria-hidden="true">↗</span>
                       </a>
@@ -178,7 +179,7 @@ export default function LatestDevelopmentsPage() {
                         href="https://www.ema.europa.eu/en/medicines/human/EPAR/opzelura"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#1D5FE0] hover:underline underline-offset-2"
+                        className="text-[#1D5FE0] underline underline-offset-2"
                       >
                         {t("EMA product record")} <span aria-hidden="true">↗</span>
                       </a>
@@ -194,7 +195,7 @@ export default function LatestDevelopmentsPage() {
                         href="https://www.medicines.org.uk/emc/product/14903/smpc"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#1D5FE0] hover:underline underline-offset-2"
+                        className="text-[#1D5FE0] underline underline-offset-2"
                       >
                         {t("UK label")} <span aria-hidden="true">↗</span>
                       </a>{' '}
@@ -203,7 +204,7 @@ export default function LatestDevelopmentsPage() {
                         href="https://www.england.nhs.uk/2026/02/tens-thousands-vitiligo-offered-life-changing-new-cream-restore-skin-colour/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#1D5FE0] hover:underline underline-offset-2"
+                        className="text-[#1D5FE0] underline underline-offset-2"
                       >
                         {t("NHS England")} <span aria-hidden="true">↗</span>
                       </a>{' '}
@@ -212,7 +213,7 @@ export default function LatestDevelopmentsPage() {
                         href="https://www.ncbi.nlm.nih.gov/books/NBK622042/?report=reader"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#1D5FE0] hover:underline underline-offset-2"
+                        className="text-[#1D5FE0] underline underline-offset-2"
                       >
                         {t("NICE criteria")} <span aria-hidden="true">↗</span>
                       </a>
@@ -230,7 +231,7 @@ export default function LatestDevelopmentsPage() {
                         href="https://health-products.canada.ca/dpd-bdpp/info?code=104109&lang=eng"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#1D5FE0] hover:underline underline-offset-2"
+                        className="text-[#1D5FE0] underline underline-offset-2"
                       >
                         {t("Health Canada")} <span aria-hidden="true">↗</span>
                       </a>{' '}
@@ -239,7 +240,7 @@ export default function LatestDevelopmentsPage() {
                         href="https://www.ncbi.nlm.nih.gov/books/NBK622165/table/tr8269868382083582_ch01_t01/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#1D5FE0] hover:underline underline-offset-2"
+                        className="text-[#1D5FE0] underline underline-offset-2"
                       >
                         {t("Indication")} <span aria-hidden="true">↗</span>
                       </a>{' '}
@@ -248,7 +249,7 @@ export default function LatestDevelopmentsPage() {
                         href="https://pcpa-app.ca/browse-negotiations/77005"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#1D5FE0] hover:underline underline-offset-2"
+                        className="text-[#1D5FE0] underline underline-offset-2"
                       >
                         {t("Public-plan negotiation status")} <span aria-hidden="true">↗</span>
                       </a>
@@ -264,7 +265,7 @@ export default function LatestDevelopmentsPage() {
                         href="https://www.swissmedic.ch/dam/swissmedic/de/dokumente/stab/journal/swissmedic-journal01-2025.pdf.download.pdf/Swissmedic%20Journal%2001-2025_web.pdf"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#1D5FE0] hover:underline underline-offset-2"
+                        className="text-[#1D5FE0] underline underline-offset-2"
                       >
                         {t("Swissmedic record")} <span aria-hidden="true">↗</span>
                       </a>
@@ -280,7 +281,7 @@ export default function LatestDevelopmentsPage() {
                         href="https://www.ema.europa.eu/en/medicines/human/EPAR/rinvoq"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#1D5FE0] hover:underline underline-offset-2"
+                        className="text-[#1D5FE0] underline underline-offset-2"
                       >
                         {t("EMA product record")} <span aria-hidden="true">↗</span>
                       </a>
@@ -400,7 +401,7 @@ export default function LatestDevelopmentsPage() {
                   href="https://www.incytemi.com/node/141"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#1D5FE0] hover:underline underline-offset-2"
+                  className="text-[#1D5FE0] underline underline-offset-2"
                 >
                   {t("Development programme")} <span aria-hidden="true">↗</span>
                 </a>
@@ -411,7 +412,7 @@ export default function LatestDevelopmentsPage() {
                   href="https://clinicaltrials.icts.uci.edu/trial/NCT06113445"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#1D5FE0] hover:underline underline-offset-2"
+                  className="text-[#1D5FE0] underline underline-offset-2"
                 >
                   {t("Site listing")} <span aria-hidden="true">↗</span>
                 </a>
@@ -528,6 +529,7 @@ export default function LatestDevelopmentsPage() {
 
         {/* Related Starting Points */}
         <GuideRelatedLinks currentPath="/latest-developments" />
+      </div>
       </main>
 
       {/* Existing Original Footer (Untouched) */}

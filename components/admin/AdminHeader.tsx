@@ -18,6 +18,8 @@ interface Props {
   subtitle?: string;
   onRefresh?: () => void;
   isRefreshing?: boolean;
+  /** The translation "Publish Changes" button; off on pages that are not about translations. */
+  showPublish?: boolean;
 }
 
 export const AdminHeader: React.FC<Props> = ({
@@ -25,6 +27,7 @@ export const AdminHeader: React.FC<Props> = ({
   subtitle,
   onRefresh,
   isRefreshing = false,
+  showPublish = true,
 }) => {
   const router = useRouter();
   const [isPublishModalOpen, setIsPublishModalOpen] = useState(false);
@@ -63,13 +66,15 @@ export const AdminHeader: React.FC<Props> = ({
           )}
 
           {/* Quick Publish Button */}
-          <button
-            onClick={() => setIsPublishModalOpen(true)}
-            className="inline-flex items-center space-x-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-xs font-semibold rounded-xl shadow-xs transition-all hover:-translate-y-0.5"
-          >
-            <UploadCloud className="w-4 h-4" />
-            <span>Publish Changes</span>
-          </button>
+          {showPublish && (
+            <button
+              onClick={() => setIsPublishModalOpen(true)}
+              className="inline-flex items-center space-x-2 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-xs font-semibold rounded-xl shadow-xs transition-all hover:-translate-y-0.5"
+            >
+              <UploadCloud className="w-4 h-4" />
+              <span>Publish Changes</span>
+            </button>
+          )}
 
           {/* Logout Button */}
           <button

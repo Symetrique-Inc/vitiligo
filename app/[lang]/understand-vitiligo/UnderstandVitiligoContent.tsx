@@ -36,6 +36,7 @@ export function UnderstandVitiligoContent() {
       <Header />
 
       {/* Full-width Guide Hero matching journey-noticed */}
+      <main className="flex-1 w-full">
       <GuideHero
         crumbLabel="← All starting points"
         crumbHref="/#start"
@@ -52,7 +53,7 @@ export function UnderstandVitiligoContent() {
         }}
       />
 
-      <main id="main-content" className="wrap flex-1 max-w-[1160px] mx-auto px-5 sm:px-10 w-full">
+      <div className="wrap flex-1 max-w-[1160px] mx-auto px-5 sm:px-10 w-full">
         {/* Guide 2-Column Responsive Layout */}
         <div className="guide-layout grid grid-cols-1 lg:grid-cols-[230px_minmax(0,1fr)] gap-8 lg:gap-12 items-start mt-2">
           {/* Sticky Chapter Navigation on Desktop */}
@@ -149,6 +150,9 @@ export function UnderstandVitiligoContent() {
                 ]}
               />
               <p className="my-0">{t('These descriptions guide assessment. They do not tell you how someone feels or how much a patch affects their life.')}</p>
+              <RelatedLinks
+                items={[{ href: '/segmental-vitiligo', label: 'Segmental vitiligo: patches on one side of the body' }]}
+              />
               <GuideSources
                 links={[
                   {
@@ -339,6 +343,7 @@ export function UnderstandVitiligoContent() {
 
         {/* Related Starting Points */}
         <GuideRelatedLinks currentPath="/understand-vitiligo" />
+      </div>
       </main>
 
       {/* Existing Original Footer (Untouched) */}

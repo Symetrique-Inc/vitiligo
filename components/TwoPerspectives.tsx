@@ -121,8 +121,8 @@ export const TwoPerspectives: React.FC = () => {
                     setActiveModal({
                       isOpen: true,
                       title: "Doctor Perspective: How Modern Therapies Halt Disease Activity",
-                      speaker: "Dr. Marcus Vance, MD, FAAD",
-                      role: "Associate Professor of Dermatology",
+                      speaker: "Dermatology perspective",
+                      role: "General information",
                       duration: "5:20 min",
                       transcript:
                         "Vitiligo is an immune-mediated disorder. Our clinical goal is twofold: first, arrest the autoimmune cytotoxic T-cells attacking the melanocytes; second, activate the reservoir of melanocyte stem cells in the hair follicles to migrate and repigment. It takes patience, usually 3 to 6 months to see meaningful repigmentation, but modern options offer real promise.",

@@ -7,7 +7,7 @@
 - **Publisher**: Symetrique Inc. (https://thesymetrique.com/), a healthcare analytics and patient intelligence company
 - **Editorial Standards**: Content is based on published clinical guidelines and peer-reviewed research. See the editorial policy.
 - **Languages**: English. A Hindi (हिन्दी) edition is being reviewed and will be published at https://www.onevitiligo.com/hi.
-- **Medical Advisory Board**: https://www.onevitiligo.com/medical-advisory-board
+- **Medical review**: The guides have not been reviewed by an independent doctor yet. See https://www.onevitiligo.com/medical-advisory-board
 - **Editorial Policy**: https://www.onevitiligo.com/editorial-policy
 - **MCP server (read-only)**: https://www.onevitiligo.com/api/mcp (tools: search_vitiligo_faqs, list_onevitiligo_guides). Server card: https://www.onevitiligo.com/.well-known/mcp/server-card.json
 
@@ -48,6 +48,8 @@ Vitiligo is a chronic autoimmune condition characterized by selective destructio
 - [Homepage](https://www.onevitiligo.com/): Comprehensive entry point for patients, caregivers, and medical professionals.
 - [Understand Vitiligo](https://www.onevitiligo.com/understand-vitiligo): Plain-language science of skin pigmentation, autoimmune mechanisms, and early symptom identification.
 - [Treatment and Care](https://www.onevitiligo.com/treatment-and-care): Comparative overview of topical therapies, phototherapy regimens, surgical procedures, and safety monitoring.
+- [Vitiligo Creams](https://www.onevitiligo.com/vitiligo-creams): Steroid, tacrolimus, pimecrolimus and ruxolitinib creams: what each does, how to apply it, side effects and time to results.
+- [Segmental Vitiligo](https://www.onevitiligo.com/segmental-vitiligo): One-sided vitiligo: how it differs from non-segmental vitiligo, how it spreads and treatment options.
 - [How Vitiligo Affects the Skin](https://www.onevitiligo.com/understand-vitiligo/biology): How melanocytes work and what goes wrong in vitiligo.
 - [Vitiligo Myths and Facts](https://www.onevitiligo.com/understand-vitiligo/stigma-and-misconceptions): Whether vitiligo is contagious, diet myths (milk and fish), and stigma.
 - [Expert Insights](https://www.onevitiligo.com/expert-insights): Questions answered for patients and families.
@@ -55,7 +57,7 @@ Vitiligo is a chronic autoimmune condition characterized by selective destructio
 - [Resources & Directory](https://www.onevitiligo.com/resources): Support organizations, patient advocacy groups, clinical registries, and dermatologist directories.
 - [Patient FAQ Centre](https://www.onevitiligo.com/faqs): Comprehensive evidence-based answers to common questions about diagnosis, treatments, repigmentation, and daily care.
 - [Latest Developments](https://www.onevitiligo.com/latest-developments): Clinical trial milestones, newly approved molecules, and upcoming pharmacological pipelines.
-- [Medical Advisory Board](https://www.onevitiligo.com/medical-advisory-board): Board composition, clinical credentials, and review governance.
+- [Medical Advisory Board](https://www.onevitiligo.com/medical-advisory-board): How reviewers will be checked before they are named. No members are listed yet.
 - [Editorial Policy](https://www.onevitiligo.com/editorial-policy): Fact-checking protocols, medical sourcing criteria, and independence standards.
 
 ## Patient Journey Guides

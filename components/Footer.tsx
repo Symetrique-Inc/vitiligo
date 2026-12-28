@@ -28,8 +28,8 @@ export const Footer: React.FC = () => {
                 <Image
                   src="/images/onevitiligo-logo.png"
                   alt={tById('VTH-00735', 'OneVitiligo - Every skin. Every story. One community.')}
-                  width={200}
-                  height={50}
+                  width={180}
+                  height={44}
                   className="h-10 w-auto object-contain"
                 />
               </Link>
@@ -110,17 +110,22 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link href="/medical-advisory-board" className="hover:text-[#1D5FE0] transition-colors">
-                  {tById('VTH-00742', 'Medical Advisory Board')}
+                  {t('Medical Advisory Board')}
                 </Link>
               </li>
               <li>
                 <Link href="/editorial-policy" className="hover:text-[#1D5FE0] transition-colors">
-                  {tById('VTH-00743', 'Editorial Policy')}
+                  {t('Editorial Policy')}
                 </Link>
               </li>
               <li>
                 <Link href="/about#partner" className="hover:text-[#1D5FE0] transition-colors">
                   {tById('VTH-00728', 'Partner with us')}
+                </Link>
+              </li>
+              <li>
+                <Link href="/expert-insights#ask" className="hover:text-[#1D5FE0] transition-colors">
+                  {tById('VTH-00979', 'Ask the Expert')}
                 </Link>
               </li>
               <li>

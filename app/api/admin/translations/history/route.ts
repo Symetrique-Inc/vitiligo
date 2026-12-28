@@ -7,6 +7,11 @@ import { TranslationService } from '@/lib/translationService';
 
 export async function GET(request: NextRequest) {
   try {
+    const user = await getAdminUserFromRequest(request);
+    if (!user) {
+      return NextResponse.json({ error: 'Unauthorized: Admin authentication required' }, { status: 401 });
+    }
+
     const { searchParams } = new URL(request.url);
     const translationId = searchParams.get('translationId');
     const limit = parseInt(searchParams.get('limit') || '50', 10);
@@ -51,7 +56,10 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   try {
     const user = await getAdminUserFromRequest(request);
-    const userName = user?.name || 'Super Admin';
+    if (!user) {
+      return NextResponse.json({ error: 'Unauthorized: Admin authentication required' }, { status: 401 });
+    }
+    const userName = user.name;
 
     const body = await request.json();
     const { historyId } = body;

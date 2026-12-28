@@ -33,9 +33,10 @@ export const JourneyPageTemplate: React.FC<JourneyPageTemplateProps> = ({ data }
       <Header />
 
       {/* Guide Hero rendered full-width with responsive 2-column grid */}
+      <main className="flex-1 w-full">
       <GuideHero
-        crumbLabel="← All starting points"
-        crumbHref="/#start"
+        crumbLabel={data.crumbLabel ?? '← All starting points'}
+        crumbHref={data.crumbHref ?? '/#start'}
         eyebrow={data.eyebrow}
         heading={data.seoHeading}
         title={data.heroTitle}
@@ -45,7 +46,7 @@ export const JourneyPageTemplate: React.FC<JourneyPageTemplateProps> = ({ data }
         illustration={data.illustration}
       />
 
-      <main id="main-content" className="wrap flex-1 max-w-[1160px] mx-auto px-5 sm:px-10 w-full">
+      <div className="wrap flex-1 max-w-[1160px] mx-auto px-5 sm:px-10 w-full">
         {/* Guide 2-Column Responsive Layout */}
         <div className="guide-layout grid grid-cols-1 lg:grid-cols-[230px_minmax(0,1fr)] gap-8 lg:gap-12 items-start mt-2">
           {/* Sticky Chapter Navigation on Desktop */}
@@ -183,6 +184,7 @@ export const JourneyPageTemplate: React.FC<JourneyPageTemplateProps> = ({ data }
 
         {/* Related Starting Points */}
         <GuideRelatedLinks currentPath={`/${data.slug}`} />
+      </div>
       </main>
 
       <Footer />

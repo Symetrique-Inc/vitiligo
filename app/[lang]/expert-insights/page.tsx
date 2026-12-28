@@ -24,10 +24,10 @@ export default function ExpertInsightsPage() {
   const { t } = useLanguage();
 
   const exploreSections = [
-    { title: 'Two Perspectives', icon: Users, href: '#perspectives', color: 'text-[#F2884B]', bg: 'bg-[#FFEDE3]' },
+    { title: 'Two Perspectives', icon: Users, href: '#perspectives', color: 'text-[#B34F18]', bg: 'bg-[#FFEDE3]' },
     { title: 'What’s New in Research', icon: Microscope, href: '#research', color: 'text-[#1D5FE0]', bg: 'bg-[#EAF2FF]' },
-    { title: 'Patient Journeys', icon: Heart, href: '#journeys', color: 'text-[#7C5CE0]', bg: 'bg-[#EFEAFF]' },
-    { title: 'Ask the Expert', icon: HelpCircle, href: '#ask', color: 'text-[#1FA37A]', bg: 'bg-[#E3F6EF]' },
+    { title: 'Patient Journeys', icon: Heart, href: '#journeys', color: 'text-[#6242C7]', bg: 'bg-[#EFEAFF]' },
+    { title: 'Ask the Expert', icon: HelpCircle, href: '#ask', color: 'text-[#147A5A]', bg: 'bg-[#E3F6EF]' },
   ];
 
   return (
@@ -42,7 +42,7 @@ export default function ExpertInsightsPage() {
           <section className="py-8 sm:py-12 bg-white rounded-3xl border border-[#DDE5F5] p-6 sm:p-10 shadow-sm mt-4 mb-10 overflow-hidden relative">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7 space-y-3">
-                <span className="text-xs font-bold text-[#F2884B] bg-[#FFEDE3] px-3.5 py-1 rounded-full uppercase tracking-wider">
+                <span className="text-xs font-bold text-[#B34F18] bg-[#FFEDE3] px-3.5 py-1 rounded-full uppercase tracking-wider">
                   {t(expertInsightsContent.header.eyebrow)}
                 </span>
                 {/* H1: the search phrase; the display title below stays as before */}
@@ -75,7 +75,7 @@ export default function ExpertInsightsPage() {
 
           {/* Explore this section */}
           <section className="mb-14">
-            <h2 className="text-xs font-bold text-[#F2884B] uppercase tracking-wider mb-4">
+            <h2 className="text-xs font-bold text-[#B34F18] uppercase tracking-wider mb-4">
               {t('Explore in this section')}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -105,7 +105,7 @@ export default function ExpertInsightsPage() {
           {/* Section: Two Perspectives */}
           <section id="perspectives" className="mb-14">
             <div className="mb-6">
-              <span className="text-xs font-bold text-[#F2884B] uppercase tracking-wider">
+              <span className="text-xs font-bold text-[#B34F18] uppercase tracking-wider">
                 {t('Clinical & Lived Experience')}
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold font-serif text-[#0B1F6B] mt-1">
@@ -138,10 +138,10 @@ export default function ExpertInsightsPage() {
               <div className="p-8 rounded-3xl bg-[#FDE8EE] border border-[#F8C8D4] shadow-xs flex flex-col justify-between space-y-4">
                 <div className="space-y-4">
                   <div className="flex items-center space-x-2.5">
-                    <div className="w-9 h-9 rounded-full bg-[#E8456B] text-white flex items-center justify-center">
+                    <div className="w-9 h-9 rounded-full bg-[#C2264B] text-white flex items-center justify-center">
                       <Heart className="w-4 h-4" />
                     </div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#E8456B]">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#C2264B]">
                       {t(expertInsightsContent.twoPerspectives.patient.role)}
                     </span>
                   </div>
@@ -191,7 +191,7 @@ export default function ExpertInsightsPage() {
           <section id="journeys" className="bg-white rounded-3xl border border-[#DDE5F5] p-6 sm:p-10 shadow-xs mb-14 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
-                <span className="text-xs font-bold text-[#7C5CE0] uppercase tracking-wider">
+                <span className="text-xs font-bold text-[#6242C7] uppercase tracking-wider">
                   {t('Community Voices')}
                 </span>
                 <h2 className="text-2xl sm:text-3xl font-bold font-serif text-[#0B1F6B]">
@@ -204,7 +204,7 @@ export default function ExpertInsightsPage() {
 
               <Link
                 href={expertInsightsContent.patientJourneys.ctaLink}
-                className="inline-flex items-center space-x-2 px-6 py-2.5 rounded-full text-xs font-bold bg-[#7C5CE0] text-white hover:bg-[#6847D0] transition-colors shadow-xs self-start sm:self-center whitespace-nowrap"
+                className="inline-flex items-center space-x-2 px-6 py-2.5 rounded-full text-xs font-bold bg-[#6242C7] text-white hover:bg-[#6847D0] transition-colors shadow-xs self-start sm:self-center whitespace-nowrap"
               >
                 <span>{t(expertInsightsContent.patientJourneys.cta)}</span>
                 <ArrowRight className="w-3.5 h-3.5" />

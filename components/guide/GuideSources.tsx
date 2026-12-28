@@ -24,7 +24,7 @@ export const GuideSources: React.FC<GuideSourcesProps> = ({ links }) => {
             href={link.href}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[#1D5FE0] hover:underline underline-offset-2 font-medium"
+            className="text-[#1D5FE0] underline underline-offset-2 font-medium"
           >
             {t(link.label)} <span aria-hidden="true">↗</span>
           </a>

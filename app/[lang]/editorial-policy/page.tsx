@@ -28,8 +28,8 @@ export default function EditorialPolicyPage() {
               </h1>
               <p className="text-base text-[#5B6785] leading-relaxed">
                 OneVitiligo is committed to providing accurate, accessible, and evidence-based information
-                about vitiligo. We adhere to rigorous standards of medical verification, transparent authorship,
-                and strict editorial independence.
+                about vitiligo. This page explains how we choose sources, how medical review works
+                and how we stay independent.
               </p>
             </div>
           </section>
@@ -62,13 +62,13 @@ export default function EditorialPolicyPage() {
               </div>
               <div className="text-sm text-[#475569] leading-relaxed space-y-3 pl-12">
                 <p>
-                  Our medical writers draft content focusing on plain-language clarity, emotional empathy, and patient comprehension. Before publication, every clinical guide is reviewed and signed off by a qualified member of our{' '}
+                  Our medical writers draft content focusing on plain-language clarity, emotional empathy, and patient comprehension. Our guides have not been reviewed by an independent doctor yet. We are setting up a{' '}
                   <Link href="/medical-advisory-board" className="text-[#1D5FE0] font-semibold underline hover:text-[#0B1F6B]">
                     Medical Advisory Board
-                  </Link>.
+                  </Link>{' '}to do this.
                 </p>
                 <p>
-                  Articles display a visible medical review badge indicating the reviewing physician, credentials, and the date of last clinical audit.
+                  When a qualified doctor has reviewed a guide, it will show the doctor’s name, credentials and the date of the review. A guide without that line has not been medically reviewed.
                 </p>
               </div>
             </div>

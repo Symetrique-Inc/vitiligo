@@ -25,8 +25,8 @@ export default function ResourcesPage() {
   const { t } = useLanguage();
 
   const exploreSections = [
-    { title: 'Mental Health Support', icon: HeartHandshake, href: '#mental-health', color: 'text-[#E8456B]', bg: 'bg-[#FDE8EE]' },
-    { title: 'Community', icon: Users, href: '#community', color: 'text-[#7C5CE0]', bg: 'bg-[#EFEAFF]' },
+    { title: 'Mental Health Support', icon: HeartHandshake, href: '#mental-health', color: 'text-[#C2264B]', bg: 'bg-[#FDE8EE]' },
+    { title: 'Community', icon: Users, href: '#community', color: 'text-[#6242C7]', bg: 'bg-[#EFEAFF]' },
     { title: 'What to Look For in a Doctor', icon: Stethoscope, href: '#dermatologist-criteria', color: 'text-[#1D5FE0]', bg: 'bg-[#EAF2FF]' },
   ];
 
@@ -72,7 +72,7 @@ export default function ResourcesPage() {
 
             {/* Hero Content Container */}
             <div className="relative z-10 w-full min-[750px]:w-[55%] lg:w-[48%] xl:w-[45%] max-w-[580px] p-6 sm:p-10 lg:p-12 space-y-3 sm:space-y-4">
-              <span className="text-[11px] font-semibold text-[#7C5CE0] bg-[#EFEAFF] px-3.5 py-1 rounded-full uppercase tracking-wider inline-block">
+              <span className="text-[11px] font-semibold text-[#6242C7] bg-[#EFEAFF] px-3.5 py-1 rounded-full uppercase tracking-wider inline-block">
                 {t(resourcesContent.header.eyebrow)}
               </span>
 
@@ -93,7 +93,7 @@ export default function ResourcesPage() {
           </section>
 
           <section className="mb-14">
-            <h2 className="text-xs font-bold text-[#7C5CE0] uppercase tracking-wider mb-4">
+            <h2 className="text-xs font-bold text-[#6242C7] uppercase tracking-wider mb-4">
               {t('Explore in this section')}
             </h2>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -122,7 +122,7 @@ export default function ResourcesPage() {
 
           <section id="mental-health" className="mb-14">
             <div className="mb-6">
-              <span className="text-xs font-bold text-[#E8456B] uppercase tracking-wider">
+              <span className="text-xs font-bold text-[#C2264B] uppercase tracking-wider">
                 {t('Emotional Wellbeing')}
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold font-serif text-[#0B1F6B] mt-1">
@@ -140,7 +140,7 @@ export default function ResourcesPage() {
                   className="p-6 rounded-3xl bg-white border border-[#DDE5F5] shadow-xs hover:border-[#E8456B] transition-colors space-y-3 flex flex-col justify-between"
                 >
                   <div className="space-y-3">
-                    <div className="w-9 h-9 rounded-xl bg-[#FDE8EE] text-[#E8456B] font-bold text-xs flex items-center justify-center">
+                    <div className="w-9 h-9 rounded-xl bg-[#FDE8EE] text-[#C2264B] font-bold text-xs flex items-center justify-center">
                       0{idx + 1}
                     </div>
                     <h3 className="font-bold text-base sm:text-lg text-[#0B1F6B]">
@@ -155,14 +155,14 @@ export default function ResourcesPage() {
             </div>
 
             <div className="p-4 rounded-2xl bg-[#FFF6EE] border border-[#FEDDC7] flex items-start space-x-3 text-xs sm:text-sm text-[#B34F18]">
-              <Info className="w-5 h-5 text-[#F2884B] shrink-0 mt-0.5" />
+              <Info className="w-5 h-5 text-[#B34F18] shrink-0 mt-0.5" />
               <span>{t(resourcesContent.mentalHealth.helplineNote)}</span>
             </div>
           </section>
 
           <section id="community" className="bg-white rounded-3xl border border-[#DDE5F5] p-6 sm:p-10 shadow-xs mb-14 space-y-4">
             <div className="space-y-2 max-w-3xl">
-              <span className="text-xs font-bold text-[#7C5CE0] uppercase tracking-wider">
+              <span className="text-xs font-bold text-[#6242C7] uppercase tracking-wider">
                 {t('Peer Connection')}
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold font-serif text-[#0B1F6B]">

@@ -6,7 +6,7 @@ import Link from '@/components/LocaleLink';
 import { RelatedLinks } from '@/components/guide/RelatedLinks';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
-import { LastUpdatedLine } from '@/components/PageDate';
+import { LastUpdatedLine, ReviewedByLine } from '@/components/PageDate';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
 import { StigmaCarousel } from '@/components/StigmaCarousel';
 import { StatusBadge } from '@/components/StatusBadge';
@@ -82,12 +82,12 @@ export default function StigmaAndMisconceptionsPage() {
                 </Link>
 
                 {/* Eyebrow Pill Badge */}
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FDE8EE] border border-[#FCD4DF] text-[#E8456B] text-xs font-bold tracking-wider uppercase mb-3 w-fit">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FDE8EE] border border-[#FCD4DF] text-[#C2264B] text-xs font-bold tracking-wider uppercase mb-3 w-fit">
                   <span>{t('Social Understanding & Misconceptions')}</span>
                 </div>
 
                 {/* H1: search phrase; the friendly line is the subtitle */}
-                <h1 className="font-sans text-base sm:text-lg font-bold text-[#E8456B] tracking-tight mt-1 mb-1">
+                <h1 className="font-sans text-base sm:text-lg font-bold text-[#C2264B] tracking-tight mt-1 mb-1">
                   {t('Vitiligo myths and facts: is it contagious?')}
                 </h1>
                 <p className="font-serif font-bold text-2xl sm:text-3xl md:text-4xl lg:text-[38px] xl:text-[42px] leading-[1.16] -tracking-[1px] sm:-tracking-[1.5px] mt-1 mb-4 text-[#0B1F6B]">
@@ -194,7 +194,7 @@ export default function StigmaAndMisconceptionsPage() {
                 </div>
 
                 <div className="p-6 rounded-2xl bg-[#F8FAFF] border border-[#DDE5F5] space-y-2 hover:border-[#1FA37A] transition-colors">
-                  <span className="text-xs font-bold text-[#1FA37A] block">02</span>
+                  <span className="text-xs font-bold text-[#147A5A] block">02</span>
                   <h4 className="font-bold text-base text-[#0B1F6B]">{t('Get a treatment plan made for you')}</h4>
                   <p className="text-xs sm:text-sm text-[#5B6785] leading-relaxed">
                     {t(
@@ -204,7 +204,7 @@ export default function StigmaAndMisconceptionsPage() {
                 </div>
 
                 <div className="p-6 rounded-2xl bg-[#F8FAFF] border border-[#DDE5F5] space-y-2 hover:border-[#7C5CE0] transition-colors">
-                  <span className="text-xs font-bold text-[#7C5CE0] block">03</span>
+                  <span className="text-xs font-bold text-[#6242C7] block">03</span>
                   <h4 className="font-bold text-base text-[#0B1F6B]">{t('Talk about what matters to you')}</h4>
                   <p className="text-xs sm:text-sm text-[#5B6785] leading-relaxed">
                     {t(
@@ -214,7 +214,7 @@ export default function StigmaAndMisconceptionsPage() {
                 </div>
 
                 <div className="p-6 rounded-2xl bg-[#F8FAFF] border border-[#DDE5F5] space-y-2 hover:border-[#F2884B] transition-colors">
-                  <span className="text-xs font-bold text-[#F2884B] block">04</span>
+                  <span className="text-xs font-bold text-[#B34F18] block">04</span>
                   <h4 className="font-bold text-base text-[#0B1F6B]">{t('Keep an eye on related conditions')}</h4>
                   <p className="text-xs sm:text-sm text-[#5B6785] leading-relaxed">
                     {t(
@@ -229,7 +229,7 @@ export default function StigmaAndMisconceptionsPage() {
           {/* Sub-section 3: Real Stories */}
           <section id="p03-s06" className="py-10 bg-white rounded-3xl border border-[#DDE5F5] p-6 sm:p-10 shadow-sm mb-12 space-y-6 scroll-mt-32">
             <div>
-              <span className="text-xs font-bold text-[#7C5CE0] uppercase tracking-wider">
+              <span className="text-xs font-bold text-[#6242C7] uppercase tracking-wider">
                 {t('Community Voices')}
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold font-serif text-[#0B1F6B] mt-1">
@@ -247,11 +247,11 @@ export default function StigmaAndMisconceptionsPage() {
                   key={num}
                   className="rounded-2xl border border-dashed border-[#DDE5F5] bg-[#F8FAFF] p-6 flex flex-col items-center justify-center text-center space-y-3 min-h-[200px]"
                 >
-                  <div className="w-12 h-12 rounded-full bg-[#EFEAFF] text-[#7C5CE0] flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-full bg-[#EFEAFF] text-[#6242C7] flex items-center justify-center">
                     <Play className="w-5 h-5 ml-0.5 fill-current" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-sm text-[#0B1F6B]">{t(`Patient Story #${num}`)}</h4>
+                    <h3 className="font-bold text-sm text-[#0B1F6B]">{t(`Patient Story #${num}`)}</h3>
                     <p className="text-[11px] text-gray-500 mt-0.5">
                       {t('Consented patient video with captions in English & Hindi')}
                     </p>
@@ -263,14 +263,14 @@ export default function StigmaAndMisconceptionsPage() {
 
             <div className="pt-2">
               <Link
-                href="/living-with-vitiligo#stories"
+                href="/living-with-vitiligo#support"
                 className="inline-flex items-center space-x-1.5 text-xs sm:text-sm font-semibold text-[#1D5FE0] hover:underline"
               >
-                <span>{t('Watch stories →')}</span>
+                <span>{t('Find emotional support →')}</span>
               </Link>
             </div>
           </section>
-          <p className="mt-10 text-sm text-[#5B6785]"><LastUpdatedLine /></p>
+          <p className="mt-10 text-sm text-[#5B6785]"><LastUpdatedLine /> <ReviewedByLine /></p>
         </div>
       </main>
 

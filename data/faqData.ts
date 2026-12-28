@@ -73,6 +73,12 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
   },
 ];
 
+/** Questions merged into another one, so links people saved or shared still open the right answer. */
+export const FAQ_MERGED_IDS: Record<string, string> = {
+  'faq-4-18': 'faq-8-6',
+  'faq-6-3': 'faq-6-2',
+};
+
 export const FAQ_POPULAR_IDS = [
   'faq-2-2', // Is there a permanent cure?
   'faq-1-2', // Is vitiligo contagious? / Safed daag
@@ -214,6 +220,7 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Modern dermatological therapies can often successfully stabilize active progression and prevent widespread dissemination.',
     ],
     relatedLinks: [
+      { label: 'Segmental vitiligo', href: '/segmental-vitiligo' },
       { label: 'Guide to Active & Changing Vitiligo', href: '/journey-changing' },
       { label: 'Stable Vitiligo Management', href: '/journey-steady' },
     ],
@@ -313,7 +320,7 @@ export const FAQ_ITEMS: FaqItem[] = [
       '6. Establish a regular routine—applying your cream at the exact same times every day (such as immediately after morning and evening tooth-brushing).',
     ],
     relatedLinks: [
-      { label: 'Topical Creams & Application Guide', href: '/treatment-and-care' },
+      { label: 'Topical Creams & Application Guide', href: '/vitiligo-creams#apply' },
     ],
     keywords: ['cream application', 'how to apply', 'tacrolimus', 'steroid cream', 'routine'],
   },
@@ -329,7 +336,7 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Always adhere to any weekly tube limits prescribed by your dermatologist, particularly when using potent topical steroids or topical JAK inhibitors.',
     ],
     relatedLinks: [
-      { label: 'Safety Guidelines for Topical Therapies', href: '/treatment-and-care' },
+      { label: 'Safety Guidelines for Topical Therapies', href: '/vitiligo-creams#side-effects' },
     ],
     keywords: ['fingertip unit', 'how much cream', 'dose', 'ftu', 'excess cream', 'side effects'],
   },
@@ -340,6 +347,9 @@ export const FAQ_ITEMS: FaqItem[] = [
     answer: [
       'Potent and super-potent topical corticosteroids (such as clobetasol propionate or mometasone) are very effective at damping down immune-mediated melanocyte destruction. However, uninterrupted daily application over weeks or months can cause cutaneous side effects, including skin thinning (atrophy), dilated blood vessels (telangiectasia), and stretch marks (striae).',
       'To prevent this, dermatologists frequently use pulsed or cyclical regimens—such as "one week on, one week off", or alternating one week of steroid with one week of non-steroidal tacrolimus. This pulsed strategy maintains strong therapeutic benefit while allowing your skin barrier time to recover.',
+    ],
+    relatedLinks: [
+      { label: 'Steroid creams: why doctors use breaks', href: '/vitiligo-creams#steroid-breaks' },
     ],
     keywords: ['steroid cycling', 'one week on', 'skin thinning', 'pulsed steroid', 'tacrolimus alternate'],
   },
@@ -372,6 +382,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       '• Inform the clinical staff before every session if you have started any new oral antibiotics, blood pressure pills, or pain relievers, as many common drugs cause photosensitivity.',
       '• Report any lingering redness or stinging from your previous session before stepping into the machine.',
     ],
+    relatedLinks: [
+      { label: 'What happens during phototherapy', href: '/treatment-and-care#phototherapy' },
+    ],
     keywords: ['phototherapy preparation', 'goggles', 'eye protection', 'uv session', 'sunscreen before phototherapy'],
   },
   {
@@ -398,6 +411,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Dermatologists prescribe OMP specifically when vitiligo is actively spreading or unstable. Taking oral corticosteroids in intermittent mini-pulses delivers a strong burst of anti-inflammatory control to halt rapid disease progression, while giving the body five days off to prevent systemic steroid side effects such as adrenal suppression and Cushingoid symptoms.',
     ],
     medicalAdvice: 'Never adjust your pulse steroid dose or stop abruptly on your own. Immediately report significant weight gain, persistent sleeplessness, elevated blood pressure, severe mood changes, or stomach pain to your doctor.',
+    relatedLinks: [
+      { label: 'Oral treatments for vitiligo', href: '/treatment-and-care#systemic' },
+    ],
     keywords: ['oral mini pulse', 'omp', 'weekend steroids', 'dexamethasone', 'betamethasone', 'rapid spread'],
   },
   {
@@ -410,7 +426,7 @@ export const FAQ_ITEMS: FaqItem[] = [
       'It is applied as a thin layer twice daily to affected patches, limited to a maximum of 10% of total body surface area at one time. Clinical trials show progressive repigmentation emerging between 24 and 52 weeks.',
     ],
     relatedLinks: [
-      { label: 'JAK Inhibitors in Depth', href: '/treatment-and-care' },
+      { label: 'Ruxolitinib cream: results and what to ask', href: '/vitiligo-creams#ruxolitinib' },
       { label: 'Latest Drug Approvals', href: '/latest-developments' },
     ],
     keywords: ['ruxolitinib', 'opzelura', 'jak inhibitor', 'topical jak', 'fda approved', 'mechanism'],
@@ -425,6 +441,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       '• Visual Triggers: Store your cream in plain sight next to your toothbrush or bedside table (out of reach of young children).',
       '• Smartphone Alarms: Set two recurring daily alarms labeled with positive reminders.',
       '• Monthly Photo Journal: Take standardized photos on the 1st of every month. Seeing subtle repigmentation freckles provides powerful motivation to keep going.',
+    ],
+    relatedLinks: [
+      { label: 'How to use your vitiligo cream', href: '/vitiligo-creams#apply' },
     ],
     keywords: ['treatment adherence', 'remember cream', 'habits', 'consistency', 'alarms'],
   },
@@ -457,6 +476,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Yes, this is completely normal and expected. Do not be discouraged or stop your regimen.',
       'During the first 4 to 8 weeks of therapy, medications are working beneath the visible skin surface to extinguish the microscopic immune inflammation and calm cytotoxic T-cell activity. Only after this autoimmune attack is quenched can dormant melanocyte stem cells begin waking up, dividing, and migrating.',
       'Visible freckles of colour rarely show up before 8 to 12 weeks of continuous daily care. Stopping early forfeits the progress already achieved under the skin.',
+    ],
+    relatedLinks: [
+      { label: 'Vitiligo treatment timeline', href: '/treatment-and-care#timeline' },
     ],
     keywords: ['one month', 'no change', 'working', 'first month', 'slow progress', 'quitting'],
   },
@@ -498,6 +520,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       'No, this is not a problem at all. In fact, it is a very reassuring sign that your melanocytes have successfully reactivated.',
       'Newly awakened melanocytes often enter a temporary phase of hyperactive melanin synthesis, especially during phototherapy or tacrolimus treatment. Over subsequent months, as the skin completes natural shedding cycles and maintenance routines take effect, the pigment naturally softens and harmonizes with your baseline complexion.',
     ],
+    relatedLinks: [
+      { label: 'Vitiligo treatment timeline', href: '/treatment-and-care#timeline' },
+    ],
     keywords: ['darker skin', 'hyperpigmentation', 'mismatched colour', 'freckles darker', 'melanin hyperactivity'],
   },
   {
@@ -513,6 +538,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       '• Note that consuming alcoholic beverages can trigger temporary facial flushing and stinging while using tacrolimus.',
     ],
     medicalAdvice: 'Contact your dermatologist if you experience blistering, swelling, persistent oozing, or worsening pain rather than mild stinging.',
+    relatedLinks: [
+      { label: 'Side effects of vitiligo creams', href: '/vitiligo-creams#side-effects' },
+    ],
     keywords: ['burning cream', 'tacrolimus stinging', 'itching', 'refrigerator tip', 'side effects'],
   },
   {
@@ -524,6 +552,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       'However, if the redness is bright red, tender to the touch, painful, or persists for more than 24 hours, the UV dose was too high.',
     ],
     medicalAdvice: 'Always report redness to your clinic technician before your next session so they can hold or decrease the millijoule dose. If you develop blisters, severe peeling, or intense burning, contact your dermatologist immediately and skip your next scheduled session.',
+    relatedLinks: [
+      { label: 'Treatment side effects and what to do', href: '/treatment-and-care#side-effects' },
+    ],
     keywords: ['redness after phototherapy', 'pink skin', 'erythema', 'uv dose', 'blisters'],
   },
   {
@@ -547,20 +578,10 @@ export const FAQ_ITEMS: FaqItem[] = [
       'No, you have definitely not ruined your progress. Vitiligo management is a marathon spanning many months, and a temporary interruption will not erase biological gains.',
       'Simply resume your prescribed daily routine immediately. Never apply a double dose or slather on excessive layers to "make up" for missed days, as this only increases irritation risks. If frequent forgetting is a challenge, implement the reminder strategies discussed in Question 3.16.',
     ],
-    keywords: ['missed doses', 'forgot cream for a week', 'ruined treatment', 'resume medication'],
-  },
-  {
-    id: 'faq-4-18',
-    category: 'progress',
-    question: 'Should I put sunscreen directly on my white vitiligo patches?',
-    answer: [
-      'Yes, absolutely. Depigmented skin patches have no protective melanin pigment, leaving cellular DNA vulnerable to rapid ultraviolet damage and sunburn.',
-      'Sunburn on white patches can trigger the Koebner phenomenon, worsening existing lesions and triggering new depigmentation. Use a broad-spectrum sunscreen protecting against both UVA and UVB rays with an SPF of 30 or higher (preferably SPF 50+ on fair or highly exposed patches). Reapply every 2 to 3 hours when outdoors.',
-    ],
     relatedLinks: [
-      { label: 'Sun Safety & Protective Care', href: '/living-with-vitiligo' },
+      { label: 'Missed days and leftover creams', href: '/vitiligo-creams#missed' },
     ],
-    keywords: ['sunscreen on patches', 'spf 50', 'broad spectrum', 'sunburn risk', 'uv protection'],
+    keywords: ['missed doses', 'forgot cream for a week', 'ruined treatment', 'resume medication'],
   },
   {
     id: 'faq-4-23',
@@ -572,6 +593,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       'If your current protocol is financially unsustainable, discuss lower-cost alternatives with your dermatologist, such as generic topical agents, government hospital phototherapy, or home nbUVB panels.',
     ],
     medicalAdvice: 'Consult with your dermatologist before stopping abruptly. They can help you transition to a sustainable, low-cost maintenance strategy.',
+    relatedLinks: [
+      { label: 'Check eligibility, access and cost', href: '/treatment-and-care#access' },
+    ],
     keywords: ['expensive treatment', 'spent money', 'frustrated', 'cost', 'home phototherapy', 'low cost'],
   },
 
@@ -607,6 +631,10 @@ export const FAQ_ITEMS: FaqItem[] = [
       '• Individual genetic variations in drug metabolism and immune receptors.',
       'None of this is your fault. Recognizing these factors helps your doctor pivot to a tailored protocol that fits your skin profile.',
     ],
+    relatedLinks: [
+      { label: 'Vitiligo treatment options compared', href: '/treatment-and-care' },
+      { label: 'Long-term vitiligo: outlook and next steps', href: '/journey-long-journey' },
+    ],
     keywords: ['why treatment works for others', 'response variation', 'leukotrichia', 'individual response'],
   },
   {
@@ -616,6 +644,10 @@ export const FAQ_ITEMS: FaqItem[] = [
     answer: [
       'In the vast majority of clinical studies, yes. Combination therapy is the gold standard in modern vitiligo management.',
       'Combining phototherapy (nbUVB) with a topical agent (such as topical tacrolimus, corticosteroids, or ruxolitinib cream) yields significantly higher rates and faster speeds of repigmentation than monotherapy alone. Phototherapy wakes up the melanocyte stem cells, while the topical cream protects emerging cells from localized immune attack.',
+    ],
+    relatedLinks: [
+      { label: 'Vitiligo treatment options compared', href: '/treatment-and-care' },
+      { label: 'Vitiligo creams: types, use and side effects', href: '/vitiligo-creams' },
     ],
     keywords: ['combination therapy', 'combining treatments', 'nbuvb plus cream', 'synergy', 'gold standard'],
   },
@@ -647,6 +679,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     ],
     medicalAdvice: 'Consult a dermatosurgeon experienced in vitiligo grafting to assess whether your patches meet international stability criteria.',
     relatedLinks: [
+      { label: 'Segmental vitiligo', href: '/segmental-vitiligo' },
       { label: 'Surgical Techniques & Eligibility', href: '/treatment-and-care' },
     ],
     keywords: ['surgery', 'skin grafting', 'mktp', 'nces', 'punch graft', 'blister graft', 'stable vitiligo surgery'],
@@ -659,6 +692,10 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Yes, it matters significantly. White hair within a depigmented patch is called leukotrichia.',
       'It indicates that the autoimmune process has penetrated deep into the hair follicle and destroyed the melanocyte stem cell reservoir at the hair bulb. Because medical therapies (creams and phototherapy) rely on these hair root stem cells to generate new pigment, areas with leukotrichia respond very poorly to medical treatment alone.',
       'For stable patches with leukotrichia, surgical cell transplantation (MKTP) or follicular unit transplantation is frequently required to reintroduce new healthy melanocytes.',
+    ],
+    relatedLinks: [
+      { label: 'White hair in a vitiligo patch', href: '/understand-vitiligo#leukotrichia' },
+      { label: 'Segmental vitiligo', href: '/segmental-vitiligo' },
     ],
     keywords: ['white hair', 'leukotrichia', 'hair follicle reservoir', 'stubborn patch'],
   },
@@ -703,6 +740,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Because depigmentation is permanent and confers lifelong vulnerability to sunburn, it requires rigorous psychological counseling and extensive medical deliberation before initiation.',
     ],
     medicalAdvice: 'Depigmentation therapy must only be undertaken under the strict supervision of an experienced dermatologist following comprehensive psychological assessment.',
+    relatedLinks: [
+      { label: 'Vitiligo treatment options compared', href: '/treatment-and-care' },
+    ],
     keywords: ['depigmentation', 'monobenzone', 'universal vitiligo', 'permanent removal of pigment', 'even tone'],
   },
   {
@@ -715,6 +755,10 @@ export const FAQ_ITEMS: FaqItem[] = [
       '• Phototherapy (nbUVB): Evaluate at 3 to 6 months (after approximately 30 to 50 sessions).',
       '• Topical Ruxolitinib: Evaluate at 24 weeks per clinical trial protocols.',
       'If standardized monthly photographs confirm zero improvement after an adequate trial period, your dermatologist will discuss switching molecules, combining modalities, or considering surgical candidacy.',
+    ],
+    relatedLinks: [
+      { label: 'What happens after a response', href: '/treatment-and-care#maintenance' },
+      { label: 'Long-term vitiligo: outlook and next steps', href: '/journey-long-journey' },
     ],
     keywords: ['when to stop', 'switching treatments', 'trial duration', 'evaluating progress'],
   },
@@ -739,22 +783,16 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'faq-6-2',
     category: 'maintenance',
-    question: 'What is maintenance treatment, and what does it involve?',
+    question: 'What is maintenance treatment, and how long do I need it?',
     answer: [
       'Maintenance treatment involves applying a topical medication at a drastically reduced frequency—typically just twice a week (e.g., Saturday and Sunday nights)—to the areas that successfully regained colour.',
       'Topical tacrolimus 0.1% ointment applied twice weekly is the best-studied maintenance regimen in dermatology. In randomized controlled trials, this proactive protocol reduced the rate of pigment relapse from 40% down to less than 10% over six months. In select body zones, twice-weekly topical steroid pulses are also utilized.',
+      'Most dermatologists advise continuing for a minimum of 6 to 12 months after achieving full repigmentation. Some individuals with highly volatile vitiligo may benefit from longer maintenance periods. Because applying medication only twice weekly has negligible risk of skin thinning or systemic absorption, it is considered very safe for long-term proactive protection.',
     ],
-    keywords: ['maintenance treatment', 'twice weekly', 'tacrolimus maintenance', 'proactive therapy'],
-  },
-  {
-    id: 'faq-6-3',
-    category: 'maintenance',
-    question: 'How long do I need to continue maintenance treatment?',
-    answer: [
-      'Most dermatologists advise continuing twice-weekly maintenance treatment for a minimum of 6 to 12 months after achieving full repigmentation.',
-      'Some individuals with highly volatile vitiligo may benefit from longer maintenance periods. Because applying medication only twice weekly has negligible risk of skin thinning or systemic absorption, it is considered very safe for long-term proactive protection.',
+    relatedLinks: [
+      { label: 'Maintenance after vitiligo treatment', href: '/treatment-and-care#maintenance' },
     ],
-    keywords: ['how long maintenance', 'duration of maintenance', 'long term tacrolimus'],
+    keywords: ['maintenance treatment', 'twice weekly', 'tacrolimus maintenance', 'proactive therapy', 'how long maintenance', 'duration of maintenance', 'long term tacrolimus'],
   },
   {
     id: 'faq-6-4',
@@ -763,6 +801,9 @@ export const FAQ_ITEMS: FaqItem[] = [
     answer: [
       'In most patients, the returned pigment matches the surrounding skin remarkably well over time. However, during the initial weeks of repigmentation, the new skin may appear slightly darker (hypermelanosis) or slightly lighter.',
       'As your skin undergoes natural cellular turnover and the active stimulation of light or medication ceases, the tone naturally evens out. Minor discrepancies usually become imperceptible at conversational distances.',
+    ],
+    relatedLinks: [
+      { label: 'Vitiligo treatment timeline', href: '/treatment-and-care#timeline' },
     ],
     keywords: ['colour match', 'even skin tone', 'blending', 'natural complexion'],
   },
@@ -792,6 +833,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       '• Severe, protracted psychological distress or serious systemic viral infections.',
       '• Facial and neck areas, which re-pigment fastest, can also relapse rapidly if maintenance is neglected.',
     ],
+    relatedLinks: [
+      { label: 'Stable vitiligo: care and choices', href: '/journey-steady' },
+    ],
     keywords: ['relapse risk factors', 'losing colour again', 'triggers for relapse'],
   },
   {
@@ -803,6 +847,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Because ongoing maintenance with UV light carries cumulative radiation considerations, dermatologists transition patients to twice-weekly topical maintenance creams (like tacrolimus) to keep the immune attack dormant without further UV exposure.',
     ],
     medicalAdvice: 'Always agree your tapering and maintenance plan with your dermatologist and phototherapy clinic before stopping.',
+    relatedLinks: [
+      { label: 'Maintenance after vitiligo treatment', href: '/treatment-and-care#maintenance' },
+    ],
     keywords: ['stopping phototherapy', 'tapering nbuvb', 'phototherapy maintenance'],
   },
   {
@@ -812,6 +859,9 @@ export const FAQ_ITEMS: FaqItem[] = [
     answer: [
       'Yes! Newly repigmented skin remains delicate and vulnerable for several months. Preventing acute sunburn protects the newly established melanocytes and dramatically reduces the risk of inflammation-induced relapse.',
       'Continue using a broad-spectrum SPF 30 to SPF 50 sunscreen on exposed areas daily.',
+    ],
+    relatedLinks: [
+      { label: 'Sun care with vitiligo', href: '/living-with-vitiligo' },
     ],
     keywords: ['sunscreen after repigmentation', 'sun protection maintenance'],
   },
@@ -824,6 +874,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       'If you are considering any elective cosmetic procedure, discuss the risks thoroughly with your dermatologist first.',
     ],
     medicalAdvice: 'Talk to your dermatologist before any tattoo, piercing, microblading, or cosmetic laser procedure.',
+    relatedLinks: [
+      { label: 'Why patches appear where skin was hurt', href: '/understand-vitiligo#koebner-effect' },
+    ],
     keywords: ['tattoos', 'microblading', 'laser hair removal', 'piercings', 'koebner risk'],
   },
   {
@@ -839,6 +892,10 @@ export const FAQ_ITEMS: FaqItem[] = [
       '• Localized tingling or itching sensation in a specific skin area prior to pigment loss.',
     ],
     medicalAdvice: 'Early intervention during the first weeks of disease reactivation can halt the flare rapidly before deep melanocyte loss occurs.',
+    relatedLinks: [
+      { label: 'Signs that vitiligo is active', href: '/understand-vitiligo#activity-signs' },
+      { label: 'When patches are changing', href: '/journey-changing' },
+    ],
     keywords: ['early warning signs', 'restart treatment', 'confetti dots', 'blurry edges', 'flare up'],
   },
 
@@ -852,6 +909,9 @@ export const FAQ_ITEMS: FaqItem[] = [
     answer: [
       'You did nothing wrong. Please do not blame yourself. Vitiligo is an intrinsic, fluctuating autoimmune disorder with natural cycles of activity and remission. Relapse occurs frequently even in patients who followed every medical instruction meticulously.',
       'The crucial response is to act without delay. Reactivated vitiligo often responds very favorably to medical re-treatment, and catching it early yields rapid control.',
+    ],
+    relatedLinks: [
+      { label: 'When patches are changing', href: '/journey-changing' },
     ],
     keywords: ['relapse blame', 'did i do wrong', 'guilt', 'patches returning', 'flare'],
   },
@@ -878,6 +938,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Dermatologists have targeted oral therapies—most notably short-course Oral Mini-Pulse (OMP) steroids or oral immunosuppressants—specifically designed to slam the brakes on active, hyperactive immune attacks.',
     ],
     medicalAdvice: 'Contact your dermatologist’s clinic and request an urgent appointment within days rather than weeks.',
+    relatedLinks: [
+      { label: 'When patches are changing', href: '/journey-changing' },
+    ],
     keywords: ['fast spreading', 'rapid progression', 'urgent flare', 'oral mini pulse'],
   },
   {
@@ -886,6 +949,9 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: 'Will the same treatment that worked before work again for a relapse?',
     answer: [
       'In most cases, yes! Clinical experience shows that skin which previously demonstrated biological capacity to repigment typically retains that capability. Your dermatologist will likely restart your previously successful protocol, and may add a synergistic modality (such as combining phototherapy with a topical cream) to accelerate stabilization.',
+    ],
+    relatedLinks: [
+      { label: 'What happens after a response', href: '/treatment-and-care#maintenance' },
     ],
     keywords: ['same treatment work again', 'restarting therapy', 'second round'],
   },
@@ -898,6 +964,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       'In dermatological research, confetti-like lesions are a well-recognized biomarker of actively progressing, rapidly spreading vitiligo. It is a biological alert signal indicating that the immune attack is currently intense.',
     ],
     medicalAdvice: 'Photograph these clusters immediately and show them to your dermatologist for prompt disease-stabilizing therapy.',
+    relatedLinks: [
+      { label: 'Signs that vitiligo is active', href: '/understand-vitiligo#activity-signs' },
+    ],
     keywords: ['confetti vitiligo', 'white dots', 'rapid spread marker', 'active biomarker'],
   },
   {
@@ -909,6 +978,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Informing your dermatologist about blurry borders allows them to escalate your anti-inflammatory regimen.',
     ],
     medicalAdvice: 'Mention blurry or hazy patch edges to your dermatologist promptly, as it can change your treatment plan.',
+    relatedLinks: [
+      { label: 'Signs that vitiligo is active', href: '/understand-vitiligo#activity-signs' },
+    ],
     keywords: ['blurry edges', 'trichrome vitiligo', 'hazy borders', 'active border'],
   },
   {
@@ -933,6 +1005,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Stopping maintenance therapy likely increased the vulnerability of your skin, as maintenance keeps resident memory T-cells suppressed. However, relapses can occasionally occur even on maintenance. Please remember: this is NOT your fault.',
       'Treat this flare as a clear clinical indicator to partner with your doctor on a longer, more structured maintenance strategy.',
     ],
+    relatedLinks: [
+      { label: 'Maintenance after vitiligo treatment', href: '/treatment-and-care#maintenance' },
+    ],
     keywords: ['stopped maintenance', 'caused relapse', 'proactive care'],
   },
   {
@@ -943,6 +1018,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       'It is safest to contact your dermatologist’s clinic before restarting medication—particularly oral steroid tablets, leftover antibiotics, or potent topical steroid tubes. Prescription creams have expiration dates, and what was appropriate for an old stable patch may not be the optimal formulation for a new active flare.',
     ],
     medicalAdvice: 'Call or send a message to your dermatologist’s office describing the flare and ask whether you should resume your previous topical cream while awaiting your consultation.',
+    relatedLinks: [
+      { label: 'Missed days and leftover creams', href: '/vitiligo-creams#missed' },
+    ],
     keywords: ['leftover cream', 'restart medication', 'self medicate', 'doctor approval'],
   },
   {
@@ -996,8 +1074,9 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'faq-8-6',
     category: 'everyday',
-    question: 'Which sunscreen should I choose for daily vitiligo protection?',
+    question: 'Which sunscreen should I use, and should I put it directly on my white patches?',
     answer: [
+      'Yes, put sunscreen directly on your white patches. Depigmented skin has no protective melanin pigment, so it burns quickly, and sunburn can trigger the Koebner phenomenon (new patches where skin is injured).',
       'When selecting a sunscreen for daily protection, look for these key specifications:',
       '• Broad-Spectrum Coverage: Protecting against both UVB (which causes burning) and UVA (which causes deep photoaging and cellular damage).',
       '• SPF Rating: SPF 30 or higher for general daily use; SPF 50+ is recommended for depigmented patches during outdoor exposure.',
@@ -1007,7 +1086,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     relatedLinks: [
       { label: 'Sun Safety & Protective Clothing', href: '/living-with-vitiligo' },
     ],
-    keywords: ['which sunscreen', 'mineral sunscreen', 'zinc oxide', 'spf 50', 'sun protection tips'],
+    keywords: ['which sunscreen', 'sunscreen on patches', 'mineral sunscreen', 'zinc oxide', 'broad spectrum', 'spf 50', 'sunburn risk', 'uv protection', 'sun protection tips'],
   },
   {
     id: 'faq-8-7',
@@ -1038,6 +1117,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       '• Opt for PPD-free, ammonia-free, or certified organic plant-based dyes.',
       '• Ensure the dye does not contact the scalp or facial skin for extended periods.',
     ],
+    relatedLinks: [
+      { label: 'Everyday life with vitiligo', href: '/living-with-vitiligo' },
+    ],
     keywords: ['hair dye', 'ppd', 'chemical leukoderma', 'grey hair', 'hair colour'],
   },
   {
@@ -1051,20 +1133,25 @@ export const FAQ_ITEMS: FaqItem[] = [
       '• Rotate which wrist you wear heavy watches or metallic bangles on.',
       '• If patches appear where you place your bindi, switch to natural kumkum powder or test alternative gentle adhesives.',
     ],
+    relatedLinks: [
+      { label: 'Why patches appear where skin was hurt', href: '/understand-vitiligo#koebner-effect' },
+      { label: 'Everyday life with vitiligo', href: '/living-with-vitiligo' },
+    ],
     keywords: ['tight clothes', 'bindi', 'bangles', 'belts', 'watches', 'friction koebner'],
   },
   {
     id: 'faq-8-12',
     category: 'everyday',
-    question: 'Will vitiligo affect my marriage prospects or fertility?',
+    question: 'Will vitiligo affect my marriage prospects or relationships?',
     answer: [
-      'Vitiligo has ZERO biological impact on fertility, sexual health, normal conception, or the ability to raise healthy children. People with vitiligo have joyful, thriving marriages, partnerships, and families across the globe.',
+      'It does not have to. People with vitiligo have joyful, thriving marriages, partnerships, and families across the globe. Vitiligo does not affect fertility or the ability to raise healthy children.',
       'Unfortunately, cultural misconceptions and stigma still exist in some communities. Having open, honest, and medically grounded conversations early in a relationship—backed by clinical facts from reputable sources like OneVitiligo—helps dispel family anxieties and fosters authentic partnerships.',
     ],
     relatedLinks: [
       { label: 'Family & Partner Guidance', href: '/journey-for-loved-ones' },
+      { label: 'Pregnancy and fertility with vitiligo', href: '/faqs#faq-9-11' },
     ],
-    keywords: ['marriage', 'fertility', 'relationships', 'dating', 'having children', 'stigma in marriage'],
+    keywords: ['marriage', 'relationships', 'dating', 'having children', 'stigma in marriage'],
   },
   {
     id: 'faq-8-14',
@@ -1091,6 +1178,10 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Vitiligo impacts far more than just the skin barrier—it influences mental and emotional health. Please speak with your doctor openly about how you feel emotionally, not just physically. Cognitive Behavioral Therapy (CBT) and supportive counseling produce remarkable improvements in quality of life.',
     ],
     medicalAdvice: 'If you ever feel in crisis, helpless, or have thoughts of self-harm, please reach out for immediate support. In India, call Tele-MANAS on 14416 (toll-free, 24/7), or go to your nearest medical emergency room.',
+    relatedLinks: [
+      { label: 'Coping and emotional support', href: '/living-with-vitiligo' },
+      { label: 'Support groups and resources', href: '/resources' },
+    ],
     keywords: ['social avoidance', 'isolation', 'feeling low', 'depression help', 'tele-manas'],
   },
   {
@@ -1102,6 +1193,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       'When applied to the skin and exposed to sunlight, unregulated babchi oil frequently triggers severe chemical phototoxic burns, blistering, permanent scarring, and paradoxical expansion of vitiligo patches.',
     ],
     medicalAdvice: 'Do not use raw babchi oil or unregulated herbal remedies without explicit medical supervision from a licensed dermatologist. If you experience burning or blistering, stop use immediately and consult a doctor.',
+    relatedLinks: [
+      { label: 'Vitiligo myths and facts', href: '/understand-vitiligo/stigma-and-misconceptions' },
+    ],
     keywords: ['babchi', 'bakuchi', 'herbal oils', 'ayurvedic oil', 'blistering', 'psoralens', 'burns'],
   },
   // ==========================================
@@ -1130,6 +1224,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Yes, in many cases. Narrowband UVB phototherapy is safely administered to children, typically starting from approximately 6 years of age once the child is developmentally mature enough to stand still inside the cabin and reliably keep their protective UV eye goggles in place.',
       'Clinic staff work closely with parents, and in many facilities, a parent can remain directly outside or beside the open cabin door during the brief seconds of illumination.',
     ],
+    relatedLinks: [
+      { label: 'Vitiligo treatment choices for children', href: '/journey-for-my-child#options' },
+    ],
     keywords: ['child phototherapy', 'pediatric nbuvb', 'minimum age for phototherapy'],
   },
   {
@@ -1154,6 +1251,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       '"Your skin has a few special spots where it took a little break from making colour. It doesn’t hurt, you can’t catch it, and you can’t give it to anyone else."',
       'Encourage them to ask questions and answer honestly without anxiety. Reading illustrated picture books celebrating skin diversity helps children feel confident, cherished, and complete just as they are.',
     ],
+    relatedLinks: [
+      { label: 'Explaining vitiligo to a child', href: '/journey-for-my-child#explain' },
+    ],
     keywords: ['explain vitiligo to child', 'child conversation', 'parenting words'],
   },
   {
@@ -1167,6 +1267,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       '• Practice a Confident Reply: Rehearse a simple reply with your child: "It’s called vitiligo. My skin just makes less colour here."',
       '• Monitor Emotional Health: Watch for changes in sleep, school avoidance, or withdrawal, and involve a child counselor if needed.',
     ],
+    relatedLinks: [
+      { label: 'A practical plan for school', href: '/journey-for-my-child#school' },
+    ],
     keywords: ['school teasing', 'bullying at school', 'talking to teachers', 'classroom vitiligo'],
   },
   {
@@ -1176,6 +1279,9 @@ export const FAQ_ITEMS: FaqItem[] = [
     answer: [
       'Yes, absolutely. Vitiligo does not impact female or male fertility, sexual health, normal conception, or your ability to carry a healthy baby to full term.',
       'If you are planning to conceive, schedule a consultation with your dermatologist beforehand so that any ongoing medications can be safely adjusted before pregnancy.',
+    ],
+    relatedLinks: [
+      { label: 'Everyday life with vitiligo', href: '/living-with-vitiligo' },
     ],
     keywords: ['pregnancy', 'pregnancy safety', 'pregnancy and vitiligo', 'fertility', 'getting pregnant', 'conception'],
   },
@@ -1188,6 +1294,10 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Conversely, systemic JAK inhibitor tablets, oral mini-pulse steroids, and certain off-label immunosuppressants are avoided and must be discontinued prior to conception.',
     ],
     medicalAdvice: 'Never start, discontinue, or alter any vitiligo medication during pregnancy without direct guidance from your obstetrician and dermatologist.',
+    relatedLinks: [
+      { label: 'Vitiligo treatment options compared', href: '/treatment-and-care' },
+      { label: 'Vitiligo creams: types, use and side effects', href: '/vitiligo-creams' },
+    ],
     keywords: ['pregnancy', 'pregnancy safety', 'safe treatments in pregnancy', 'pregnancy safe nbuvb', 'creams during pregnancy'],
   },
   {
@@ -1198,6 +1308,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Contact your dermatologist and obstetrician as soon as possible to safely review all current topical and oral medications. If you are taking oral JAK tablets or oral steroids, call your doctor before taking your next scheduled dose.',
     ],
     medicalAdvice: 'Do not wait for your next routine monthly follow-up—call your dermatologist’s clinic this week.',
+    relatedLinks: [
+      { label: 'Vitiligo creams: types, use and side effects', href: '/vitiligo-creams' },
+    ],
     keywords: ['pregnancy', 'pregnancy safety', 'just found out pregnant', 'stop cream pregnancy', 'emergency check'],
   },
   {
@@ -1208,6 +1321,9 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Yes. Clinical studies demonstrate that ultraviolet light exposure can accelerate the photo-degradation of folate (folic acid) in the blood. Because folic acid is critical for healthy fetal development and preventing neural tube defects during early pregnancy, pregnant women (or women who could become pregnant) who undergo phototherapy require supplemental folic acid.',
     ],
     medicalAdvice: 'Ask your obstetrician and dermatologist to confirm the optimal daily folic acid dosage for your treatment schedule.',
+    relatedLinks: [
+      { label: 'What happens during phototherapy', href: '/treatment-and-care#phototherapy' },
+    ],
     keywords: ['pregnancy', 'pregnancy safety', 'folic acid', 'folate phototherapy', 'pregnancy nbuvb', 'neural tube'],
   },
   {
@@ -1217,6 +1333,9 @@ export const FAQ_ITEMS: FaqItem[] = [
     answer: [
       'In the majority of women, vitiligo remains relatively stable throughout pregnancy. Due to physiological shifts in hormonal levels and natural pregnancy-related immune modulation, some women observe slight improvement, while others experience a mild postpartum flare.',
       'Keep up routine sun protection and take monthly photos so your doctor can monitor your skin calmly and safely.',
+    ],
+    relatedLinks: [
+      { label: 'When patches are changing', href: '/journey-changing' },
     ],
     keywords: ['pregnancy', 'pregnancy safety', 'will pregnancy worsen vitiligo', 'postpartum flare', 'pregnancy hormones'],
   },

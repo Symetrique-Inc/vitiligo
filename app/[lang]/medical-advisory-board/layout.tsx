@@ -4,9 +4,9 @@ import { PageSchema } from '@/components/PageSchema';
 import { PageDateScope } from '@/components/LastUpdated';
 
 export const generateMetadata = (): Promise<Metadata> => pageMetadata({
-  title: 'Medical Advisory Board & Clinical Reviewers',
+  title: 'Medical Advisory Board',
   description:
-    'Meet the dermatologists, clinical researchers, and medical experts who guide and verify educational content at OneVitiligo.',
+    'How OneVitiligo will choose and check the doctors who review its vitiligo guides, and what we confirm before we name a reviewer.',
   path: '/medical-advisory-board',
 });
 

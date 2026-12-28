@@ -24,7 +24,7 @@ export default function HomePage() {
       {/* Existing Original Header (Untouched with all nav tabs, search, lang switcher, mobile menu) */}
       <Header />
 
-      <main id="main-content" className="flex-1 home-page">
+      <main className="flex-1 home-page">
         {/* Section 1: Hero with Arch Framed Image */}
         <LandingHero />
 

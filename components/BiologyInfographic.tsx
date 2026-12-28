@@ -74,16 +74,16 @@ export const BiologyInfographic: React.FC = () => {
           {/* Panel 1: Healthy Skin */}
           <div className="bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#1FA37A]/30 shadow-lg relative overflow-hidden">
             <div className="flex items-center space-x-3 mb-6 pb-4 border-b border-gray-100">
-              <div className="w-10 h-10 rounded-2xl bg-[#E3F6EF] text-[#1FA37A] flex items-center justify-center font-bold">
-                <CheckCircle2 className="w-6 h-6 text-[#1FA37A]" />
+              <div className="w-10 h-10 rounded-2xl bg-[#E3F6EF] text-[#147A5A] flex items-center justify-center font-bold">
+                <CheckCircle2 className="w-6 h-6 text-[#147A5A]" />
               </div>
               <div>
-                <span className="text-xs font-bold text-[#1FA37A] uppercase tracking-wider">
+                <span className="text-xs font-bold text-[#147A5A] uppercase tracking-wider">
                   {t('Normal Process')}
                 </span>
-                <h3 className="text-xl font-bold font-serif text-[#0B1F6B]">
+                <h2 className="text-xl font-bold font-serif text-[#0B1F6B]">
                   {t('Healthy Skin')}
-                </h3>
+                </h2>
               </div>
             </div>
 
@@ -94,7 +94,7 @@ export const BiologyInfographic: React.FC = () => {
                   1
                 </span>
                 <div>
-                  <h4 className="text-sm font-bold text-[#0B1F6B]">{t('Melanocytes produce pigment')}</h4>
+                  <h3 className="text-sm font-bold text-[#0B1F6B]">{t('Melanocytes produce pigment')}</h3>
                   <p className="text-xs text-[#5B6785]">
                     {t('Specialized cells in the basal skin layer make microscopic pigment granules called melanin.')}
                   </p>
@@ -106,7 +106,7 @@ export const BiologyInfographic: React.FC = () => {
                   2
                 </span>
                 <div>
-                  <h4 className="text-sm font-bold text-[#0B1F6B]">{t('Melanin distributes color')}</h4>
+                  <h3 className="text-sm font-bold text-[#0B1F6B]">{t('Melanin distributes color')}</h3>
                   <p className="text-xs text-[#5B6785]">
                     {t('Melanin is transferred to surrounding skin cells, determining natural skin, hair, and eye tone.')}
                   </p>
@@ -118,7 +118,7 @@ export const BiologyInfographic: React.FC = () => {
                   3
                 </span>
                 <div>
-                  <h4 className="text-sm font-bold text-[#0B1F6B]">{t('Natural UV protection')}</h4>
+                  <h3 className="text-sm font-bold text-[#0B1F6B]">{t('Natural UV protection')}</h3>
                   <p className="text-xs text-[#5B6785]">
                     {t('Pigment forms a protective cap over cell DNA, shielding deeper layers from sun damage.')}
                   </p>
@@ -128,7 +128,7 @@ export const BiologyInfographic: React.FC = () => {
 
             {/* Healthy Result Row */}
             <div className="mt-8 pt-4 border-t border-gray-100 bg-[#F4FAF6] rounded-2xl p-4">
-              <span className="text-xs font-bold text-[#1FA37A] uppercase tracking-wider block mb-2">
+              <span className="text-xs font-bold text-[#147A5A] uppercase tracking-wider block mb-2">
                 {t('Result')}
               </span>
               <div className="grid grid-cols-3 gap-2 text-center">
@@ -151,27 +151,27 @@ export const BiologyInfographic: React.FC = () => {
           {/* Panel 2: What Happens in Vitiligo */}
           <div className="bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#E8456B]/30 shadow-lg relative overflow-hidden">
             <div className="flex items-center space-x-3 mb-6 pb-4 border-b border-gray-100">
-              <div className="w-10 h-10 rounded-2xl bg-[#FDE8EE] text-[#E8456B] flex items-center justify-center font-bold">
-                <XCircle className="w-6 h-6 text-[#E8456B]" />
+              <div className="w-10 h-10 rounded-2xl bg-[#FDE8EE] text-[#C2264B] flex items-center justify-center font-bold">
+                <XCircle className="w-6 h-6 text-[#C2264B]" />
               </div>
               <div>
-                <span className="text-xs font-bold text-[#E8456B] uppercase tracking-wider">
+                <span className="text-xs font-bold text-[#C2264B] uppercase tracking-wider">
                   {t('Autoimmune Reaction')}
                 </span>
-                <h3 className="text-xl font-bold font-serif text-[#0B1F6B]">
+                <h2 className="text-xl font-bold font-serif text-[#0B1F6B]">
                   {t('What Happens in Vitiligo')}
-                </h3>
+                </h2>
               </div>
             </div>
 
             {/* Step Sequence */}
             <div className="space-y-4">
               <div className="flex items-start space-x-3">
-                <span className="w-6 h-6 rounded-full bg-[#E8456B] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                <span className="w-6 h-6 rounded-full bg-[#C2264B] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                   1
                 </span>
                 <div>
-                  <h4 className="text-sm font-bold text-[#0B1F6B]">{t('Immune system mistake')}</h4>
+                  <h3 className="text-sm font-bold text-[#0B1F6B]">{t('Immune system mistake')}</h3>
                   <p className="text-xs text-[#5B6785]">
                     {t("The body's immune system mistakenly identifies melanocytes as foreign antigens.")}
                   </p>
@@ -179,11 +179,11 @@ export const BiologyInfographic: React.FC = () => {
               </div>
 
               <div className="flex items-start space-x-3">
-                <span className="w-6 h-6 rounded-full bg-[#E8456B] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                <span className="w-6 h-6 rounded-full bg-[#C2264B] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                   2
                 </span>
                 <div>
-                  <h4 className="text-sm font-bold text-[#0B1F6B]">{t('Melanocytes are attacked')}</h4>
+                  <h3 className="text-sm font-bold text-[#0B1F6B]">{t('Melanocytes are attacked')}</h3>
                   <p className="text-xs text-[#5B6785]">
                     {t('Immune T-cells damage melanocytes, causing them to cease pigment synthesis or detach.')}
                   </p>
@@ -191,11 +191,11 @@ export const BiologyInfographic: React.FC = () => {
               </div>
 
               <div className="flex items-start space-x-3">
-                <span className="w-6 h-6 rounded-full bg-[#E8456B] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                <span className="w-6 h-6 rounded-full bg-[#C2264B] text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
                   3
                 </span>
                 <div>
-                  <h4 className="text-sm font-bold text-[#0B1F6B]">{t('Loss of pigment (Depigmentation)')}</h4>
+                  <h3 className="text-sm font-bold text-[#0B1F6B]">{t('Loss of pigment (Depigmentation)')}</h3>
                   <p className="text-xs text-[#5B6785]">
                     {t('With fewer melanocytes, no new melanin reaches the surface, appearing as lighter or white patches.')}
                   </p>
@@ -205,7 +205,7 @@ export const BiologyInfographic: React.FC = () => {
 
             {/* Vitiligo Result Row */}
             <div className="mt-8 pt-4 border-t border-gray-100 bg-[#FFF5F7] rounded-2xl p-4">
-              <span className="text-xs font-bold text-[#E8456B] uppercase tracking-wider block mb-2">
+              <span className="text-xs font-bold text-[#C2264B] uppercase tracking-wider block mb-2">
                 {t('Result')}
               </span>
               <div className="grid grid-cols-3 gap-2 text-center">
@@ -230,9 +230,9 @@ export const BiologyInfographic: React.FC = () => {
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#DDE5F5] shadow-xl">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-6 mb-6 border-b border-gray-100 gap-2">
             <div>
-              <h3 className="text-lg font-bold text-[#0B1F6B]">
+              <h2 className="text-lg font-bold text-[#0B1F6B]">
                 {t('Interactive Skin Layer Cross-Section')}
-              </h3>
+              </h2>
               <p className="text-xs text-[#5B6785]">
                 {t('Tap the numbered anatomical hotspots below to compare healthy vs affected skin.')}
               </p>
@@ -279,9 +279,9 @@ export const BiologyInfographic: React.FC = () => {
             <div className="md:col-span-5 bg-[#F8FAFF] rounded-2xl p-5 border border-[#DDE5F5] space-y-4">
               <div className="flex items-center space-x-2">
                 <Info className="w-4 h-4 text-[#1D5FE0]" />
-                <h4 className="font-bold text-sm text-[#0B1F6B]">
+                <h3 className="font-bold text-sm text-[#0B1F6B]">
                   {t(selectedHotspot.name)}
-                </h4>
+                </h3>
               </div>
 
               <div className="space-y-3 text-xs">
@@ -291,7 +291,7 @@ export const BiologyInfographic: React.FC = () => {
                 </div>
 
                 <div className="p-3 bg-white rounded-xl border border-rose-200">
-                  <span className="font-bold text-[#E8456B] block mb-0.5">{t('In Vitiligo:')}</span>
+                  <span className="font-bold text-[#C2264B] block mb-0.5">{t('In Vitiligo:')}</span>
                   <p className="text-[#1E2A4A]">{t(selectedHotspot.vitiligoDesc)}</p>
                 </div>
               </div>
