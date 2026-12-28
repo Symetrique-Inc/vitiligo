@@ -71,7 +71,7 @@ export default function ContactPage() {
                         maxLength={190}
                         required
                         value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        onChange={({ target }) => setFormData((data) => ({ ...data, name: target.value }))}
                         className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#1D5FE0] bg-[#F8FAFF]"
                         placeholder={t('Name')}
                       />
@@ -87,7 +87,7 @@ export default function ContactPage() {
                         maxLength={190}
                         required
                         value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        onChange={({ target }) => setFormData((data) => ({ ...data, email: target.value }))}
                         className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#1D5FE0] bg-[#F8FAFF]"
                         placeholder="you@example.com"
                       />
@@ -104,7 +104,7 @@ export default function ContactPage() {
                       maxLength={190}
                       required
                       value={formData.subject}
-                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
+                      onChange={({ target }) => setFormData((data) => ({ ...data, subject: target.value }))}
                       className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#1D5FE0] bg-[#F8FAFF]"
                       placeholder={t('How can we help?')}
                     />
@@ -120,7 +120,7 @@ export default function ContactPage() {
                       maxLength={5000}
                       required
                       value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      onChange={({ target }) => setFormData((data) => ({ ...data, message: target.value }))}
                       className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-[#1D5FE0] bg-[#F8FAFF] resize-none"
                       placeholder={t('Write your message here...')}
                     />

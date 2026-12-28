@@ -9,7 +9,7 @@ type State = 'idle' | 'sending' | 'sent' | 'error' | 'limited';
 export function useEnquiry() {
   const { locale } = useLanguage();
   const [state, setState] = useState<State>('idle');
-  const [website, setWebsite] = useState('');
+  const [trapped, setTrapped] = useState(false);
 
   const send = async (data: Record<string, unknown>) => {
     if (state === 'sending') return;
@@ -18,22 +18,26 @@ export function useEnquiry() {
       const res = await fetch('/api/enquiries', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...data, locale, website }),
+        body: JSON.stringify({ ...data, locale, trapped }),
       });
       setState(res.ok ? 'sent' : res.status === 429 ? 'limited' : 'error');
     } catch {
       setState('error');
     }
+    setTrapped(false); // a person who somehow ticked it can simply send again
   };
 
   return {
     state,
     send,
     reset: () => setState('idle'),
-    /** Hidden from people and screen readers; bots fill it in and are ignored. */
+    /**
+     * Hidden from people and screen readers; bots that tick everything are refused.
+     * Keep this a tick box: browser autofill writes emails into hidden text boxes, but never ticks boxes.
+     */
     trap: (
-      <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
-        <input type="text" name="website" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+      <div hidden aria-hidden="true">
+        <input type="checkbox" name="fax_only" tabIndex={-1} autoComplete="off" checked={trapped} onChange={(e) => setTrapped(e.target.checked)} />
       </div>
     ),
   };

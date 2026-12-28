@@ -210,7 +210,7 @@ export default function AboutPage() {
                         type="text"
                         required
                         value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                        onChange={({ target }) => setFormData((data) => ({ ...data, name: target.value }))}
                         className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:outline-none focus:border-[#1D5FE0]"
                         placeholder={t('Dr. / Ms. / Mr. Name')}
                       />
@@ -224,7 +224,7 @@ export default function AboutPage() {
                         type="email"
                         required
                         value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        onChange={({ target }) => setFormData((data) => ({ ...data, email: target.value }))}
                         className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:outline-none focus:border-[#1D5FE0]"
                         placeholder={t('name@organisation.com')}
                       />
@@ -239,7 +239,7 @@ export default function AboutPage() {
                       type="text"
                       required
                       value={formData.organisation}
-                      onChange={(e) => setFormData({ ...formData, organisation: e.target.value })}
+                      onChange={({ target }) => setFormData((data) => ({ ...data, organisation: target.value }))}
                       className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:outline-none focus:border-[#1D5FE0]"
                       placeholder={t('Hospital, University, Research Group, etc.')}
                     />
@@ -253,7 +253,7 @@ export default function AboutPage() {
                       required
                       rows={4}
                       value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      onChange={({ target }) => setFormData((data) => ({ ...data, message: target.value }))}
                       className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-xs sm:text-sm focus:outline-none focus:border-[#1D5FE0]"
                       placeholder={t('Tell us about your research or partnership enquiry...')}
                     />
@@ -265,7 +265,7 @@ export default function AboutPage() {
                       id="consent-check"
                       required
                       checked={formData.consent}
-                      onChange={(e) => setFormData({ ...formData, consent: e.target.checked })}
+                      onChange={({ target }) => setFormData((data) => ({ ...data, consent: target.checked }))}
                       className="mt-0.5 rounded text-[#1D5FE0] focus:ring-[#1D5FE0]"
                     />
                     <label htmlFor="consent-check" className="text-xs text-[#5B6785]">

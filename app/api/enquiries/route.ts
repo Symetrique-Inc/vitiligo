@@ -26,8 +26,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'invalid' }, { status: 400, headers: NO_STORE });
   }
 
-  // Hidden field that people never see: only bots fill it in. Answer as normal, save nothing.
-  if (body?.website) return NextResponse.json({ ok: true }, { status: 201, headers: NO_STORE });
+  // Hidden tick box that people never see. Refuse openly: never report success for a message that was not saved.
+  if (body?.trapped === true) return NextResponse.json({ error: 'invalid' }, { status: 400, headers: NO_STORE });
 
   const enquiry = parseEnquiry(body);
   if (!enquiry) return NextResponse.json({ error: 'invalid' }, { status: 400, headers: NO_STORE });
