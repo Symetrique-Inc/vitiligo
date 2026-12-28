@@ -1,39 +1,17 @@
 {
   "dermatologists": [
     {
-      "id": "doc-1",
-      "name": "Dr. Rashmi Sharma, MD",
-      "hospital": "Advanced Pigmentary & Phototherapy Clinic",
-      "city": "Mumbai",
-      "country": "India",
-      "region": "South Asia",
-      "specialties": ["Autoimmune Vitiligo", "Narrowband Phototherapy", "Pediatric Care"],
-      "acceptsNewPatients": true,
-      "telehealth": true,
-      "phone": "+91 22 4580 9100",
-      "rating": 4.9
-    },
-    {
-      "id": "doc-2",
-      "name": "Dr. Marcus Vance, MD, FAAD",
-      "hospital": "International Center for Vitiligo Excellence",
-      "city": "Boston, MA",
-      "country": "United States",
-      "region": "North America",
-      "specialties": ["JAK Inhibitor Protocols", "Cellular Grafting Surgery", "Clinical Research"],
-      "acceptsNewPatients": true,
-      "telehealth": true,
-      "phone": "+1 617 555 0192",
-      "rating": 4.95
-    },
-    {
       "id": "doc-3",
       "name": "Dr. Claire Dubois, MD",
       "hospital": "Hôpital Saint-Louis Photodermatologie",
       "city": "Paris",
       "country": "France",
       "region": "Europe",
-      "specialties": ["Melanocyte Biology", "Laser & Targeted Phototherapy", "Children & Teens"],
+      "specialties": [
+        "Melanocyte Biology",
+        "Laser & Targeted Phototherapy",
+        "Children & Teens"
+      ],
       "acceptsNewPatients": true,
       "telehealth": false,
       "phone": "+33 1 42 49 49 49",
@@ -46,7 +24,11 @@
       "city": "Accra",
       "country": "Ghana",
       "region": "Africa",
-      "specialties": ["Post-inflammatory Pigment Disorders", "Vitiligo in Skin of Colour", "Community Advocacy"],
+      "specialties": [
+        "Post-inflammatory Pigment Disorders",
+        "Vitiligo in Skin of Colour",
+        "Community Advocacy"
+      ],
       "acceptsNewPatients": true,
       "telehealth": true,
       "phone": "+233 30 277 8200",
@@ -59,7 +41,11 @@
       "city": "São Paulo",
       "country": "Brazil",
       "region": "Latin America",
-      "specialties": ["Topical Immunomodulation", "Psychodermatology", "Surgical Transplantation"],
+      "specialties": [
+        "Topical Immunomodulation",
+        "Psychodermatology",
+        "Surgical Transplantation"
+      ],
       "acceptsNewPatients": true,
       "telehealth": true,
       "phone": "+55 11 3120 4000",
@@ -72,7 +58,11 @@
       "city": "Dubai",
       "country": "UAE",
       "region": "Middle East",
-      "specialties": ["Excimer Laser", "JAK Inhibitors", "Comprehensive Care"],
+      "specialties": [
+        "Excimer Laser",
+        "JAK Inhibitors",
+        "Comprehensive Care"
+      ],
       "acceptsNewPatients": true,
       "telehealth": true,
       "phone": "+971 4 380 5555",

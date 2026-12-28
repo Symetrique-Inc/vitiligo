@@ -12,7 +12,8 @@ export const GuideTable: React.FC<GuideTableProps> = ({ headers, rows }) => {
   const { t } = useLanguage();
 
   return (
-    <div className="table-scroll overflow-x-auto my-5 border border-[#DDE5F5] rounded-md bg-white shadow-xs">
+    // Focusable so keyboard users can scroll it sideways on small screens.
+    <div role="region" aria-label={`${t('Table')}: ${headers.map((h) => t(h)).join(', ')}`} tabIndex={0} className="table-scroll overflow-x-auto my-5 border border-[#DDE5F5] rounded-md bg-white shadow-xs">
       <table className="w-full border-collapse min-w-[480px] text-xs sm:text-[13px] leading-relaxed">
         <thead>
           <tr className="bg-[#EAF2FF] border-b border-[#DDE5F5]">

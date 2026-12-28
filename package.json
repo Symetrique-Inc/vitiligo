@@ -3,8 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "prisma generate && next build --webpack",
+    "dev": "node scripts/split-translations.mjs && next dev",
+    "build": "node scripts/split-translations.mjs && node scripts/update-page-dates.mjs && prisma generate && next build --webpack",
+    "dates": "node scripts/update-page-dates.mjs",
     "start": "next start",
     "start:hostinger": "node server.js",
     "lint": "eslint",

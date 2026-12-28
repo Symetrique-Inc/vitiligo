@@ -24,7 +24,7 @@ import {
 } from 'lucide-react';
 
 /** Change this date whenever the policy text changes. */
-const POLICY_UPDATED = { iso: '2026-12-22', shown: '22 December 2026' };
+const POLICY_UPDATED = { iso: '2026-12-28', shown: '28 December 2026' };
 
 type Section = { id: string; title: string; icon: React.ElementType };
 
@@ -158,6 +158,12 @@ export default function PrivacyPage() {
                   <strong className="text-[#0B1F6B]">{t('If you contact us.')}</strong>{' '}
                   {t(
                     'If you choose to contact us, subscribe to updates or share feedback, we collect the information you provide, such as your name, email address and your message.',
+                  )}
+                </p>
+                <p>
+                  <strong className="text-[#0B1F6B]">{t('How we keep your messages.')}</strong>{' '}
+                  {t(
+                    'Messages from our Contact and Partner with Us forms are stored in our website database, where only authorised OneVitiligo administrators can read them. Questions sent through Ask the Expert are stored without your name or contact details. We do not store your IP address with your message. Please do not include private health details you would not want us to hold.',
                   )}
                 </p>
                 <p>

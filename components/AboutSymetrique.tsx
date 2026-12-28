@@ -63,7 +63,7 @@ export const AboutSymetrique: React.FC = () => {
                 Real, trusted evidence
               </h3>
               <p className="text-sm text-[#5B6785] leading-relaxed">
-                We gather patient-reported experiences with consent, in English and Hindi, and handle them to strict privacy standards. Information is reviewed by medical experts before it is published.
+                We gather patient-reported experiences with consent, in English and Hindi, and handle them to strict privacy standards.
               </p>
             </div>
           </div>

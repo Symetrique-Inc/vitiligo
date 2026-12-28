@@ -174,7 +174,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
             {/* Helpful Feedback Block */}
             <div className="mt-5 pt-3 border-t border-[#EDF2FA] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-[#5B6785]">
               <span className="italic">
-                {t('Medically verified per international dermatology guidelines.')}
+                {t('For general education only. Ask your doctor about your own skin.')}
               </span>
 
               <div className="flex items-center space-x-2">

@@ -36,6 +36,7 @@ export default function TreatmentAndCarePage() {
       <Header />
 
       {/* Full-width Guide Hero matching journey-noticed & understand-vitiligo */}
+      <main className="flex-1 w-full">
       <GuideHero
         crumbLabel="← All starting points"
         crumbHref="/#start"
@@ -43,7 +44,7 @@ export default function TreatmentAndCarePage() {
         heading="Vitiligo treatment options"
         title="Know what each option does, demands and cannot promise."
         lead="Treatment choices depend on activity, body area, age and your goals. Use this guide to compare the purpose, practical commitment and limitations before discussing a plan."
-        edition="EXPANDED PATIENT GUIDE · 7 MIN READ"
+        edition="EXPANDED PATIENT GUIDE · 6 MIN READ"
         startHref="#state"
         illustration={{
           src: '/images/treatment-and-care-hero.jpg',
@@ -52,7 +53,7 @@ export default function TreatmentAndCarePage() {
         }}
       />
 
-      <main id="main-content" className="wrap flex-1 max-w-[1160px] mx-auto px-5 sm:px-10 w-full">
+      <div className="wrap flex-1 max-w-[1160px] mx-auto px-5 sm:px-10 w-full">
         {/* Guide 2-Column Responsive Layout */}
         <div className="guide-layout grid grid-cols-1 lg:grid-cols-[230px_minmax(0,1fr)] gap-8 lg:gap-12 items-start mt-2">
           {/* Sticky Chapter Navigation on Desktop */}
@@ -125,34 +126,13 @@ export default function TreatmentAndCarePage() {
               </GuideExample>
               <p className="my-0">{t('Ask what irritation is expected and what warrants contacting the clinic. More frequent application does not automatically improve a result. Do not extend or restart an old prescription without advice.')}</p>
 
-              {/* Addition A: How to use your cream */}
-              <div className="mt-6 p-5 sm:p-6 rounded-2xl bg-[#F8FAFF] border border-[#DDE5F5] space-y-3.5">
-                <h3 className="font-serif font-bold text-lg sm:text-xl text-[#0B1F6B]">
-                  {t('How to use your cream')}
-                </h3>
-                <p className="my-0">
-                  {t('Follow your own prescription first. These general steps help most creams work well:')}
-                </p>
-                <ul className="list-disc pl-5 sm:pl-6 space-y-2 text-[#1E2A4A]">
-                  <li className="leading-relaxed">{t('Apply to clean, dry skin.')}</li>
-                  <li className="leading-relaxed">{t('Use a thin layer only on the white patches, plus a small margin around the edge.')}</li>
-                  <li className="leading-relaxed">{t('Rub in gently until it disappears. Wash your hands afterwards, unless you are treating your hands.')}</li>
-                  <li className="leading-relaxed">{t('Try not to wash the area for a couple of hours.')}</li>
-                  <li className="leading-relaxed">{t('Use it at the same times each day. Linking it to brushing your teeth helps you remember.')}</li>
-                </ul>
-                <p className="my-0">
-                  <strong className="font-semibold text-[#0B1F6B]">{t('How much?')}</strong>{' '}
-                  {t('A thin layer is enough. More cream does not work faster and can cause side effects. A "fingertip unit" (cream squeezed along the top part of an adult’s index finger) covers about two adult palms.')}
-                </p>
-                <p className="my-0">
-                  <strong className="font-semibold text-[#0B1F6B]">{t('Why "one week on, one week off"?')}</strong>{' '}
-                  {t('Strong steroid creams can thin the skin if used every day for a long time. Doctors often use cycles, such as one week on and one week off, or alternating weeks with tacrolimus. Keep a calendar so you know which week you are on.')}
-                </p>
-                <p className="my-0">
-                  <strong className="font-semibold text-[#0B1F6B]">{t('Near the eyes, lips or genitals?')}</strong>{' '}
-                  {t('These areas have thin skin. Use only the product and schedule your doctor gave for that area.')}
-                </p>
-              </div>
+              <p className="my-3">
+                <Link
+                  href="/vitiligo-creams"
+                  className="text-[#1D5FE0] font-semibold hover:underline underline-offset-4 inline-flex items-center gap-1.5"
+                >
+                  {t('Compare vitiligo creams and how to use them →')}</Link>
+              </p>
 
               <GuideSources
                 links={[
@@ -175,9 +155,14 @@ export default function TreatmentAndCarePage() {
               }}
             >
               <p className="my-0">{t('Ruxolitinib is a topical JAK inhibitor. The US indication covers non-segmental vitiligo from age 12; treatment is limited to up to 10% body surface area. The EU indication also specifies facial involvement.')}</p>
-              <p className="my-0">{t('In the pivotal studies described by the FDA, about 30% reached at least 75% improvement in a facial score at week 24, versus about 10% using vehicle cream. This is not a guarantee or a measure of total-body clearance.')}</p>
               <p className="my-0">{t('Response may require more than 24 weeks. The US label uses twice-daily application. The current local label, maximum treated area, other medicines and safety history must be checked.')}</p>
-              <p className="my-0">{t('Before deciding, ask whether your type and extent fit the indication, how much cream the plan requires, what it will cost over time and when the clinician would reassess benefit. Read the safety summary in the updates page before equating “a cream” with “risk free”.')}</p>
+              <p className="my-3">
+                <Link
+                  href="/vitiligo-creams#ruxolitinib"
+                  className="text-[#1D5FE0] font-semibold hover:underline underline-offset-4 inline-flex items-center gap-1.5"
+                >
+                  {t('See ruxolitinib cream results and what to ask first →')}</Link>
+              </p>
               <p className="my-3">
                 <Link
                   href="/latest-developments#ruxolitinib"
@@ -438,6 +423,8 @@ export default function TreatmentAndCarePage() {
               </p>
               <RelatedLinks
                 items={[
+                  { href: '/vitiligo-creams', label: 'Vitiligo creams: types, use and side effects' },
+                  { href: '/segmental-vitiligo', label: 'Segmental vitiligo treatment' },
                   { href: '/latest-developments', label: 'Latest vitiligo treatment news (ruxolitinib, JAK inhibitors)' },
                   { href: '/journey-for-my-child', label: 'Vitiligo treatment in children' },
                   { href: '/understand-vitiligo/stigma-and-misconceptions', label: 'Vitiligo cure myths and facts' },
@@ -452,6 +439,7 @@ export default function TreatmentAndCarePage() {
 
         {/* Related Starting Points */}
         <GuideRelatedLinks currentPath="/treatment-and-care" />
+      </div>
       </main>
 
       {/* Existing Original Footer (Untouched) */}

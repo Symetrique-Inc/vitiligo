@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from '@/components/LocaleLink';
-import { LastUpdatedLine } from '@/components/PageDate';
+import { LastUpdatedLine, ReviewedByLine } from '@/components/PageDate';
 import Image from 'next/image';
 import { GuidePrintButton } from './GuidePrintButton';
 import { useLanguage } from '@/components/LanguageContext';
@@ -200,6 +200,7 @@ export const GuideHero: React.FC<GuideHeroProps> = ({
                 {translatedEdition}
               </span>
               <LastUpdatedLine className="pl-4 font-medium" />
+              <ReviewedByLine className="pl-4 font-medium" />
             </div>
 
             {/* Action buttons */}
@@ -257,6 +258,7 @@ export const GuideHero: React.FC<GuideHeroProps> = ({
               {translatedEdition}
             </span>
             <LastUpdatedLine className="pl-4 font-medium" />
+            <ReviewedByLine className="pl-4 font-medium" />
           </div>
 
           {/* Action buttons */}

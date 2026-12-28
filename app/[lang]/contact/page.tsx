@@ -5,12 +5,13 @@ import Link from '@/components/LocaleLink';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
-import { Mail, Send, CheckCircle2, ArrowRight } from 'lucide-react';
+import { Send, CheckCircle2 } from 'lucide-react';
 import { useLanguage } from '@/components/LanguageContext';
+import { EnquiryError, useEnquiry } from '@/components/useEnquiry';
 
 export default function ContactPage() {
   const { t } = useLanguage();
-  const [submitted, setSubmitted] = useState(false);
+  const enquiry = useEnquiry();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -20,7 +21,7 @@ export default function ContactPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    void enquiry.send({ type: 'CONTACT', ...formData });
   };
 
   return (
@@ -45,18 +46,19 @@ export default function ContactPage() {
                 {t('Have questions about OneVitiligo, suggestions for new topics, or inquiries for the Symetrique team? We are here to listen.')}
               </p>
 
-              {submitted ? (
-                <div className="p-6 rounded-2xl bg-[#E3F6EF] border border-[#BCEBD7] text-center space-y-3">
+              {enquiry.state === 'sent' ? (
+                <div role="status" className="p-6 rounded-2xl bg-[#E3F6EF] border border-[#BCEBD7] text-center space-y-3">
                   <div className="w-12 h-12 rounded-full bg-[#1FA37A] text-white flex items-center justify-center mx-auto">
                     <CheckCircle2 className="w-6 h-6" />
                   </div>
-                  <h3 className="font-bold text-lg text-[#0B1F6B]">{t('Message Received')}</h3>
+                  <h2 className="font-bold text-lg text-[#0B1F6B]">{t('Message Received')}</h2>
                   <p className="text-sm text-[#147053]">
                     {t('Thank you for reaching out. A member of the Symetrique team will review your note and get back to you.')}
                   </p>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} className="space-y-4 pt-2">
+                <form onSubmit={handleSubmit} className="relative space-y-4 pt-2">
+                  {enquiry.trap}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="contact-name" className="block text-xs font-bold text-[#0B1F6B] uppercase tracking-wider mb-1">
@@ -65,6 +67,8 @@ export default function ContactPage() {
                       <input
                         type="text"
                         id="contact-name"
+                        autoComplete="name"
+                        maxLength={190}
                         required
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -79,6 +83,8 @@ export default function ContactPage() {
                       <input
                         type="email"
                         id="contact-email"
+                        autoComplete="email"
+                        maxLength={190}
                         required
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -95,6 +101,7 @@ export default function ContactPage() {
                     <input
                       type="text"
                       id="contact-subject"
+                      maxLength={190}
                       required
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
@@ -110,6 +117,7 @@ export default function ContactPage() {
                     <textarea
                       id="contact-message"
                       rows={4}
+                      maxLength={5000}
                       required
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
@@ -118,12 +126,20 @@ export default function ContactPage() {
                     />
                   </div>
 
+                  <p className="text-xs text-[#5B6785]">
+                    {t('We use your details only to reply to you.')}{' '}
+                    <Link href="/privacy" className="text-[#1D5FE0] underline underline-offset-2">
+                      {t('Privacy Policy')}
+                    </Link>
+                  </p>
+                  <EnquiryError state={enquiry.state} />
                   <button
                     type="submit"
-                    className="inline-flex items-center space-x-2 px-6 py-3 rounded-full text-xs font-bold bg-[#0B1F6B] text-white hover:bg-[#1D5FE0] transition-colors shadow-sm"
+                    disabled={enquiry.state === 'sending'}
+                    className="disabled:opacity-60 inline-flex items-center space-x-2 px-6 py-3 rounded-full text-xs font-bold bg-[#0B1F6B] text-white hover:bg-[#1D5FE0] transition-colors shadow-sm"
                   >
                     <Send className="w-3.5 h-3.5" />
-                    <span>{t('Send Message')}</span>
+                    <span>{enquiry.state === 'sending' ? t('Sending…') : t('Send Message')}</span>
                   </button>
                 </form>
               )}

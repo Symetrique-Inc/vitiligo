@@ -353,7 +353,7 @@ export const expertInsightsContent = {
   },
   askExpert: {
     title: 'Ask the Expert',
-    intro: 'Have a question about vitiligo that you would like answered by a specialist? Submit your question and our medical advisory team will respond.',
+    intro: 'Have a question about vitiligo? Send it to our team without giving your name. We use questions to improve our guides and FAQs.',
     disclaimer: 'Questions are answered anonymously. Personal medical advice cannot be given through this service — for individual guidance, please consult your doctor.',
     cta: 'Submit a Question',
   },

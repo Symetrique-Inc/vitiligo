@@ -46,6 +46,9 @@ export interface JourneyPageData {
   slug: string;
   metaTitle: string;
   metaDescription: string;
+  /** Back link shown above the title; defaults to "All starting points". */
+  crumbLabel?: string;
+  crumbHref?: string;
   eyebrow: string;
   /** Search-friendly H1 shown above the hero title. */
   seoHeading: string;
@@ -682,6 +685,12 @@ export const journeyLongJourneyData: JourneyPageData = {
         'Was benefit too small, or was the burden too large?',
         'What is the rationale for another attempt?',
       ],
+      sources: [
+        {
+          href: 'https://www.bad.org.uk/pils/vitiligo',
+          label: 'British Association of Dermatologists: vitiligo',
+        },
+      ],
       nextChapter: {
         id: 'routes',
         label: 'Match the next route to the problem now.',
@@ -730,6 +739,12 @@ export const journeyLongJourneyData: JourneyPageData = {
           label: 'Read the verified treatment updates →',
         },
       ],
+      sources: [
+        {
+          href: 'https://www.aad.org/public/diseases/a-z/vitiligo-treatment',
+          label: 'American Academy of Dermatology: treatment',
+        },
+      ],
       nextChapter: {
         id: 'evidence',
         label: 'How do you judge a promising result?',
@@ -748,6 +763,12 @@ export const journeyLongJourneyData: JourneyPageData = {
         {
           href: '/latest-developments#read-results',
           label: 'Understand trial outcomes →',
+        },
+      ],
+      sources: [
+        {
+          href: 'https://www.ema.europa.eu/en/medicines/human/EPAR/opzelura',
+          label: 'European Medicines Agency: Opzelura trial results',
         },
       ],
       nextChapter: {
@@ -784,6 +805,12 @@ export const journeyLongJourneyData: JourneyPageData = {
           label: 'Explore support with treatment fatigue →',
         },
       ],
+      sources: [
+        {
+          href: 'https://www.aad.org/public/diseases/a-z/vitiligo-self-care',
+          label: 'American Academy of Dermatology: self-care and support',
+        },
+      ],
       nextChapter: {
         id: 'related',
         label: 'Choose where to go next',
@@ -801,7 +828,7 @@ export const journeyForMyChildData: JourneyPageData = {
   seoHeading: 'Vitiligo in children: a guide for parents',
   heroTitle: 'A skin-care plan should also fit their childhood.',
   lead: 'You may be balancing treatment questions, school life and your own worry. Separate clinical choices from everyday support, with room for your child’s voice.',
-  edition: 'EXPANDED PATIENT GUIDE · 4 MIN READ',
+  edition: 'EXPANDED PATIENT GUIDE · 6 MIN READ',
   startHref: '#diagnosis',
   illustration: {
     src: '/images/journey-for-my-child-hero.png',
@@ -887,6 +914,11 @@ export const journeyForMyChildData: JourneyPageData = {
           title: 'Questions parents often ask about treatment',
           qaItems: [
             {
+              question: 'Should we treat now or wait until our child is older?',
+              answer:
+                'Both can be valid. Early treatment often brings back more colour. If a young child has small, stable patches that cause no distress, some families choose to watch and protect the skin from the sun. Weigh your child’s wellbeing, the location of the patches and their own wishes with the dermatologist.',
+            },
+            {
               question: 'Is tacrolimus safe? Isn’t it a transplant medicine?',
               answer:
                 'The tablet form is used after transplants. The ointment works mainly on the skin, and doctors have used it for children’s skin conditions for many years. It is often chosen for the face and eyelids because it does not thin the skin. Mild burning in the first week or two is common and usually settles.',
@@ -916,8 +948,12 @@ export const journeyForMyChildData: JourneyPageData = {
       ],
       actionLinks: [
         {
-          href: '/treatment-and-care#topicals',
-          label: 'Read the skin-medicine comparison →',
+          href: '/vitiligo-creams',
+          label: 'Compare vitiligo creams and how to use them →',
+        },
+        {
+          href: '/segmental-vitiligo',
+          label: 'Patches on one side only? Read about segmental vitiligo →',
         },
       ],
       sources: [
@@ -965,6 +1001,10 @@ export const journeyForMyChildData: JourneyPageData = {
         'Ask whether they want help answering classmates or would prefer an adult to handle it. Keep interests, friendships and activities visible. Progress need not be the first subject at every meal.',
         'With an older child, agree who needs information and what can be shared. Participation means listening to preferences as well as explaining choices.',
       ],
+      example: {
+        title: 'Words for a young child',
+        text: '“Your skin has a few special spots where it took a little break from making colour. It doesn’t hurt, you can’t catch it, and you can’t give it to anyone else.” Encourage questions and answer honestly. Picture books that celebrate different kinds of skin can help too.',
+      },
       nextChapter: {
         id: 'school',
         label: 'Give school a practical plan.',
@@ -985,6 +1025,16 @@ export const journeyForMyChildData: JourneyPageData = {
       ],
       paragraphsAfterBullets: [
         'A possible note: “Our child has vitiligo, which affects skin colour and is not contagious. Please answer questions factually, address teasing and contact us if concerns arise.”',
+      ],
+      subsections: [
+        {
+          title: 'If your child is teased or asked questions',
+          paragraphs: [
+            'Meet the class teacher and school nurse, and explain that vitiligo is not contagious. You could ask whether the teacher can read a short, positive story about skin differences.',
+            'Practise a simple reply with your child, such as: “It’s called vitiligo. My skin just makes less colour here.”',
+            'Watch for changes in sleep, avoiding school or withdrawing from friends, and involve a child counsellor if needed.',
+          ],
+        },
       ],
       nextChapter: {
         id: 'support',
@@ -1064,6 +1114,10 @@ export const journeyForLovedOnesData: JourneyPageData = {
           href: '/understand-vitiligo',
           label: 'OneVitiligo: Understanding vitiligo fundamentals',
         },
+        {
+          href: 'https://www.bad.org.uk/pils/vitiligo',
+          label: 'British Association of Dermatologists: vitiligo',
+        },
       ],
       nextChapter: {
         id: 'reassurance',
@@ -1077,6 +1131,16 @@ export const journeyForLovedOnesData: JourneyPageData = {
       paragraphsBefore: [
         'A person with vitiligo is much more than their skin. Unsolicited advice, frequent comments on patches, or over-focusing on appearance can inadvertently increase stress.',
         'Support looks like listening when they want to talk, validating their feelings, and respecting whether they choose to explore treatments, use camouflage, or embrace their skin as it is.',
+      ],
+      sources: [
+        {
+          href: 'https://www.nhs.uk/conditions/vitiligo/',
+          label: 'NHS: vitiligo',
+        },
+        {
+          href: 'https://www.aad.org/public/diseases/a-z/vitiligo-self-care',
+          label: 'American Academy of Dermatology: self-care and support',
+        },
       ],
       nextChapter: {
         id: 'treatment',
@@ -1114,6 +1178,10 @@ export const journeyForLovedOnesData: JourneyPageData = {
         {
           href: '/treatment-and-care',
           label: 'OneVitiligo: Comprehensive treatment and care guide',
+        },
+        {
+          href: 'https://www.aad.org/public/diseases/a-z/vitiligo-treatment',
+          label: 'American Academy of Dermatology: treatment',
         },
       ],
       nextChapter: {

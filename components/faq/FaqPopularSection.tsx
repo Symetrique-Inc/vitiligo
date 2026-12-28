@@ -29,7 +29,7 @@ export const FaqPopularSection: React.FC<FaqPopularSectionProps> = ({
         </h2>
       </div>
       <p className="text-xs sm:text-sm text-[#5B6785] mb-6">
-        {t('Quick answers to the eight most common questions patients and families ask our dermatologists.')}
+        {t('Quick answers to the eight most common questions patients and families ask.')}
       </p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">

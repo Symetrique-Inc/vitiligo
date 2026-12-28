@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useState, useMemo, useCallback } from 'react';
-import { FAQ_ITEMS, FAQ_POPULAR_IDS, FAQ_CATEGORIES } from '@/data/faqData';
+import React, { useState, useMemo, useCallback, useEffect } from 'react';
+import { FAQ_ITEMS, FAQ_POPULAR_IDS, FAQ_CATEGORIES, FAQ_MERGED_IDS } from '@/data/faqData';
 import { searchFaqItems } from '@/lib/faqSearch';
 import { FaqHero } from './FaqHero';
 import { FaqCategoryNav } from './FaqCategoryNav';
@@ -22,6 +22,25 @@ export const FaqCentreClient: React.FC = () => {
     // Default open first popular question
     return new Set(['faq-2-2']);
   });
+
+  // Links such as /faqs#faq-8-6 open that question; merged questions open the one they became.
+  useEffect(() => {
+    const openFromHash = () => {
+      const hash = window.location.hash.slice(1);
+      const id = FAQ_MERGED_IDS[hash] ?? hash;
+      if (!FAQ_ITEMS.some((item) => item.id === id)) return;
+      setSearchQuery('');
+      setActiveCategory(null);
+      setOpenIds((prev) => new Set(prev).add(id));
+      setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: 'start' }), 60);
+    };
+    const first = setTimeout(openFromHash, 0);
+    window.addEventListener('hashchange', openFromHash);
+    return () => {
+      clearTimeout(first);
+      window.removeEventListener('hashchange', openFromHash);
+    };
+  }, []);
 
   const isSearching = Boolean(searchQuery.trim());
 
@@ -163,6 +182,7 @@ export const FaqCentreClient: React.FC = () => {
       <Breadcrumbs items={[{ label: t('Patient FAQs') }]} />
 
       {/* Hero with search */}
+      <main className="flex-1 w-full">
       <FaqHero
         searchQuery={searchQuery}
         setSearchQuery={handleSearchQueryChange}
@@ -172,7 +192,7 @@ export const FaqCentreClient: React.FC = () => {
         onJumpToResults={scrollToResults}
       />
 
-      <main className="flex-1 max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
+      <div className="flex-1 max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
         {/* Category Navigation (Hidden during active text search for clarity) */}
         {!isSearching && (
           <FaqCategoryNav
@@ -299,6 +319,7 @@ export const FaqCentreClient: React.FC = () => {
 
         {/* Section G: Medical Disclaimer */}
         <FaqDisclaimer />
+      </div>
       </main>
     </>
   );

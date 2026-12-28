@@ -132,6 +132,8 @@ export const Header: React.FC = () => {
     { title: 'Why see a dermatologist?', href: '/understand-vitiligo/stigma-and-misconceptions#p03-s05' },
     { title: 'Treatment developments & clinical updates', href: '/latest-developments' },
     { title: 'Treatment & Care Options', href: '/treatment-and-care' },
+    { title: 'Vitiligo creams: types and how to use them', href: '/vitiligo-creams' },
+    { title: 'Segmental vitiligo (one-sided patches)', href: '/segmental-vitiligo' },
     { title: 'Global prevalence: The Lancet Public Health 2024', href: '/understand-vitiligo#p02-s06' },
   ];
 
@@ -159,8 +161,8 @@ export const Header: React.FC = () => {
               <Image
                 src="/images/onevitiligo-logo.png"
                 alt="OneVitiligo - Every skin. Every story. One community."
-                width={220}
-                height={54}
+                width={180}
+                height={44}
                 className="h-10 sm:h-12 w-auto object-contain"
                 priority
               />

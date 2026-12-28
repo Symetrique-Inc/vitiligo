@@ -18,6 +18,8 @@ const allGuideLinks: RelatedLinkItem[] = [
   { href: '/journey-for-my-child', label: 'I am here for my child' },
   { href: '/journey-for-loved-ones', label: 'I am here for my loved ones' },
   { href: '/treatment-and-care', label: 'Treatment and care' },
+  { href: '/vitiligo-creams', label: 'Vitiligo creams' },
+  { href: '/segmental-vitiligo', label: 'Segmental vitiligo' },
   { href: '/living-with-vitiligo', label: 'Living with vitiligo' },
   { href: '/latest-developments', label: 'Treatment developments' },
 ];

@@ -25,7 +25,7 @@ export const LandingFactBand: React.FC = () => {
               href="https://doi.org/10.1016/S2468-2667(24)00026-4"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#1D5FE0] hover:underline underline-offset-2"
+              className="text-[#1D5FE0] underline underline-offset-2"
             >
               {t('Read the 2024 study')} <span aria-hidden="true">↗</span>
             </a>

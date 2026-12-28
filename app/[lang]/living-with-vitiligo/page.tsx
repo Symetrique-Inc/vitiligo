@@ -29,6 +29,7 @@ export default function LivingWithVitiligoPage() {
       <Header />
 
       {/* Full-width Guide Hero matching journey-noticed & understand-vitiligo */}
+      <main className="flex-1 w-full">
       <GuideHero
         crumbLabel="← All starting points"
         crumbHref="/#start"
@@ -45,7 +46,7 @@ export default function LivingWithVitiligoPage() {
         }}
       />
 
-      <main id="main-content" className="wrap flex-1 max-w-[1160px] mx-auto px-5 sm:px-10 w-full">
+      <div className="wrap flex-1 max-w-[1160px] mx-auto px-5 sm:px-10 w-full">
         {/* Guide 2-Column Responsive Layout */}
         <div className="guide-layout grid grid-cols-1 lg:grid-cols-[230px_minmax(0,1fr)] gap-8 lg:gap-12 items-start mt-2">
           {/* Sticky Chapter Navigation on Desktop */}
@@ -248,6 +249,7 @@ export default function LivingWithVitiligoPage() {
 
         {/* Related Starting Points */}
         <GuideRelatedLinks currentPath="/living-with-vitiligo" />
+      </div>
       </main>
 
       {/* Existing Original Footer (Untouched) */}

@@ -41,7 +41,7 @@ export const MythsFactsCarousel: React.FC = () => {
     <section className="py-16 relative" aria-labelledby="myths-heading">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-10">
-          <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-[#FDE8EE] text-[#E8456B] text-xs font-semibold uppercase tracking-wider mb-2">
+          <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-[#FDE8EE] text-[#C2264B] text-xs font-semibold uppercase tracking-wider mb-2">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Science vs Misconceptions</span>
           </div>
@@ -85,11 +85,11 @@ export const MythsFactsCarousel: React.FC = () => {
                 {/* Card Top: Status & Visual Icon */}
                 <div className="flex items-start justify-between">
                   <div className="flex items-center space-x-3">
-                    <span className="w-9 h-9 rounded-full bg-[#FDE8EE] text-[#E8456B] flex items-center justify-center font-bold text-lg">
+                    <span className="w-9 h-9 rounded-full bg-[#FDE8EE] text-[#C2264B] flex items-center justify-center font-bold text-lg">
                       ✕
                     </span>
                     <div>
-                      <span className="text-xs font-bold text-[#E8456B] tracking-wide uppercase block">
+                      <span className="text-xs font-bold text-[#C2264B] tracking-wide uppercase block">
                         Common Myth #{currentIndex + 1}
                       </span>
                       <span className="text-xs text-[#5B6785]">
@@ -108,7 +108,7 @@ export const MythsFactsCarousel: React.FC = () => {
                   {!flippedMap[currentIndex] ? (
                     /* Myth State */
                     <div className="space-y-3">
-                      <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-[#FDE8EE] text-[#E8456B] text-xs font-bold">
+                      <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-[#FDE8EE] text-[#C2264B] text-xs font-bold">
                         <XCircle className="w-4 h-4" />
                         <span>Not true</span>
                       </div>

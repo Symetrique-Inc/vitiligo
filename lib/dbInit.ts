@@ -272,24 +272,26 @@ export async function ensureDatabaseInitialized(): Promise<void> {
         ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
       `);
 
-      // 2. Ensure Super Admin user exists
-      const adminEmail = 'admin@onevitiligo.org';
-      const existingAdmin = await prisma.adminUser.findUnique({
-        where: { email: adminEmail },
-      });
-
-      if (!existingAdmin) {
-        await prisma.adminUser.create({
-          data: {
-            id: 'admin-super-01',
-            email: adminEmail,
-            name: 'Super Admin',
-            passwordHash: hashPassword('SuperAdmin@2026'),
-            role: 'SUPER_ADMIN',
-            isActive: true,
-          },
-        });
-        console.log('✔ Super Admin created successfully: admin@onevitiligo.org');
+      // 2. Create the first Super Admin, only when the database has no admin at all and only
+      //    from ADMIN_INITIAL_EMAIL / ADMIN_INITIAL_PASSWORD. There is no built-in password.
+      const adminCount = await prisma.adminUser.count();
+      const initialEmail = process.env.ADMIN_INITIAL_EMAIL?.trim().toLowerCase();
+      const initialPassword = process.env.ADMIN_INITIAL_PASSWORD;
+      if (adminCount === 0) {
+        if (initialEmail && initialPassword && initialPassword.length >= 12) {
+          await prisma.adminUser.create({
+            data: {
+              email: initialEmail,
+              name: 'Super Admin',
+              passwordHash: hashPassword(initialPassword),
+              role: 'SUPER_ADMIN',
+              isActive: true,
+            },
+          });
+          console.log(`✔ First Super Admin created: ${initialEmail}. Remove ADMIN_INITIAL_PASSWORD from the environment now.`);
+        } else {
+          console.warn('No admin user exists. Set ADMIN_INITIAL_EMAIL and ADMIN_INITIAL_PASSWORD (12+ characters) to create the first one.');
+        }
       }
 
       // 3. Ensure Supported Languages exist

@@ -28,8 +28,8 @@ export const Footer: React.FC = () => {
                 <Image
                   src="/images/onevitiligo-logo.png"
                   alt={tById('VTH-00735', 'OneVitiligo - Every skin. Every story. One community.')}
-                  width={200}
-                  height={50}
+                  width={180}
+                  height={44}
                   className="h-10 w-auto object-contain"
                 />
               </Link>
