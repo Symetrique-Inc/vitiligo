@@ -78,6 +78,7 @@ export default async function RootLayout({
     <html
       lang={locale}
       className={`${fontClassNames} h-full scroll-smooth`}
+      data-scroll-behavior="smooth" // new pages open at the top at once; links inside a page still glide
     >
       <body className="min-h-full flex flex-col font-sans bg-pastel-mesh text-[#1E2A4A] antialiased">
         <a
