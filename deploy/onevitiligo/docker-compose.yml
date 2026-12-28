@@ -7,7 +7,10 @@
 # Nothing here publishes a port to the internet: only Caddy does, on 80/443.
 # All secrets come from deploy/onevitiligo/.env (git-ignored). See .env.example.
 #
-# Run from this folder:   docker compose up -d --build
+# Images live in ONE Docker Hub repository with two tags per release:
+#   ${DOCKERHUB_REPO}:app-${IMAGE_TAG}   and   ${DOCKERHUB_REPO}:assistant-${IMAGE_TAG}
+# Your PC builds and pushes them (deploy/build-and-push.ps1). The VPS only pulls:
+#   docker compose pull && docker compose up -d --no-build
 name: onevitiligo
 
 services:
@@ -17,7 +20,7 @@ services:
       dockerfile: Dockerfile
       args:
         NEXT_PUBLIC_GTM_ID: ${NEXT_PUBLIC_GTM_ID:-}
-    image: onevitiligo-app:latest
+    image: ${DOCKERHUB_REPO:-onevitiligo}:app-${IMAGE_TAG:-local}
     container_name: onevitiligo-app
     restart: unless-stopped
     environment:
@@ -47,7 +50,7 @@ services:
   assistant:
     build:
       context: ../../assistant
-    image: onevitiligo-assistant:latest
+    image: ${DOCKERHUB_REPO:-onevitiligo}:assistant-${IMAGE_TAG:-local}
     container_name: onevitiligo-assistant
     restart: unless-stopped
     environment:

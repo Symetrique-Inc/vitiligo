@@ -105,7 +105,7 @@ const NAV_ITEMS: NavItem[] = [
   {
     href: '/faqs',
     labels: {
-      en: "FAQ's",
+      en: "FAQs",
       hi: 'प्रश्नोत्तरी (FAQs)',
       mr: 'वारंवार विचारले जाणारे प्रश्न (FAQs)',
       bn: 'সাধারণ প্রশ্নোত্তর (FAQs)',

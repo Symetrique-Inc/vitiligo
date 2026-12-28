@@ -5,7 +5,10 @@ import path from "path";
 process.env.UV_THREADPOOL_SIZE = process.env.UV_THREADPOOL_SIZE || "2";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Docker builds (deploy/, Dockerfile) set NEXT_OUTPUT=standalone to get a small image with
+  // only the files the server needs. Hostinger shared hosting never sets it, so its build and
+  // start are unchanged.
+  output: process.env.NEXT_OUTPUT === 'standalone' ? 'standalone' : undefined,
   experimental: {
     agentFeedback: true,
     agentUpgrade: "security",

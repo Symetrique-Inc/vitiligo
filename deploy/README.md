@@ -50,7 +50,9 @@ Use **new** values: new database passwords, a new `JWT_SECRET`, a new
 
 ```bash
 cd /opt/onevitiligo/deploy/caddy && docker compose up -d
-cd /opt/onevitiligo/deploy/onevitiligo && docker compose up -d --build   # first build: 3-6 min
+cd /opt/onevitiligo/deploy/onevitiligo
+docker compose pull app assistant          # images from Docker Hub (DOCKERHUB_REPO, IMAGE_TAG in .env)
+docker compose up -d --no-build
 docker compose ps        # app, assistant, db, backup should be "running" / "healthy"
 ```
 
@@ -77,17 +79,36 @@ app and open `/admin/login`; then delete `ADMIN_INITIAL_PASSWORD` from `.env` an
 Add a DNS **A record** `vps.onevitiligo.com → 191.216.112.87`. Caddy gets the HTTPS
 certificate by itself within a minute. Open <https://vps.onevitiligo.com>.
 
-## Weekly updates
+## Weekly updates (images from Docker Hub)
 
-```bash
-cd /opt/onevitiligo && git pull
-cd deploy/onevitiligo && docker compose up -d --build
-```
+Images are built on your PC and pushed to **one Docker Hub repository** with two tags per
+release (`app-<tag>`, `assistant-<tag>`). The VPS never builds anything.
 
-The database, its data and the HTTPS certificates are not touched. Only the containers
-whose code changed are rebuilt; the site is down for a few seconds while the app restarts.
+1. **On your PC** (Docker Desktop running, `docker login` done once with an access token),
+   with your changes committed on `vps-deploy`:
 
-**Roll back:** `git checkout <last-good-commit>` and run the same `docker compose up -d --build`.
+   ```powershell
+   .\deploy\build-and-push.ps1 -Repo yourname/onevitiligo -GtmId GTM-XXXXXXX
+   ```
+
+   It builds both images, pushes them, and prints the release tag, e.g. `20261228-d13375e`.
+
+2. **On the VPS:**
+
+   ```bash
+   cd /opt/onevitiligo && git pull                 # only needed when deploy/ files changed
+   cd deploy/onevitiligo
+   nano .env                                       # set IMAGE_TAG=<the tag the script printed>
+   docker compose pull app assistant && docker compose up -d --no-build
+   ```
+
+The database, its data and the HTTPS certificates are not touched; the site is down for a few
+seconds while the app restarts.
+
+**Roll back:** set `IMAGE_TAG` back to the previous tag and run the last command again.
+
+**Private repository:** if the Docker Hub repository is private, run `docker login` once on
+the VPS too, with a **read-only** access token.
 
 ## Everyday commands (from `deploy/onevitiligo`)
 

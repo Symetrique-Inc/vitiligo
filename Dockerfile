@@ -17,6 +17,9 @@ COPY . .
 
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV NODE_ENV=production
+# Standalone output: .next/standalone holds server.js and only the node_modules files the
+# server actually uses (see next.config.ts). Hostinger never sets this, so it is unaffected.
+ENV NEXT_OUTPUT=standalone
 # NEXT_PUBLIC_* values are compiled into the pages, so they are needed at build time.
 ARG NEXT_PUBLIC_GTM_ID=""
 ENV NEXT_PUBLIC_GTM_ID=$NEXT_PUBLIC_GTM_ID
@@ -36,12 +39,12 @@ ENV HOSTNAME=0.0.0.0
 
 RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs
 
-COPY --from=builder /app/public ./public
-COPY --from=builder --chown=nextjs:nodejs /app/.next ./.next
-COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/package.json ./package.json
-COPY --from=builder /app/next.config.ts ./next.config.ts
-COPY --from=builder --chown=nextjs:nodejs /app/prisma ./prisma
+# Only what the server needs: the standalone server (with its traced node_modules, including
+# the Prisma client and engine), the static assets and public/. No full node_modules, no
+# source code, no build tools. next.config.ts is compiled into server.js at build time.
+COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 
 USER nextjs
 EXPOSE 3000
@@ -49,4 +52,4 @@ EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 \
   CMD wget -qO- http://127.0.0.1:3000/robots.txt >/dev/null || exit 1
 
-CMD ["npx", "next", "start"]
+CMD ["node", "server.js"]
