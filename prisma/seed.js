@@ -153,23 +153,27 @@ async function main() {
   }
   console.log('✔ Languages seeded successfully.');
 
-  // 2. Seed Super Admin User
-  console.log('2. Seeding default Super Admin user...');
-  const adminEmail = 'admin@onevitiligo.org';
-  const existingAdmin = await prisma.adminUser.findUnique({ where: { email: adminEmail } });
-  if (!existingAdmin) {
+  // 2. Seed the first Super Admin from ADMIN_INITIAL_EMAIL / ADMIN_INITIAL_PASSWORD.
+  //    There is no built-in password, and the password is never printed.
+  console.log('2. Seeding first Super Admin user...');
+  const adminEmail = (process.env.ADMIN_INITIAL_EMAIL || '').trim().toLowerCase();
+  const adminPassword = process.env.ADMIN_INITIAL_PASSWORD || '';
+  const adminCount = await prisma.adminUser.count();
+  if (adminCount > 0) {
+    console.log('✔ An admin user already exists; none created.');
+  } else if (!adminEmail || adminPassword.length < 12) {
+    console.log('⚠ No admin created: set ADMIN_INITIAL_EMAIL and ADMIN_INITIAL_PASSWORD (12+ characters).');
+  } else {
     await prisma.adminUser.create({
       data: {
         email: adminEmail,
         name: 'Super Admin',
-        passwordHash: hashPassword('SuperAdmin@2026'),
+        passwordHash: hashPassword(adminPassword),
         role: 'SUPER_ADMIN',
         isActive: true,
       },
     });
-    console.log('✔ Super Admin created: admin@onevitiligo.org (Password: SuperAdmin@2026)');
-  } else {
-    console.log('✔ Super Admin already exists.');
+    console.log(`✔ Super Admin created: ${adminEmail}`);
   }
 
   // 3. Migrate Existing AI Translations

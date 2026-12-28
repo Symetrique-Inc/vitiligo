@@ -57,7 +57,7 @@ export async function GET(request: NextRequest) {
       },
       dbTarget: {
         host: process.env.DB_HOST || '127.0.0.1',
-        database: process.env.DB_NAME || 'u856489652_Vitiligo',
+        database: process.env.DB_NAME || '(from DATABASE_URL)',
       },
     });
   } catch (error: any) {

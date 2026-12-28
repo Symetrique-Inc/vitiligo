@@ -2,7 +2,25 @@ import crypto from 'crypto';
 import { NextRequest } from 'next/server';
 import { prisma } from './prisma';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'onevitiligo-super-admin-secret-2026';
+/**
+ * The key that signs admin session tokens. It must come from the JWT_SECRET environment
+ * variable: a built-in default would let anyone who has read the code forge an admin login.
+ * In production a missing key stops admin sign-in with a clear error. In development a
+ * random key is used, so sessions just reset when the dev server restarts.
+ */
+let devSecret: string | undefined;
+function jwtSecret(): string {
+  const secret = process.env.JWT_SECRET;
+  if (secret) {
+    if (secret.length < 32) console.warn('JWT_SECRET is shorter than 32 characters; use a longer random value.');
+    return secret;
+  }
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('JWT_SECRET is not set. Set it in the environment to enable admin sign-in.');
+  }
+  devSecret ??= crypto.randomBytes(48).toString('base64url');
+  return devSecret;
+}
 const COOKIE_NAME = 'onevitiligo_admin_session';
 
 export interface AdminSessionUser {
@@ -43,7 +61,7 @@ export function createSessionToken(user: AdminSessionUser): string {
   const exp = Math.floor(Date.now() / 1000) + 7 * 24 * 60 * 60; // 7 days
   const payload = Buffer.from(JSON.stringify({ ...user, exp })).toString('base64url');
   const signature = crypto
-    .createHmac('sha256', JWT_SECRET)
+    .createHmac('sha256', jwtSecret())
     .update(`${header}.${payload}`)
     .digest('base64url');
   return `${header}.${payload}.${signature}`;
@@ -58,7 +76,7 @@ export function verifySessionToken(token: string): AdminSessionUser | null {
     if (!header || !payload || !signature) return null;
 
     const expectedSignature = crypto
-      .createHmac('sha256', JWT_SECRET)
+      .createHmac('sha256', jwtSecret())
       .update(`${header}.${payload}`)
       .digest('base64url');
 

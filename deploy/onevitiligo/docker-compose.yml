@@ -1,0 +1,117 @@
+# OneVitiligo on the VPS: Next.js app + Python AI assistant + MySQL + daily database backups.
+#
+#   Visitor -> Caddy (deploy/caddy) -> app:3000 -> assistant:8000 (private)
+#                                         |
+#                                         +-> db:3306 (private, data on the db_data volume)
+#
+# Nothing here publishes a port to the internet: only Caddy does, on 80/443.
+# All secrets come from deploy/onevitiligo/.env (git-ignored). See .env.example.
+#
+# Run from this folder:   docker compose up -d --build
+name: onevitiligo
+
+services:
+  app:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+      args:
+        NEXT_PUBLIC_GTM_ID: ${NEXT_PUBLIC_GTM_ID:-}
+    image: onevitiligo-app:latest
+    container_name: onevitiligo-app
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      # The app builds its database URL from these (and URL-encodes the password itself).
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_NAME: ${DB_NAME:?set DB_NAME in .env}
+      DB_USER: ${DB_USER:?set DB_USER in .env}
+      DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
+      ADMIN_INITIAL_EMAIL: ${ADMIN_INITIAL_EMAIL:-}
+      ADMIN_INITIAL_PASSWORD: ${ADMIN_INITIAL_PASSWORD:-}
+      ASSISTANT_URL: http://assistant:8000
+      ASSISTANT_SHARED_SECRET: ${ASSISTANT_SHARED_SECRET:?set ASSISTANT_SHARED_SECRET in .env}
+    depends_on:
+      db:
+        condition: service_healthy
+      assistant:
+        condition: service_started
+    mem_limit: 1g
+    networks:
+      - web # Caddy reaches the app here
+      - backend # the app reaches the assistant here (and the internet)
+      - data # the app reaches MySQL here
+
+  assistant:
+    build:
+      context: ../../assistant
+    image: onevitiligo-assistant:latest
+    container_name: onevitiligo-assistant
+    restart: unless-stopped
+    environment:
+      PORT: "8000"
+      GEMINI_API_KEY: ${GEMINI_API_KEY:?set GEMINI_API_KEY in .env}
+      ASSISTANT_SHARED_SECRET: ${ASSISTANT_SHARED_SECRET:?set ASSISTANT_SHARED_SECRET in .env}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)"]
+      interval: 30s
+      timeout: 6s
+      start_period: 30s
+      retries: 3
+    mem_limit: 768m
+    networks:
+      - backend # private; also reaches the AI provider on the internet
+
+  db:
+    image: mysql:8.4
+    container_name: onevitiligo-db
+    restart: unless-stopped
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    environment:
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?set DB_ROOT_PASSWORD in .env}
+    volumes:
+      - db_data:/var/lib/mysql # all tables live here and survive rebuilds
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_ROOT_PASSWORD mysqladmin ping -h 127.0.0.1 -u root --silent"]
+      interval: 10s
+      timeout: 5s
+      start_period: 40s
+      retries: 10
+    mem_limit: 1g
+    networks:
+      - data
+
+  backup:
+    image: mysql:8.4
+    container_name: onevitiligo-backup
+    restart: unless-stopped
+    entrypoint: ["sh", "/backup.sh"]
+    environment:
+      DB_NAME: ${DB_NAME}
+      MYSQL_PWD: ${DB_ROOT_PASSWORD}
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-14}
+    volumes:
+      - ./backup/backup.sh:/backup.sh:ro
+      - ./backups:/backups # daily .sql.gz files; copy them off the server too
+    depends_on:
+      db:
+        condition: service_healthy
+    mem_limit: 256m
+    networks:
+      - data
+
+volumes:
+  db_data:
+
+networks:
+  web:
+    name: web
+    external: true # shared with Caddy (docker network create web)
+  backend: {}
+  data:
+    internal: true # MySQL has no route to or from the internet

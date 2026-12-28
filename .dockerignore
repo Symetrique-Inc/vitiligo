@@ -4,3 +4,14 @@ node_modules
 .gitignore
 *.md
 .DS_Store
+# Secrets never go into an image: they are passed in at run time.
+.env
+.env.*
+!.env.example
+# Not part of the Next.js image (the assistant has its own image).
+assistant
+deploy
+reel
+presentation
+.claude
+*.pptx

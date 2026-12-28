@@ -1,0 +1,28 @@
+# Shared front door for every website on this VPS.
+# Caddy owns ports 80/443, gets and renews HTTPS certificates automatically, and forwards
+# each domain to the right app container over the shared "web" network.
+# Start this project once; add a site by adding a block to the Caddyfile and reloading.
+services:
+  caddy:
+    image: caddy:2.10-alpine
+    container_name: caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp" # HTTP/3
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data # certificates: keep this volume
+      - caddy_config:/config
+    networks:
+      - web
+
+volumes:
+  caddy_data:
+  caddy_config:
+
+networks:
+  web:
+    name: web
+    external: true # created once with: docker network create web

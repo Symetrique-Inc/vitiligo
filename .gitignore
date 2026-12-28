@@ -45,7 +45,11 @@ assistant/.venv/
 assistant/.cache/
 __pycache__/
 .pytest_cache/
+!.env.example
 !assistant/.env.example
 
 # local database copy (contains data and local credentials)
 .local-db/
+
+# VPS database backups (deploy/onevitiligo/backup/backup.sh writes them here)
+deploy/onevitiligo/backups/
