@@ -38,17 +38,17 @@ export const FaqPopularSection: React.FC<FaqPopularSectionProps> = ({
             key={item.id}
             type="button"
             onClick={() => onSelectQuestion(item.id)}
-            className="flex items-start justify-between p-4 rounded-xl bg-[#F8FAFD] hover:bg-[#EAF2FF] border border-[#E2EAF8] hover:border-[#1D5FE0]/40 transition-all text-left group cursor-pointer"
+            className="flex items-start justify-between p-4 rounded-xl bg-[#F8FAFD] hover:bg-[#EAF2FF] border border-[#E2EAF8] hover:border-[#1D5FE0]/40 text-left group cursor-pointer"
           >
             <div className="flex items-start space-x-3 pr-2">
               <span className="text-[#1D5FE0] mt-0.5 shrink-0 font-bold text-xs" aria-hidden="true">
                 <HelpCircle className="w-4 h-4" />
               </span>
-              <span className="text-sm font-semibold text-[#0B1F6B] group-hover:text-[#1D5FE0] transition-colors leading-snug">
+              <span className="text-sm font-semibold text-[#0B1F6B] group-hover:text-[#1D5FE0] leading-snug">
                 {t(item.question)}
               </span>
             </div>
-            <ArrowRight className="w-4 h-4 text-[#8C98B2] group-hover:text-[#1D5FE0] group-hover:translate-x-0.5 transition-all shrink-0 mt-0.5" />
+            <ArrowRight className="w-4 h-4 text-[#8C98B2] group-hover:text-[#1D5FE0] group-hover:translate-x-0.5 transition-transform shrink-0 mt-0.5" />
           </button>
         ))}
       </div>

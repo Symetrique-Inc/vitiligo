@@ -110,12 +110,12 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <Link href="/medical-advisory-board" className="hover:text-[#1D5FE0] transition-colors">
-                  {tById('VTH-00742', 'Medical Advisory Board')}
+                  {t('Medical Advisory Board')}
                 </Link>
               </li>
               <li>
                 <Link href="/editorial-policy" className="hover:text-[#1D5FE0] transition-colors">
-                  {tById('VTH-00743', 'Editorial Policy')}
+                  {t('Editorial Policy')}
                 </Link>
               </li>
               <li>

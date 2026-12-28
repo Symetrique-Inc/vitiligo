@@ -67,11 +67,12 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
     const isCopied = copiedId === item.id;
     const itemCategory = showCategoryBadge ? categoryMap.get(item.category) : undefined;
 
+    // No colour fades on these cards: they slide under the mouse while scrolling, and each fade slows the scroll
     return (
       <div
         key={item.id}
         id={item.id}
-        className={`rounded-2xl border transition-all duration-200 overflow-hidden scroll-mt-24 ${
+        className={`rounded-2xl border overflow-hidden scroll-mt-24 ${
           isOpen
             ? 'bg-white border-[#1D5FE0] shadow-sm ring-1 ring-[#1D5FE0]/15'
             : 'bg-white hover:bg-[#FAFBFD] border-[#DDE5F5] shadow-2xs'
@@ -91,7 +92,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
                 {t(itemCategory.title)}
               </span>
             )}
-            <span className="block font-semibold text-base sm:text-[17px] text-[#0B1F6B] group-hover:text-[#1D5FE0] transition-colors leading-snug">
+            <span className="block font-semibold text-base sm:text-[17px] text-[#0B1F6B] group-hover:text-[#1D5FE0] leading-snug">
               {t(item.question)}
             </span>
           </button>
@@ -101,7 +102,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
               onClick={(e) => handleShare(item, e)}
               title={t('Share question link')}
               aria-label={t('Share question link')}
-              className="p-1 rounded-lg text-[#8C98B2] hover:text-[#1D5FE0] hover:bg-[#EAF2FF] transition-colors cursor-pointer"
+              className="p-1 rounded-lg text-[#8C98B2] hover:text-[#1D5FE0] hover:bg-[#EAF2FF] cursor-pointer"
             >
               {isCopied ? (
                 <Check className="w-4 h-4 text-[#1FA37A]" />
@@ -113,7 +114,7 @@ export const FaqAccordion: React.FC<FaqAccordionProps> = ({
               type="button"
               onClick={() => onToggle(item.id)}
               aria-label={isOpen ? t('Collapse answer') : t('Expand answer')}
-              className={`w-7 h-7 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+              className={`w-7 h-7 rounded-full flex items-center justify-center transition-transform cursor-pointer ${
                 isOpen
                   ? 'bg-[#1D5FE0] text-white rotate-180'
                   : 'bg-[#F0F4FA] text-[#5B6785] group-hover:bg-[#EAF2FF] group-hover:text-[#1D5FE0]'

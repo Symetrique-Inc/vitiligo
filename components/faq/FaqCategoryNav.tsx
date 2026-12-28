@@ -85,7 +85,7 @@ export const FaqCategoryNav: React.FC<FaqCategoryNavProps> = ({
               key={cat.id}
               type="button"
               onClick={() => onSelectCategory(isSelected ? null : cat.id)}
-              className={`text-left p-4 rounded-2xl border transition-all duration-200 relative flex flex-col justify-between group cursor-pointer ${
+              className={`text-left p-4 rounded-2xl border relative flex flex-col justify-between group cursor-pointer ${
                 isSelected
                   ? 'bg-gradient-to-br from-[#EAF2FF] to-white border-[#1D5FE0] shadow-md ring-2 ring-[#1D5FE0]/20'
                   : 'bg-white hover:bg-[#F9FBFF] border-[#DDE5F5] hover:border-[#1D5FE0]/50 shadow-2xs hover:shadow-xs'
@@ -94,7 +94,7 @@ export const FaqCategoryNav: React.FC<FaqCategoryNavProps> = ({
               <div>
                 <div className="flex items-start justify-between mb-3">
                   <div
-                    className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${
+                    className={`w-10 h-10 rounded-xl flex items-center justify-center ${
                       isSelected
                         ? 'bg-[#1D5FE0] text-white shadow-xs'
                         : 'bg-[#EAF2FF] text-[#1D5FE0] group-hover:bg-[#1D5FE0] group-hover:text-white'
@@ -103,7 +103,7 @@ export const FaqCategoryNav: React.FC<FaqCategoryNavProps> = ({
                     <Icon className="w-5 h-5" />
                   </div>
                   <span
-                    className={`text-[11px] font-bold px-2 py-0.5 rounded-full transition-colors ${
+                    className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
                       isSelected
                         ? 'bg-[#1D5FE0] text-white'
                         : 'bg-[#F0F4FA] text-[#5B6785] group-hover:bg-[#EAF2FF] group-hover:text-[#1D5FE0]'
@@ -113,7 +113,7 @@ export const FaqCategoryNav: React.FC<FaqCategoryNavProps> = ({
                   </span>
                 </div>
 
-                <h3 className="font-bold text-sm sm:text-base text-[#0B1F6B] group-hover:text-[#1D5FE0] transition-colors leading-snug">
+                <h3 className="font-bold text-sm sm:text-base text-[#0B1F6B] group-hover:text-[#1D5FE0] leading-snug">
                   {t(cat.title)}
                 </h3>
                 <p className="text-xs text-[#5B6785] mt-1.5 line-clamp-2 leading-relaxed">

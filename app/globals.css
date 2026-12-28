@@ -84,16 +84,14 @@ body,
     0 0,
     0 0,
     0 0;
-  background-attachment: 
-    fixed,
-    scroll,
-    scroll,
-    scroll,
-    scroll,
-    scroll,
-    scroll;
+  /* Never background-attachment: fixed here: the whole page is then redrawn on every scroll step */
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* The body already draws the pattern; page wrappers inside it must not draw it a second time */
+body .bg-pastel-mesh {
+  background: none;
 }
 
 /* Typography Helpers */
