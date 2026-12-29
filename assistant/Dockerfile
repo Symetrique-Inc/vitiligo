@@ -22,5 +22,5 @@ RUN useradd --create-home --uid 1000 assistant && mkdir -p .cache && chown -R as
 USER assistant
 
 ENV PATH="/srv/.venv/bin:$PATH"
-# Render sets PORT (10000 by default); 8000 when run elsewhere.
+# PORT comes from .env (ASSISTANT_PORT) on the VPS; 8000 is only a fallback.
 CMD ["sh", "-c", "exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers"]

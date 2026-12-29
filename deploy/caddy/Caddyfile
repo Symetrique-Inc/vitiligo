@@ -1,23 +1,14 @@
-# One block per website. After editing, reload without downtime:
-#   docker exec caddy caddy reload --config /etc/caddy/Caddyfile
-{
-	# Address for Let's Encrypt expiry notices (optional; uncomment and set a team inbox).
-	# email you@example.com
-}
+# One block per website. Domains and app addresses come from deploy/caddy/.env.
+# After editing .env or this file:  docker compose up -d --force-recreate   (in deploy/caddy)
 
-# --- OneVitiligo: test address (Phase 3-4). Point this DNS name at the VPS first. ---
-vps.onevitiligo.com {
+# --- OneVitiligo ---
+{$ONEVITILIGO_DOMAINS} {
 	encode zstd gzip
-	reverse_proxy onevitiligo-app:3000
+	reverse_proxy {$ONEVITILIGO_UPSTREAM}
 }
 
-# --- OneVitiligo: live (Phase 5). Uncomment only when switching DNS to the VPS. ---
-# onevitiligo.com, www.onevitiligo.com {
+# --- Next website: copy this block, and add its two settings to .env and docker-compose.yml. ---
+# {$NEWSITE_DOMAINS} {
 # 	encode zstd gzip
-# 	reverse_proxy onevitiligo-app:3000
-# }
-
-# --- Next website: copy this block, change the domain and the container name. ---
-# newsite.com, www.newsite.com {
-# 	reverse_proxy newsite-app:3000
+# 	reverse_proxy {$NEWSITE_UPSTREAM}
 # }

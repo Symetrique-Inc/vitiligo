@@ -17,7 +17,7 @@ import anthropic
 from anthropic import AsyncAnthropic
 
 from .config import Settings
-from .content import list_pages
+from .content import SITE_HOST, list_pages
 from .knowledge import load_knowledge
 from .prompts import ERROR_REPLY, REFUSAL_REPLY, build_system_text, language_instruction
 
@@ -30,7 +30,7 @@ FALLBACK_BETA = "server-side-fallback-2026-07-01"
 LIST_PAGES_TOOL: dict[str, Any] = {
     "name": "list_site_pages",
     "description": (
-        "List every public page on www.onevitiligo.com with its title, description and URL. "
+        f"List every public page on {SITE_HOST} with its title, description and URL. "
         "Call this when you need the exact link to a page, or the visitor asks where to find something on the site."
     ),
     "eager_input_streaming": True,

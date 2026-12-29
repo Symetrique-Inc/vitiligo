@@ -1,3 +1,4 @@
+import { randomUUID } from 'crypto';
 import type { NextRequest } from 'next/server';
 import { getAdminUserFromRequest, type AdminSessionUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
@@ -76,6 +77,26 @@ export function parseEnquiry(body: unknown): EnquiryInput | null {
   if (type === 'CONTACT' && !subject) return null;
   if (type === 'PARTNER' && (!organisation || b.consent !== true)) return null;
   return { type, name, email, organisation, subject, message, locale };
+}
+
+const errorCode = (error: unknown) => (error as { code?: string } | null)?.code;
+
+/**
+ * Saves a message. After a database restart the first query can hit a dead connection (P1017), so
+ * it is tried once more. The id is chosen here, so a second try can never store the message twice.
+ */
+export async function saveEnquiry(enquiry: EnquiryInput): Promise<void> {
+  const data = { id: randomUUID(), ...enquiry };
+  try {
+    await ensureEnquiryTable();
+    await prisma.enquiry.create({ data });
+  } catch (error) {
+    if (errorCode(error) !== 'P1017') throw error;
+    await ensureEnquiryTable();
+    await prisma.enquiry.create({ data }).catch((again) => {
+      if (errorCode(again) !== 'P2002') throw again; // P2002: the first try did save it
+    });
+  }
 }
 
 /** The signed-in super admin, checked against the database so removed admins lose access at once. */

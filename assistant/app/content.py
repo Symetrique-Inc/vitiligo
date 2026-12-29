@@ -5,9 +5,13 @@ import json
 from functools import lru_cache
 from pathlib import Path
 from typing import TypedDict
+from urllib.parse import urlsplit
+
+from .config import DEFAULT_SITE_URL, get_settings
 
 DATA_DIR = Path(__file__).parent / "data"
-SITE_URL = "https://www.onevitiligo.com"
+SITE_URL = (get_settings().site_url or DEFAULT_SITE_URL).rstrip("/")
+SITE_HOST = urlsplit(SITE_URL).netloc
 
 
 class Page(TypedDict):

@@ -2,16 +2,25 @@
 
 ```
 Visitor ─HTTPS─> Caddy (deploy/caddy, ports 80/443, automatic certificates)
-                   └─> onevitiligo-app:3000      Next.js pages + API          (deploy/onevitiligo)
-                         ├─> onevitiligo-assistant:8000   Python AI assistant (private)
-                         └─> onevitiligo-db:3306          MySQL 8.4 (private, volume db_data)
+                   └─> onevitiligo-app           Next.js pages + API          (deploy/onevitiligo)
+                         ├─> onevitiligo-assistant        Python AI assistant (private)
+                         └─> onevitiligo-db               MySQL 8.4 (private, volume db_data)
                                └─ onevitiligo-backup      daily dump -> deploy/onevitiligo/backups/
 ```
 
 - **Caddy** is shared by every website on the VPS. Each site is its own Compose project.
 - Only Caddy publishes ports (80, 443). The app, assistant and database are reachable only
   inside Docker. MySQL is on an internal network with no internet access at all.
-- Secrets live only in `deploy/onevitiligo/.env` on the server (git-ignored).
+- Every port, address and secret lives in two git-ignored files; nothing is written in the
+  compose files or the code:
+
+| File | What it sets | After a change |
+|---|---|---|
+| `deploy/caddy/.env` | Domain(s), public ports, which app each domain goes to | In `deploy/caddy`: `docker compose up -d --force-recreate` |
+| `deploy/onevitiligo/.env` | App, assistant and database ports, assistant address, passwords, keys, image tag | In `deploy/onevitiligo`: `docker compose up -d` |
+
+**Exception:** `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_GTM_ID` are compiled into the pages.
+Change them in `deploy/onevitiligo/.env` **on your PC**, then build and push a new image.
 
 ## One-time setup
 
@@ -34,13 +43,17 @@ For the private repo, create an SSH key on the VPS (`ssh-keygen -t ed25519`), ad
 `.pub` file as a read-only **deploy key** in GitHub (repo → Settings → Deploy keys), and
 clone with `git@github.com:Symetrique-Inc/vitiligo.git`.
 
-### 2. Secrets
+### 2. Settings and secrets
 
 ```bash
 cd /opt/onevitiligo/deploy/onevitiligo
 cp .env.example .env
 chmod 600 .env
-nano .env        # fill in every value; generate random ones with: openssl rand -base64 36
+nano .env        # fill in every empty value; generate random ones with: openssl rand -hex 32
+
+cd ../caddy
+cp .env.example .env
+nano .env        # domain(s) and ports
 ```
 
 Use **new** values: new database passwords, a new `JWT_SECRET`, a new
@@ -88,10 +101,11 @@ release (`app-<tag>`, `assistant-<tag>`). The VPS never builds anything.
    with your changes committed on `vps-deploy`:
 
    ```powershell
-   .\deploy\build-and-push.ps1 -Repo yourname/onevitiligo -GtmId GTM-XXXXXXX
+   .\deploy\build-and-push.ps1
    ```
 
-   It builds both images, pushes them, and prints the release tag, e.g. `20261228-d13375e`.
+   It reads `DOCKERHUB_REPO`, `NEXT_PUBLIC_GTM_ID` and `NEXT_PUBLIC_SITE_URL` from
+   `deploy/onevitiligo/.env` on your PC (copy it from `.env.example` once), builds both images, pushes them, and prints the release tag, e.g. `20261228-d13375e`.
 
 2. **On the VPS:**
 
@@ -117,7 +131,7 @@ the VPS too, with a **read-only** access token.
 | Status | `docker compose ps` |
 | Logs | `docker compose logs -f app` (or `assistant`, `db`, `backup`) |
 | Restart one service | `docker compose restart app` |
-| Reload Caddy after editing the Caddyfile | `docker exec caddy caddy reload --config /etc/caddy/Caddyfile` |
+| Apply a change to `deploy/caddy/.env` or the Caddyfile | in `deploy/caddy`: `docker compose up -d --force-recreate` |
 | Backup now | `docker compose restart backup` (it dumps on start) |
 | List backups | `ls -lh backups/` |
 
@@ -136,7 +150,7 @@ Copy `backups/` off the server regularly (and keep Hostinger's weekly VPS backup
 
 1. Lower the DNS TTL of onevitiligo.com a day before.
 2. Pause admin edits, export the shared-hosting database again and import it (step 4).
-3. In `deploy/caddy/Caddyfile`, uncomment the `onevitiligo.com, www.onevitiligo.com` block,
-   then reload Caddy.
-4. Point the `@` and `www` A records to `191.216.112.87`.
+3. Point the `@` and `www` A records to the VPS address.
+4. In `deploy/caddy/.env` set `ONEVITILIGO_DOMAINS=onevitiligo.com, www.onevitiligo.com`, then run
+   `docker compose up -d --force-recreate` there. Caddy gets the certificates by itself.
 5. Keep the shared-hosting site for 1-2 weeks as a fallback (switching DNS back undoes it).

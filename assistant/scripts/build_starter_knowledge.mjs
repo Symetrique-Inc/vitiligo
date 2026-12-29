@@ -5,6 +5,7 @@
 //   node --experimental-strip-types assistant/scripts/build_starter_knowledge.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 
+// Always the built-in address: the assistant swaps it for SITE_URL when it starts.
 const SITE = 'https://www.onevitiligo.com';
 const { FAQ_CATEGORIES, FAQ_ITEMS } = await import(new URL('../../data/faqData.ts', import.meta.url).href);
 const pages = JSON.parse(readFileSync(new URL('../app/data/pages.json', import.meta.url), 'utf8'));

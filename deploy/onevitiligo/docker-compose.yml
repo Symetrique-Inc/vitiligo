@@ -1,11 +1,11 @@
 # OneVitiligo on the VPS: Next.js app + Python AI assistant + MySQL + daily database backups.
 #
-#   Visitor -> Caddy (deploy/caddy) -> app:3000 -> assistant:8000 (private)
+#   Visitor -> Caddy (deploy/caddy) -> app -> assistant (private)
 #                                         |
-#                                         +-> db:3306 (private, data on the db_data volume)
+#                                         +-> db (private, data on the db_data volume)
 #
 # Nothing here publishes a port to the internet: only Caddy does, on 80/443.
-# All secrets come from deploy/onevitiligo/.env (git-ignored). See .env.example.
+# Every port, address and secret comes from deploy/onevitiligo/.env (git-ignored). See .env.example.
 #
 # Images live in ONE Docker Hub repository with two tags per release:
 #   ${DOCKERHUB_REPO}:app-${IMAGE_TAG}   and   ${DOCKERHUB_REPO}:assistant-${IMAGE_TAG}
@@ -20,21 +20,25 @@ services:
       dockerfile: Dockerfile
       args:
         NEXT_PUBLIC_GTM_ID: ${NEXT_PUBLIC_GTM_ID:-}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:?set NEXT_PUBLIC_SITE_URL in .env}
     image: ${DOCKERHUB_REPO:-onevitiligo}:app-${IMAGE_TAG:-local}
     container_name: onevitiligo-app
     restart: unless-stopped
     environment:
       NODE_ENV: production
+      PORT: ${APP_PORT:?set APP_PORT in .env}
+      # How the app reaches its own pages from inside its container.
+      INTERNAL_APP_URL: http://127.0.0.1:${APP_PORT}
       # The app builds its database URL from these (and URL-encodes the password itself).
-      DB_HOST: db
-      DB_PORT: "3306"
+      DB_HOST: ${DB_HOST:?set DB_HOST in .env}
+      DB_PORT: ${DB_PORT:?set DB_PORT in .env}
       DB_NAME: ${DB_NAME:?set DB_NAME in .env}
       DB_USER: ${DB_USER:?set DB_USER in .env}
       DB_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
       JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env}
       ADMIN_INITIAL_EMAIL: ${ADMIN_INITIAL_EMAIL:-}
       ADMIN_INITIAL_PASSWORD: ${ADMIN_INITIAL_PASSWORD:-}
-      ASSISTANT_URL: http://assistant:8000
+      ASSISTANT_URL: ${ASSISTANT_URL:?set ASSISTANT_URL in .env}
       ASSISTANT_SHARED_SECRET: ${ASSISTANT_SHARED_SECRET:?set ASSISTANT_SHARED_SECRET in .env}
     depends_on:
       db:
@@ -54,11 +58,12 @@ services:
     container_name: onevitiligo-assistant
     restart: unless-stopped
     environment:
-      PORT: "8000"
+      PORT: ${ASSISTANT_PORT:?set ASSISTANT_PORT in .env}
+      SITE_URL: ${NEXT_PUBLIC_SITE_URL}
       GEMINI_API_KEY: ${GEMINI_API_KEY:?set GEMINI_API_KEY in .env}
       ASSISTANT_SHARED_SECRET: ${ASSISTANT_SHARED_SECRET:?set ASSISTANT_SHARED_SECRET in .env}
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)"]
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:${ASSISTANT_PORT}/health', timeout=4)"]
       interval: 30s
       timeout: 6s
       start_period: 30s
@@ -71,7 +76,7 @@ services:
     image: mysql:8.4
     container_name: onevitiligo-db
     restart: unless-stopped
-    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+    command: ["--port=${DB_PORT}", "--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
     environment:
       MYSQL_DATABASE: ${DB_NAME}
       MYSQL_USER: ${DB_USER}
@@ -80,7 +85,7 @@ services:
     volumes:
       - db_data:/var/lib/mysql # all tables live here and survive rebuilds
     healthcheck:
-      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_ROOT_PASSWORD mysqladmin ping -h 127.0.0.1 -u root --silent"]
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_ROOT_PASSWORD mysqladmin ping -h 127.0.0.1 -P ${DB_PORT} -u root --silent"]
       interval: 10s
       timeout: 5s
       start_period: 40s
@@ -95,6 +100,8 @@ services:
     restart: unless-stopped
     entrypoint: ["sh", "/backup.sh"]
     environment:
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
       DB_NAME: ${DB_NAME}
       MYSQL_PWD: ${DB_ROOT_PASSWORD}
       BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-14}

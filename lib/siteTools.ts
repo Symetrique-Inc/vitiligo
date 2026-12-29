@@ -1,5 +1,6 @@
 import { FAQ_CATEGORIES, FAQ_ITEMS } from '@/data/faqData';
 import { ROUTES } from '@/lib/routes';
+import { SITE_URL as SITE } from '@/lib/site';
 
 /**
  * Read-only tools that let AI agents look things up on OneVitiligo. Used by the in-browser
@@ -7,7 +8,6 @@ import { ROUTES } from '@/lib/routes';
  * both always answer from the same site content. They never change anything.
  */
 
-const SITE = 'https://www.onevitiligo.com';
 const DISCLAIMER = 'Educational information from OneVitiligo, not medical advice. Speak to a dermatologist about your own skin.';
 
 export interface ToolDefinition {

@@ -9,6 +9,9 @@ file order, and never changed while the service runs. Restart the service after 
 from functools import lru_cache
 from pathlib import Path
 
+from .config import DEFAULT_SITE_URL
+from .content import SITE_URL
+
 KNOWLEDGE_DIR = Path(__file__).resolve().parent.parent / "knowledge"
 
 
@@ -19,7 +22,7 @@ def load_knowledge() -> str:
         return ""
     parts = []
     for path in files:
-        text = path.read_text(encoding="utf-8").strip()
+        text = path.read_text(encoding="utf-8").strip().replace(DEFAULT_SITE_URL, SITE_URL)
         parts.append(f'<document source="{path.name}">\n{text}\n</document>')
     return "\n\n".join(parts)
 

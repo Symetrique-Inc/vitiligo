@@ -2,6 +2,7 @@ import { prisma } from './prisma';
 import { hashPassword } from './auth';
 import fs from 'fs';
 import path from 'path';
+import { randomUUID } from 'crypto';
 
 let initPromise: Promise<void> | null = null;
 
@@ -316,61 +317,40 @@ export async function ensureDatabaseInitialized(): Promise<void> {
           const entries = Object.entries(vthData);
           console.log(`Seeding ${entries.length} translation blocks into MySQL...`);
 
-          const BATCH_SIZE = 50;
-          for (let i = 0; i < entries.length; i += BATCH_SIZE) {
-            const batch = entries.slice(i, i + BATCH_SIZE);
-            await prisma.$transaction(async (tx) => {
-              for (const [vthKey, langMap] of batch as [string, Record<string, string>][]) {
-                const enText = langMap['en'] || vthKey;
-                const { page, section, component } = determinePageAndSection(vthKey, enText);
+          const keys = [];
+          const translations = [];
+          for (const [vthKey, langMap] of entries as [string, Record<string, string>][]) {
+            const enText = langMap['en'] || vthKey;
+            const id = randomUUID();
+            keys.push({ id, key: vthKey, sourceText: enText, ...determinePageAndSection(vthKey, enText), description: `Key ${vthKey}` });
 
-                const keyRecord = await tx.translationKey.upsert({
-                  where: { key: vthKey },
-                  update: { sourceText: enText, page, section, component },
-                  create: {
-                    key: vthKey,
-                    sourceText: enText,
-                    page,
-                    section,
-                    component,
-                    description: `Key ${vthKey}`,
-                  },
-                });
-
-                for (const lang of SUPPORTED_LANGUAGES) {
-                  const text = langMap[lang.code] || (lang.code === 'en' ? enText : '');
-                  const isEn = lang.code === 'en';
-                  const hasText = Boolean(text && text.trim());
-                  const status = isEn ? 'PUBLISHED' : hasText ? 'IN_REVIEW' : 'MISSING';
-
-                  await tx.translation.upsert({
-                    where: {
-                      translationKeyId_languageCode: {
-                        translationKeyId: keyRecord.id,
-                        languageCode: lang.code,
-                      },
-                    },
-                    update: {
-                      translatedText: text,
-                      status,
-                      isPublished: isEn || hasText,
-                      publishedText: text || null,
-                    },
-                    create: {
-                      translationKeyId: keyRecord.id,
-                      languageCode: lang.code,
-                      translatedText: text,
-                      status,
-                      isPublished: isEn || hasText,
-                      publishedText: text || null,
-                      version: 1,
-                      updatedBy: isEn ? 'System Source' : 'AI Initial Migration',
-                    },
-                  });
-                }
-              }
-            });
+            for (const lang of SUPPORTED_LANGUAGES) {
+              const text = langMap[lang.code] || (lang.code === 'en' ? enText : '');
+              const isEn = lang.code === 'en';
+              const hasText = Boolean(text && text.trim());
+              translations.push({
+                translationKeyId: id,
+                languageCode: lang.code,
+                translatedText: text,
+                status: isEn ? 'PUBLISHED' : hasText ? 'IN_REVIEW' : 'MISSING',
+                isPublished: isEn || hasText,
+                publishedText: text || null,
+                version: 1,
+                updatedBy: isEn ? 'System Source' : 'AI Initial Migration',
+              });
+            }
           }
+
+          // All or nothing: a half-filled table would look finished and never be completed.
+          const ROWS = 1000;
+          const inserts = [prisma.translationKey.createMany({ data: keys.slice(0, ROWS) })];
+          for (let i = ROWS; i < keys.length; i += ROWS) {
+            inserts.push(prisma.translationKey.createMany({ data: keys.slice(i, i + ROWS) }));
+          }
+          for (let i = 0; i < translations.length; i += ROWS) {
+            inserts.push(prisma.translation.createMany({ data: translations.slice(i, i + ROWS) }));
+          }
+          await prisma.$transaction(inserts);
           console.log('✔ Initial translations seeded.');
         }
       } else {

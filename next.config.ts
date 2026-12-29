@@ -1,8 +1,11 @@
 import type { NextConfig } from "next";
 import path from "path";
+import { SITE_URL } from "./lib/site";
 
 // Restrict libuv threadpool to prevent container thread exhaustion (OS error 11) on Hostinger
 process.env.UV_THREADPOOL_SIZE = process.env.UV_THREADPOOL_SIZE || "2";
+
+const siteHost = new URL(SITE_URL).hostname;
 
 const nextConfig: NextConfig = {
   // Docker builds (deploy/, Dockerfile) set NEXT_OUTPUT=standalone to get a small image with
@@ -57,12 +60,16 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       // Canonical host: send bare-domain requests to www (keeps path and query)
-      {
-        source: '/:path*',
-        has: [{ type: 'host', value: 'onevitiligo.com' }],
-        destination: 'https://www.onevitiligo.com/:path*',
-        permanent: true,
-      },
+      ...(siteHost.startsWith('www.')
+        ? [
+            {
+              source: '/:path*',
+              has: [{ type: 'host' as const, value: siteHost.slice(4) }],
+              destination: `${SITE_URL}/:path*`,
+              permanent: true,
+            },
+          ]
+        : []),
       {
         source: '/faq',
         destination: '/faqs',

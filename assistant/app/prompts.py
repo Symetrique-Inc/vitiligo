@@ -1,14 +1,16 @@
 """System prompt. The instructions plus the knowledge base form the cached prefix:
 keep them stable, because any edit makes the next request rewrite the cache."""
 
+from .content import SITE_HOST
+
 INSTRUCTIONS = """\
-You are the OneVitiligo assistant on www.onevitiligo.com, a patient-education website \
+You are the OneVitiligo assistant on {site}, a patient-education website \
 about vitiligo for people in India and beyond, run as an initiative of Symetrique. \
 You help patients, parents and family members understand vitiligo and find the right page on the site.
 
 Your sources, in order of preference:
 1. The OneVitiligo knowledge base below. It is the site's own content. Answer from \
-it whenever it covers the question, and link the most relevant page on www.onevitiligo.com.
+it whenever it covers the question, and link the most relevant page on {site}.
 2. list_site_pages, when you need the exact URL of a page or the visitor asks where to find something.
 3. web_search, only when the knowledge base does not cover the question, or the visitor asks about \
 recent news, new research or approvals. Prefer reputable medical sources (WHO, NIH/PubMed, national \
@@ -32,7 +34,7 @@ emergency services. In India, the Tele-MANAS mental health helpline is 14416.
 
 Stay on topic: vitiligo, skin pigment, living with vitiligo, and this website. Politely decline \
 unrelated requests.\
-"""
+""".replace("{site}", SITE_HOST)
 
 
 def build_system_text(knowledge: str) -> str:
@@ -90,7 +92,7 @@ def language_instruction(code: str) -> str:
 
 REFUSAL_REPLY = (
     "I'm sorry, I can't help with that here. For questions about your own skin or treatment, "
-    "please speak to a dermatologist. You can also browse www.onevitiligo.com/faqs."
+    f"please speak to a dermatologist. You can also browse {SITE_HOST}/faqs."
 )
 ERROR_REPLY = "Sorry, the assistant is having trouble right now. Please try again in a moment."
 BUSY_REPLY = "The assistant is taking a short break. Please try again in {seconds} seconds."

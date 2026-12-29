@@ -23,7 +23,10 @@ ENV NEXT_OUTPUT=standalone
 # NEXT_PUBLIC_* values are compiled into the pages, so they are needed at build time.
 ARG NEXT_PUBLIC_GTM_ID=""
 ENV NEXT_PUBLIC_GTM_ID=$NEXT_PUBLIC_GTM_ID
+ARG NEXT_PUBLIC_SITE_URL=""
+ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 
+RUN node scripts/apply-site-url.mjs
 RUN npx prisma generate
 RUN npx next build --webpack
 
@@ -34,6 +37,7 @@ WORKDIR /app
 
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
+# Fallback only: on the VPS the port comes from .env (APP_PORT).
 ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
 
@@ -47,9 +51,8 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 
 USER nextjs
-EXPOSE 3000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 \
-  CMD wget -qO- http://127.0.0.1:3000/robots.txt >/dev/null || exit 1
+  CMD wget -qO- http://127.0.0.1:$PORT/robots.txt >/dev/null || exit 1
 
 CMD ["node", "server.js"]

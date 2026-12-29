@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { NextRequest } from 'next/server';
+import { SITE_HOSTS, SITE_URL } from '@/lib/site';
 
 /**
  * Markdown copy of a page for AI agents. proxy.ts sends a page request here (/api/markdown/<page path>) when the request
@@ -23,10 +24,10 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const { path: segments = [] } = await params;
   const pagePath = `/${segments.map(encodeURIComponent).join('/')}`;
   const origin = request.nextUrl.origin;
-  // On the live site the server cannot reach itself on its internal address (Hostinger runs it
-  // behind its web server), so fetch the page through the public address instead.
-  const host = request.headers.get('x-forwarded-host') ?? request.headers.get('host') ?? '';
-  const fetchOrigin = /(^|\.)onevitiligo\.com(:\d+)?$/i.test(host) ? 'https://www.onevitiligo.com' : origin;
+  // Where the server reaches its own pages. The VPS sets INTERNAL_APP_URL (inside the container).
+  // On shared hosting it cannot reach itself internally, so it uses the public address instead.
+  const host = (request.headers.get('x-forwarded-host') ?? request.headers.get('host') ?? '').replace(/:\d+$/, '').toLowerCase();
+  const fetchOrigin = process.env.INTERNAL_APP_URL || (SITE_HOSTS.includes(host) ? SITE_URL : origin);
 
   // Only same-site page paths: no protocol-relative URLs, no API or admin routes.
   let target: URL;
@@ -44,11 +45,11 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
     return new Response(llms, { headers: NO_STORE });
   }
 
-  const canonical = `https://www.onevitiligo.com${target.pathname}`;
+  const canonical = `${SITE_URL}${target.pathname}`;
   let res: Response;
   try {
     res = await fetch(new URL(target.pathname, fetchOrigin), {
-      headers: { Accept: 'text/html', 'User-Agent': 'Mozilla/5.0 (compatible; OneVitiligo-Markdown/1.0; +https://www.onevitiligo.com)' },
+      headers: { Accept: 'text/html', 'User-Agent': `Mozilla/5.0 (compatible; OneVitiligo-Markdown/1.0; +${SITE_URL})` },
       cache: 'no-store',
       redirect: 'follow',
       signal: AbortSignal.timeout(15000),
@@ -113,7 +114,7 @@ function htmlToMarkdown(html: string, baseUrl: string): string {
 }
 
 /** Converts inline markup (links, bold, italics, line breaks) and strips any remaining tags. */
-function inline(html: string, baseUrl = 'https://www.onevitiligo.com', keepNewlines = false): string {
+function inline(html: string, baseUrl = SITE_URL, keepNewlines = false): string {
   let s = html
     .replace(/<br\s*\/?>/gi, keepNewlines ? '\n' : ' ')
     .replace(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi, (_, href: string, text: string) => {

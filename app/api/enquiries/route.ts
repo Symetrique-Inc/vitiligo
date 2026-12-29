@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { prisma } from '@/lib/prisma';
-import { ensureEnquiryTable, parseEnquiry } from '@/lib/enquiries';
+import { parseEnquiry, saveEnquiry } from '@/lib/enquiries';
 import { checkRateLimit, getClientIp } from '@/lib/rateLimit';
 
 const NO_STORE = { 'Cache-Control': 'no-store' };
@@ -33,8 +32,7 @@ export async function POST(request: NextRequest) {
   if (!enquiry) return NextResponse.json({ error: 'invalid' }, { status: 400, headers: NO_STORE });
 
   try {
-    await ensureEnquiryTable();
-    await prisma.enquiry.create({ data: enquiry });
+    await saveEnquiry(enquiry);
     return NextResponse.json({ ok: true }, { status: 201, headers: NO_STORE });
   } catch (error) {
     // Never log the message itself: it can hold personal or health details.

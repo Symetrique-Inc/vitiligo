@@ -5,21 +5,25 @@
 
 .DESCRIPTION
   Run from anywhere on your PC, after `docker login` (use a Docker Hub access token).
+  The repository, Google Tag Manager ID and site address are read from deploy/onevitiligo/.env
+  on this PC (only those three lines; no secret is read). Parameters override them.
   By default it only builds committed code on the vps-deploy branch, so what goes live is
   exactly what is in git. The images contain no secrets; those stay in the VPS .env file.
 
 .EXAMPLE
-  .\deploy\build-and-push.ps1 -Repo yourname/onevitiligo -GtmId GTM-XXXXXXX
+  .\deploy\build-and-push.ps1
 
 .EXAMPLE
   # Build only, to test locally without pushing:
-  .\deploy\build-and-push.ps1 -Repo yourname/onevitiligo -GtmId GTM-XXXXXXX -NoPush
+  .\deploy\build-and-push.ps1 -NoPush
 #>
 param(
-  # Docker Hub repository, e.g. yourname/onevitiligo. Falls back to $env:DOCKERHUB_REPO.
-  [string]$Repo = $env:DOCKERHUB_REPO,
-  # Google Tag Manager ID (public, compiled into the pages). Falls back to $env:NEXT_PUBLIC_GTM_ID.
-  [string]$GtmId = $env:NEXT_PUBLIC_GTM_ID,
+  # Docker Hub repository, e.g. yourname/onevitiligo. Default: DOCKERHUB_REPO in .env.
+  [string]$Repo,
+  # Google Tag Manager ID (public, compiled into the pages). Default: NEXT_PUBLIC_GTM_ID in .env.
+  [string]$GtmId,
+  # Public address (compiled into the pages). Default: NEXT_PUBLIC_SITE_URL in .env.
+  [string]$SiteUrl,
   # Release tag. Default: date + short commit, e.g. 20261228-d13375e.
   [string]$Tag,
   [switch]$NoPush,
@@ -37,14 +41,28 @@ $root = Split-Path -Parent $PSScriptRoot   # repo root (this script lives in dep
 function Fail($msg) { Write-Host "ERROR: $msg" -ForegroundColor Red; exit 1 }
 function Step($msg) { Write-Host "`n== $msg" -ForegroundColor Cyan }
 
+# --- Settings from deploy/onevitiligo/.env (or the environment) ----------------------------
+$envFile = Join-Path $PSScriptRoot 'onevitiligo\.env'
+function Get-Setting($name) {
+  if (Test-Path $envFile) {
+    $line = Get-Content $envFile | Where-Object { $_ -match "^\s*$name\s*=" } | Select-Object -Last 1
+    if ($line) { $value = ($line -replace "^\s*$name\s*=", '').Trim().Trim('"', "'"); if ($value) { return $value } }
+  }
+  return [Environment]::GetEnvironmentVariable($name)
+}
+if (-not $Repo)    { $Repo    = Get-Setting 'DOCKERHUB_REPO' }
+if (-not $GtmId)   { $GtmId   = Get-Setting 'NEXT_PUBLIC_GTM_ID' }
+if (-not $SiteUrl) { $SiteUrl = Get-Setting 'NEXT_PUBLIC_SITE_URL' }
+
 # --- Checks -------------------------------------------------------------------------------
-if (-not $Repo) { Fail 'Give the Docker Hub repository: -Repo yourname/onevitiligo' }
+if (-not $Repo) { Fail "Set DOCKERHUB_REPO=yourname/onevitiligo in $envFile (copy it from .env.example)" }
 if ($Repo -notmatch '^[a-z0-9]+([._-][a-z0-9]+)*/[a-z0-9]+([._-][a-z0-9]+)*$') {
   Fail "'$Repo' is not a valid Docker Hub repository name (lowercase, like yourname/onevitiligo)."
 }
 if (-not $GtmId -and -not $SkipGtm) {
-  Fail 'Give the Google Tag Manager ID with -GtmId GTM-XXXXXXX (or -SkipGtm to build without analytics).'
+  Fail "Set NEXT_PUBLIC_GTM_ID in $envFile (or use -SkipGtm to build without analytics)."
 }
+if ($SiteUrl -notmatch '^https?://[^/\s]+/?$') { Fail "Set NEXT_PUBLIC_SITE_URL in $envFile, e.g. https://www.example.com" }
 
 docker info --format '{{.ServerVersion}}' *> $null
 if ($LASTEXITCODE -ne 0) { Fail 'Docker is not running. Start Docker Desktop and try again.' }
@@ -65,8 +83,8 @@ try {
   $assistantImage = "${Repo}:assistant-$Tag"
 
   # --- Build ------------------------------------------------------------------------------
-  Step "Building $appImage (branch $branch, commit $commit)"
-  docker build --pull -t $appImage --build-arg "NEXT_PUBLIC_GTM_ID=$GtmId" -f Dockerfile .
+  Step "Building $appImage (branch $branch, commit $commit) for $SiteUrl"
+  docker build --pull -t $appImage --build-arg "NEXT_PUBLIC_GTM_ID=$GtmId" --build-arg "NEXT_PUBLIC_SITE_URL=$SiteUrl" -f Dockerfile .
   if ($LASTEXITCODE -ne 0) { Fail 'App image build failed (see the output above).' }
 
   Step "Building $assistantImage"

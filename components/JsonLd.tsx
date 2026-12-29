@@ -1,5 +1,6 @@
 import React from 'react';
 import { INDEXABLE_LOCALES } from '@/lib/routes';
+import { SITE_URL } from '@/lib/site';
 
 export function JsonLd() {
   const schema = {
@@ -8,13 +9,13 @@ export function JsonLd() {
       {
         // Organization for agents and search engines that look for that type; MedicalOrganization is a more specific kind of it.
         '@type': ['Organization', 'MedicalOrganization'],
-        '@id': 'https://www.onevitiligo.com/#organization',
+        '@id': `${SITE_URL}/#organization`,
         'name': 'OneVitiligo',
-        'url': 'https://www.onevitiligo.com',
+        'url': SITE_URL,
         'logo': {
           '@type': 'ImageObject',
-          '@id': 'https://www.onevitiligo.com/#logo',
-          'url': 'https://www.onevitiligo.com/images/onevitiligo-logo.png',
+          '@id': `${SITE_URL}/#logo`,
+          'url': `${SITE_URL}/images/onevitiligo-logo.png`,
           'caption': 'OneVitiligo Logo',
         },
         'description': 'OneVitiligo is an independent global educational platform providing evidence-based vitiligo information, clinical research updates, and community support.',
@@ -30,11 +31,11 @@ export function JsonLd() {
         'slogan': 'Every skin. Every story. One community.',
         'areaServed': 'Worldwide',
         'medicalSpecialty': ['Dermatology'],
-        'publishingPrinciples': 'https://www.onevitiligo.com/editorial-policy',
+        'publishingPrinciples': `${SITE_URL}/editorial-policy`,
         'contactPoint': {
           '@type': 'ContactPoint',
           'contactType': 'General inquiries',
-          'url': 'https://www.onevitiligo.com/contact',
+          'url': `${SITE_URL}/contact`,
         },
         'knowsAbout': [
           'Vitiligo',
@@ -46,18 +47,18 @@ export function JsonLd() {
       },
       {
         '@type': 'WebSite',
-        '@id': 'https://www.onevitiligo.com/#website',
-        'url': 'https://www.onevitiligo.com',
+        '@id': `${SITE_URL}/#website`,
+        'url': SITE_URL,
         'name': 'OneVitiligo',
         'description': 'Trusted, plain-language vitiligo guidance and clinical support across every journey.',
         'publisher': {
-          '@id': 'https://www.onevitiligo.com/#organization',
+          '@id': `${SITE_URL}/#organization`,
         },
         'inLanguage': INDEXABLE_LOCALES,
       },
       {
         '@type': 'MedicalCondition',
-        '@id': 'https://www.onevitiligo.com/#condition',
+        '@id': `${SITE_URL}/#condition`,
         'name': 'Vitiligo',
         'alternateName': ['Leukoderma', 'Autoimmune Depigmentation'],
         'code': [

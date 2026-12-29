@@ -14,6 +14,7 @@ import {
   ArrowLeft,
 } from 'lucide-react';
 import { AdminHeader } from '@/components/admin/AdminHeader';
+import { SITE_URL } from '@/lib/site';
 
 const PAGES = [
   { id: '/', name: 'Home Page' },
@@ -189,7 +190,7 @@ export default function TranslationPreviewPage() {
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block" />
               </div>
               <div className="flex-1 bg-white px-3 py-0.5 rounded-md border border-gray-200 text-center text-gray-600 truncate font-mono text-[10px]">
-                https://onevitiligo.org{selectedPage}?lang={selectedLanguage}&mode={version}
+                {SITE_URL}{selectedPage}?lang={selectedLanguage}&mode={version}
               </div>
               <span className="text-[10px] font-bold uppercase text-[#1D5FE0] bg-blue-50 px-2 py-0.5 rounded">
                 {selectedLanguage}

@@ -9,7 +9,7 @@ KEEP_DAYS="${BACKUP_KEEP_DAYS:-14}"
 backup_once() {
   stamp=$(date -u +%Y%m%d-%H%M)
   file="/backups/onevitiligo-${stamp}.sql.gz"
-  if mysqldump -h db -u root --single-transaction --quick --routines --triggers --no-tablespaces \
+  if mysqldump -h "$DB_HOST" -P "$DB_PORT" -u root --single-transaction --quick --routines --triggers --no-tablespaces \
        --databases "$DB_NAME" | gzip > "${file}.part"; then
     mv "${file}.part" "$file"
     echo "$(date -u) backup ok: $file ($(du -h "$file" | cut -f1))"

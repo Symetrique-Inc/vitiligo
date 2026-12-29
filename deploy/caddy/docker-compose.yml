@@ -1,16 +1,19 @@
 # Shared front door for every website on this VPS.
 # Caddy owns ports 80/443, gets and renews HTTPS certificates automatically, and forwards
 # each domain to the right app container over the shared "web" network.
-# Start this project once; add a site by adding a block to the Caddyfile and reloading.
+# Domains and ports come from deploy/caddy/.env (git-ignored). See .env.example.
 services:
   caddy:
     image: caddy:2.10-alpine
     container_name: caddy
     restart: unless-stopped
     ports:
-      - "80:80"
-      - "443:443"
-      - "443:443/udp" # HTTP/3
+      - "${HTTP_PORT:?set HTTP_PORT in .env}:80"
+      - "${HTTPS_PORT:?set HTTPS_PORT in .env}:443"
+      - "${HTTPS_PORT}:443/udp" # HTTP/3
+    environment: # used in the Caddyfile; add two lines for each new website
+      ONEVITILIGO_DOMAINS: ${ONEVITILIGO_DOMAINS:?set ONEVITILIGO_DOMAINS in .env}
+      ONEVITILIGO_UPSTREAM: ${ONEVITILIGO_UPSTREAM:?set ONEVITILIGO_UPSTREAM in .env}
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data # certificates: keep this volume

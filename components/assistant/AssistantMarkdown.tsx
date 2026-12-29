@@ -1,5 +1,6 @@
 import Link from '@/components/LocaleLink';
 import React from 'react';
+import { SITE_HOSTS as HOSTS } from '@/lib/site';
 
 /**
  * A small, safe Markdown renderer for assistant answers: paragraphs, headings, bullet and
@@ -7,7 +8,7 @@ import React from 'react';
  * HTML, so model output cannot inject markup. Links are limited to http(s) and site paths.
  */
 
-const SITE_HOSTS = new Set(['www.onevitiligo.com', 'onevitiligo.com']);
+const SITE_HOSTS = new Set(HOSTS);
 
 function renderLink(label: string, href: string, key: string) {
   const className = 'font-medium text-[#1D5FE0] underline underline-offset-2 hover:text-[#0B1F6B]';

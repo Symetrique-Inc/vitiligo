@@ -10,6 +10,7 @@ import { AskAiButton } from "@/components/assistant/AskAiButton";
 import { fontClassNames } from "@/lib/fonts";
 import { URL_LOCALES, isUrlLocale } from "@/lib/i18n";
 import { translateStatic } from "@/lib/i18nServer";
+import { SITE_URL } from "@/lib/site";
 
 // One prebuilt copy of every page per URL language: /treatment-and-care (en) and /hi/treatment-and-care.
 export function generateStaticParams() {
@@ -17,7 +18,7 @@ export function generateStaticParams() {
 }
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.onevitiligo.com'),
+  metadataBase: new URL(SITE_URL),
   verification: {
     google: '4tylO3T9LJE9qyRU2_40PAlq7HmBkO50QjCilomH_qg',
   },
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Vitiligo Information & Support | OneVitiligo",
     description: "Trusted, plain-language vitiligo information, real experiences and practical support for every stage — for you, your child or someone you love.",
-    url: "https://www.onevitiligo.com",
+    url: SITE_URL,
     siteName: "OneVitiligo",
     images: [
       {

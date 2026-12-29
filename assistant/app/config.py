@@ -7,12 +7,19 @@ from pydantic import AliasChoices, Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
+# The knowledge files are written with this address; SITE_URL replaces it.
+DEFAULT_SITE_URL = "https://www.onevitiligo.com"
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     # Shared secret the Next.js proxy sends in the X-Assistant-Key header.
     # If unset, /chat refuses every request (fails closed).
     assistant_shared_secret: SecretStr | None = None
+
+    # Public address of the website, used in links and answers (SITE_URL).
+    site_url: str = DEFAULT_SITE_URL
 
     # Which model provider answers questions.
     llm_provider: Literal["gemini", "anthropic"] = "gemini"

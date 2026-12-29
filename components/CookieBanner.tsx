@@ -4,6 +4,10 @@ import React, { useId, useState } from 'react';
 import Link from '@/components/LocaleLink';
 import { useLanguage } from '@/components/LanguageContext';
 import { saveConsent, useConsentChoice, type ConsentChoice } from '@/lib/consent';
+import { SITE_HOSTS } from '@/lib/site';
+
+// The address without www., for the banner title in every language.
+const siteName = SITE_HOSTS.find((host) => !host.startsWith('www.')) ?? SITE_HOSTS[0];
 
 /**
  * Asks once whether the visitor allows optional (analytics) cookies. Accepting
@@ -35,7 +39,7 @@ export const CookieBanner: React.FC = () => {
       className="fixed z-50 inset-x-3 bottom-3 sm:inset-x-6 sm:bottom-6 mx-auto max-w-[1120px] max-h-[85vh] overflow-y-auto rounded-3xl bg-white border border-[#DDE5F5] shadow-2xl p-5 sm:p-8 animate-fadeIn"
     >
       <h2 id={headingId} className="text-xl sm:text-2xl font-bold text-[#0B1F6B]">
-        {tById('VTH-01094', 'Cookies on onevitiligo.com')}
+        {tById('VTH-01094', 'Cookies on onevitiligo.com').replace('onevitiligo.com', siteName)}
       </h2>
       <p className="mt-3 text-sm sm:text-base text-[#1E2A4A] leading-relaxed">
         {tById('VTH-01095', 'Cookies help us give you the best experience. Necessary cookies are required for the site to work. Optional analytics cookies help us understand which pages are useful so we can improve the site. We never show ads or sell your data.')}{' '}
