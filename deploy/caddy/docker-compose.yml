@@ -4,7 +4,8 @@
 # Domains and ports come from deploy/caddy/.env (git-ignored). See .env.example.
 services:
   caddy:
-    image: caddy:2.10-alpine
+    # 2.11 or newer: on 2.10, forms sent while the app restarts fail even with lb_try_duration.
+    image: caddy:2.11-alpine
     container_name: caddy
     restart: unless-stopped
     ports:

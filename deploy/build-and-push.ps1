@@ -39,6 +39,11 @@ $ErrorActionPreference = 'Continue'
 $root = Split-Path -Parent $PSScriptRoot   # repo root (this script lives in deploy/)
 
 function Fail($msg) { Write-Host "ERROR: $msg" -ForegroundColor Red; exit 1 }
+# --load matters: with some Docker builders the image otherwise stays hidden in the build cache.
+function Assert-Image($image) {
+  docker image inspect $image *> $null
+  if ($LASTEXITCODE -ne 0) { Fail "The build finished, but the image $image was not saved in Docker." }
+}
 function Step($msg) { Write-Host "`n== $msg" -ForegroundColor Cyan }
 
 # --- Settings from deploy/onevitiligo/.env (or the environment) ----------------------------
@@ -84,12 +89,14 @@ try {
 
   # --- Build ------------------------------------------------------------------------------
   Step "Building $appImage (branch $branch, commit $commit) for $SiteUrl"
-  docker build --pull -t $appImage --build-arg "NEXT_PUBLIC_GTM_ID=$GtmId" --build-arg "NEXT_PUBLIC_SITE_URL=$SiteUrl" -f Dockerfile .
+  docker build --pull --load -t $appImage --build-arg "NEXT_PUBLIC_GTM_ID=$GtmId" --build-arg "NEXT_PUBLIC_SITE_URL=$SiteUrl" -f Dockerfile .
   if ($LASTEXITCODE -ne 0) { Fail 'App image build failed (see the output above).' }
+  Assert-Image $appImage
 
   Step "Building $assistantImage"
-  docker build --pull -t $assistantImage assistant
+  docker build --pull --load -t $assistantImage assistant
   if ($LASTEXITCODE -ne 0) { Fail 'Assistant image build failed (see the output above).' }
+  Assert-Image $assistantImage
 
   # Also tag as app-latest / assistant-latest for convenience.
   docker tag $appImage "${Repo}:app-latest"

@@ -4,11 +4,16 @@
 # --- OneVitiligo ---
 {$ONEVITILIGO_DOMAINS} {
 	encode zstd gzip
-	reverse_proxy {$ONEVITILIGO_UPSTREAM}
+	reverse_proxy {$ONEVITILIGO_UPSTREAM} {
+		# During an update the app restarts: hold visitors for up to 60 s instead of showing an error.
+		lb_try_duration 60s
+	}
 }
 
 # --- Next website: copy this block, and add its two settings to .env and docker-compose.yml. ---
 # {$NEWSITE_DOMAINS} {
 # 	encode zstd gzip
-# 	reverse_proxy {$NEWSITE_UPSTREAM}
+# 	reverse_proxy {$NEWSITE_UPSTREAM} {
+# 		lb_try_duration 60s
+# 	}
 # }

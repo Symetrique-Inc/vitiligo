@@ -69,22 +69,29 @@ docker compose up -d --no-build
 docker compose ps        # app, assistant, db, backup should be "running" / "healthy"
 ```
 
-### 4. Copy the database from shared hosting
+### 4. Copy the admin account and form messages from shared hosting
 
-1. hPanel → Websites → onevitiligo.com → Databases → phpMyAdmin → database
-   `u856489652_Vitiligo` → **Export** (Quick, SQL) → save `vitiligo.sql`.
-2. Upload it to the VPS, e.g. `scp vitiligo.sql root@191.216.112.87:/opt/onevitiligo/`.
-3. Import into the new database (it asks for nothing: the password comes from the container):
+Only two tables move: `AdminUser` and `Enquiry`. The app creates the others and fills in all website
+texts itself at the first admin sign-in. (The shared-hosting database has only 50 of the texts; if they
+were imported too, the app would not add the rest.)
+
+1. hPanel → Websites → onevitiligo.com → Databases → phpMyAdmin → `u856489652_Vitiligo` →
+   **Export** → **Custom** → select only `AdminUser` and `Enquiry` → tick **Add DROP TABLE** →
+   save as `onevitiligo-vps-import.sql`. Keep this file private: it holds people's messages.
+2. Upload it: `scp onevitiligo-vps-import.sql root@<VPS address>:/root/`
+3. Import it (the password comes from the container), then delete the file:
 
 ```bash
 cd /opt/onevitiligo/deploy/onevitiligo
-docker compose exec -T db sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -u root "$MYSQL_DATABASE"' < /opt/onevitiligo/vitiligo.sql
-rm /opt/onevitiligo/vitiligo.sql
+docker compose exec -T db sh -c 'MYSQL_PWD="$MYSQL_ROOT_PASSWORD" mysql -u root "$MYSQL_DATABASE"' < /root/onevitiligo-vps-import.sql
+rm /root/onevitiligo-vps-import.sql
 ```
 
-The import brings the existing admin accounts. For a fresh admin instead, leave the
-database empty, set `ADMIN_INITIAL_EMAIL` / `ADMIN_INITIAL_PASSWORD` in `.env`, start the
-app and open `/admin/login`; then delete `ADMIN_INITIAL_PASSWORD` from `.env` and run
+The import **replaces** both tables, so it can be repeated just before going live. Form messages sent to
+the VPS in between are lost.
+
+For a fresh admin instead of an import, set `ADMIN_INITIAL_EMAIL` / `ADMIN_INITIAL_PASSWORD` in `.env`,
+start the app and sign in at `/admin/login`; then delete `ADMIN_INITIAL_PASSWORD` from `.env` and run
 `docker compose up -d`.
 
 ### 5. Test address
@@ -116,8 +123,10 @@ release (`app-<tag>`, `assistant-<tag>`). The VPS never builds anything.
    docker compose pull app assistant && docker compose up -d --no-build
    ```
 
-The database, its data and the HTTPS certificates are not touched; the site is down for a few
-seconds while the app restarts.
+The database, its data and the HTTPS certificates are not touched. While the app restarts, Caddy
+holds new visitors for up to 60 seconds (`lb_try_duration` in the Caddyfile), so pages load slower
+instead of failing. A request already in progress at that moment can still be cut off, so update at a
+quiet time. If the new version never starts, visitors get an error after 60 seconds: roll back.
 
 **Roll back:** set `IMAGE_TAG` back to the previous tag and run the last command again.
 
