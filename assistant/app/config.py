@@ -77,6 +77,12 @@ class Settings(BaseSettings):
     # Web search: maximum searches per model call. 0 turns web search off.
     web_search_max_uses: int = 3
 
+    # ---------------- Daily limit (the ceiling on the bill) ----------------
+    # Most AI answers per day (UTC), all visitors together. Small talk and reused answers are free
+    # and do not count. 0 stops all AI answers.
+    daily_answer_limit: int = 300
+    daily_count_file: str = ".cache/daily.json"
+
     # ---------------- Saving model calls ----------------
     # Greetings, thanks and goodbyes get a fixed reply without calling the model.
     small_talk_replies: bool = True

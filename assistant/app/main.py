@@ -6,8 +6,9 @@ shared secret in the X-Assistant-Key header. Chat text is never logged.
 Each question goes through these steps, cheapest first, and stops at the first that answers:
 1. small talk ("hi", "thanks") -> fixed reply, no model call;
 2. answer cache (first question of a conversation) -> earlier answer, no model call;
-3. error backoff: after a model error, no model calls for a while;
-4. the model (Gemini by default), with the cached instructions + knowledge base.
+3. daily limit on AI answers (DAILY_ANSWER_LIMIT), then no model calls until tomorrow;
+4. error backoff: after a model error, no model calls for a while;
+5. the model (Gemini by default), with the cached instructions + knowledge base.
 """
 
 import hmac
@@ -26,8 +27,9 @@ from . import gemini_agent
 from .answer_cache import AnswerCache, small_talk_reply
 from .config import Settings, get_settings
 from .content import load_pages
+from .daily_limit import DailyLimit
 from .knowledge import knowledge_files, load_knowledge
-from .prompts import BUSY_REPLY
+from .prompts import ERROR_REPLY, LIMIT_REPLY, QUOTA_LATER_REPLY, QUOTA_SOON_REPLY
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
 log = logging.getLogger("assistant")
@@ -41,6 +43,9 @@ class ChatMessage(BaseModel):
 class ChatRequest(BaseModel):
     messages: list[ChatMessage] = Field(min_length=1, max_length=20)
     language: Literal["en", "hi", "mr", "bn", "ta", "te", "kn"] = "en"
+    # Whether the answer may be kept for reuse: only for the website's ready-made questions, never
+    # for something a visitor wrote.
+    remember: bool = False
 
     @field_validator("messages")
     @classmethod
@@ -76,15 +81,16 @@ class Backoff:
 
 
 class State:
-    def __init__(self, gemini_state_file: str | None = None) -> None:
+    def __init__(self, gemini_state_file: str | None = None, daily_count_file: str | None = None) -> None:
         self.gemini: Any = None
         self.anthropic: Any = None
         self.gemini_state = gemini_agent.GeminiState(gemini_state_file)
         self.backoff = Backoff()
         self.answers: AnswerCache | None = None
+        self.daily = DailyLimit(daily_count_file)
 
 
-state = State(get_settings().gemini_state_file)
+state = State(get_settings().gemini_state_file, get_settings().daily_count_file)
 
 
 @asynccontextmanager
@@ -164,6 +170,19 @@ def trim_history(messages: list[dict[str, str]], keep: int) -> list[dict[str, st
     return [*recent, question]
 
 
+def problem(settings: Settings) -> dict[str, Any]:
+    """The error to show after a failed model call. "later" means hours, not seconds: the chat page
+    then shows no "try again" button."""
+    wait = state.gemini_state.quota_wait(settings) if settings.llm_provider == "gemini" else 0
+    if wait > 30 * 60:
+        return {"type": "error", "message": QUOTA_LATER_REPLY, "code": "later"}
+    return {
+        "type": "error",
+        "message": QUOTA_SOON_REPLY if wait else ERROR_REPLY,
+        "retry_after": state.backoff.remaining(),
+    }
+
+
 async def provider_stream(settings: Settings, history: list[dict[str, str]], language: str) -> AsyncIterator[dict[str, Any]]:
     """Model answer events; errors are reported to the backoff and as a friendly message."""
     if settings.llm_provider == "anthropic":
@@ -177,8 +196,6 @@ async def provider_stream(settings: Settings, history: list[dict[str, str]], lan
 
     from google.genai import errors
 
-    from .prompts import ERROR_REPLY
-
     try:
         async for event in gemini_agent.stream_reply(get_gemini(settings), settings, state.gemini_state, history, language):
             if event["type"] == "error":
@@ -187,16 +204,18 @@ async def provider_stream(settings: Settings, history: list[dict[str, str]], lan
     except errors.APIError as exc:
         log.error("Gemini API error %s (%s): %s", exc.code, exc.status, exc.message)
         state.backoff.failed(settings)
-        yield {"type": "error", "message": ERROR_REPLY, "retry_after": state.backoff.remaining()}
+        yield problem(settings)
         yield {"type": "done", "cacheable": False}
     except Exception:  # never leak internals to the browser
         log.exception("assistant failed")
         state.backoff.failed(settings)
-        yield {"type": "error", "message": ERROR_REPLY, "retry_after": state.backoff.remaining()}
+        yield problem(settings)
         yield {"type": "done", "cacheable": False}
 
 
-async def answer(settings: Settings, messages: list[dict[str, str]], language: str) -> AsyncIterator[dict[str, Any]]:
+async def answer(
+    settings: Settings, messages: list[dict[str, str]], language: str, remember: bool = False
+) -> AsyncIterator[dict[str, Any]]:
     question = messages[-1]["content"]
 
     # 1. Small talk.
@@ -212,15 +231,16 @@ async def answer(settings: Settings, messages: list[dict[str, str]], language: s
     standalone = len(messages) == 1
     answers = get_answers(settings) if standalone else None
     embedding: list[float] | None = None
+    over_limit = state.daily.reached(settings.daily_answer_limit)
     if answers is not None:
         entry = answers.find_exact(question, language)
-        if entry is None:
+        if entry is None and not over_limit:  # the embedding is a paid call too
             embedding = await embed(settings, question)
             if embedding is not None:
                 entry, score = answers.find_similar(embedding, language, settings.answer_cache_similarity)
                 if entry:
                     log.info("reused a cached answer (similarity %.3f)", score)
-        else:
+        elif entry:
             log.info("reused a cached answer (same wording)")
         if entry:
             answers.hit(entry)
@@ -228,15 +248,22 @@ async def answer(settings: Settings, messages: list[dict[str, str]], language: s
             yield {"type": "done"}
             return
 
-    # 3. Backoff after recent model errors.
-    wait = state.backoff.remaining()
-    if wait:
-        log.info("model paused after errors; %ss left", wait)
-        yield {"type": "error", "message": BUSY_REPLY.format(seconds=wait), "retry_after": wait}
+    # 3. Daily limit.
+    if over_limit:
+        yield {"type": "error", "message": LIMIT_REPLY, "code": "later"}
         yield {"type": "done"}
         return
 
-    # 4. The model.
+    # 4. Backoff after recent model errors.
+    wait = state.backoff.remaining()
+    if wait:
+        log.info("model paused after errors; %ss left", wait)
+        yield problem(settings)
+        yield {"type": "done"}
+        return
+
+    # 5. The model.
+    state.daily.add(settings.daily_answer_limit)
     parts: list[str] = []
     failed = False
     cacheable = False
@@ -247,14 +274,15 @@ async def answer(settings: Settings, messages: list[dict[str, str]], language: s
                 parts.append(event["text"])
             elif event["type"] == "error":
                 failed = True
-                event = {**event, "retry_after": event.get("retry_after") or state.backoff.remaining()}
+                if event.get("code") != "later":
+                    event = {**event, "retry_after": event.get("retry_after") or state.backoff.remaining()}
             elif event["type"] == "done":
                 cacheable = bool(event.get("cacheable"))
                 break
             yield event
     if not failed:
         state.backoff.succeeded()
-        if answers is not None and cacheable:
+        if remember and answers is not None and cacheable:
             answers.add(question, language, "".join(parts), embedding)
     yield {"type": "done"}
 
@@ -272,6 +300,8 @@ def health(settings: Annotated[Settings, Depends(get_settings)]) -> dict:
         "pages": len(load_pages()),
         "cached_answers": len(state.answers.entries) if state.answers else 0,
         "model_paused_seconds": state.backoff.remaining(),
+        "answers_today": state.daily.today(),
+        "daily_answer_limit": settings.daily_answer_limit,
     }
 
 
@@ -280,7 +310,7 @@ async def chat(body: ChatRequest, settings: Annotated[Settings, Depends(get_sett
     messages = [m.model_dump() for m in body.messages]
 
     async def sse() -> AsyncIterator[str]:
-        async for event in answer(settings, messages, body.language):
+        async for event in answer(settings, messages, body.language, body.remember):
             event = {k: v for k, v in event.items() if k != "cacheable"}  # internal only
             yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
 

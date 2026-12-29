@@ -94,5 +94,10 @@ REFUSAL_REPLY = (
     "I'm sorry, I can't help with that here. For questions about your own skin or treatment, "
     f"please speak to a dermatologist. You can also browse {SITE_HOST}/faqs."
 )
-ERROR_REPLY = "Sorry, the assistant is having trouble right now. Please try again in a moment."
-BUSY_REPLY = "The assistant is taking a short break. Please try again in {seconds} seconds."
+# Shown to visitors. The website translates them: a changed text needs a new entry in
+# data/en_translations.json. Say plainly what is wrong and when to try again.
+_FAQS = " Meanwhile, you can read [our FAQs](/faqs)."
+ERROR_REPLY = "Sorry, we are having a small problem. Please try again in a minute or two."
+QUOTA_SOON_REPLY = "Too many people are asking questions right now. Please try again in a minute or two."
+QUOTA_LATER_REPLY = "Too many people are asking questions right now. Please try again after a few hours." + _FAQS
+LIMIT_REPLY = "We have answered all the questions we can today. Please come back tomorrow." + _FAQS

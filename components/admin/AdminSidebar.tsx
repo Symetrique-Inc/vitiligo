@@ -15,6 +15,7 @@ import {
   ShieldCheck,
   Globe,
   Inbox,
+  MessagesSquare,
 } from 'lucide-react';
 
 export const AdminSidebar: React.FC = () => {
@@ -42,6 +43,11 @@ export const AdminSidebar: React.FC = () => {
       href: '/admin/enquiries',
       icon: Inbox,
       badge: newEnquiries ? `${newEnquiries} new` : undefined,
+    },
+    {
+      label: 'AI Conversations',
+      href: '/admin/conversations',
+      icon: MessagesSquare,
     },
     {
       label: 'Overview Dashboard',

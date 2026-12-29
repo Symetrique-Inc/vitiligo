@@ -11,6 +11,7 @@ import {
   ArrowRight,
   BarChart3,
   Ban,
+  Bot,
   Cookie,
   Database,
   Globe2,
@@ -24,12 +25,13 @@ import {
 } from 'lucide-react';
 
 /** Change this date whenever the policy text changes. */
-const POLICY_UPDATED = { iso: '2026-12-28', shown: '28 December 2026' };
+const POLICY_UPDATED = { iso: '2026-12-29', shown: '29 December 2026' };
 
 type Section = { id: string; title: string; icon: React.ElementType };
 
 const SECTIONS: Section[] = [
   { id: 'what-we-collect', title: 'What information do we collect?', icon: Database },
+  { id: 'assistant', title: 'AI assistant', icon: Bot },
   { id: 'cookies', title: 'Cookies and analytics', icon: Cookie },
   { id: 'why-we-use-it', title: 'Why do we use your information?', icon: BarChart3 },
   { id: 'sharing', title: 'Will we share your information?', icon: Share2 },
@@ -180,6 +182,24 @@ export default function PrivacyPage() {
               </div>
             </section>
 
+            <section id="assistant" className="scroll-mt-28 bg-white rounded-3xl border border-[#DDE5F5] p-6 sm:p-10 shadow-sm">
+              {sectionHeading('assistant')}
+              <div className={`mt-5 space-y-4 ${body}`}>
+                <p>
+                  {t('You can chat with our assistant without an account. We do not ask for your name, phone number or email address.')}
+                </p>
+                <p>
+                  {/* Keep "24 months" the same as ASSISTANT_KEEP_MONTHS. */}
+                  {t(
+                    'When you start a chat, you agree that we keep it, without your name, for up to 24 months to improve our answers and support vitiligo research. A random number in your browser shows us which chats belong together, but not who you are. When you delete a chat, our copy is deleted too.',
+                  )}
+                </p>
+                <p>
+                  {t('Google AI writes the answers and Cloudflare keeps bots out. Please do not type personal details in the chat.')}
+                </p>
+              </div>
+            </section>
+
             <section id="cookies" className="scroll-mt-28 bg-white rounded-3xl border border-[#DDE5F5] p-6 sm:p-10 shadow-sm">
               {sectionHeading('cookies')}
               <div className={`mt-5 space-y-4 ${body}`}>
@@ -264,6 +284,8 @@ export default function PrivacyPage() {
                   {[
                     'Hostinger: website hosting.',
                     'Google (Google Analytics and Google Tag Manager): website analytics, only if you accept additional cookies.',
+                    'Google AI: writes the answers of our AI assistant, only if you use it.',
+                    'Cloudflare: keeps bots out of our AI assistant, only if you use it.',
                   ].map(bullet)}
                 </ul>
                 <p>

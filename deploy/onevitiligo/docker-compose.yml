@@ -40,6 +40,10 @@ services:
       ADMIN_INITIAL_PASSWORD: ${ADMIN_INITIAL_PASSWORD:-}
       ASSISTANT_URL: ${ASSISTANT_URL:?set ASSISTANT_URL in .env}
       ASSISTANT_SHARED_SECRET: ${ASSISTANT_SHARED_SECRET:?set ASSISTANT_SHARED_SECRET in .env}
+      TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:?set TURNSTILE_SITE_KEY in .env}
+      TURNSTILE_SECRET_KEY: ${TURNSTILE_SECRET_KEY:?set TURNSTILE_SECRET_KEY in .env}
+      ASSISTANT_DAILY_PER_VISITOR: ${ASSISTANT_DAILY_PER_VISITOR:-100}
+      ASSISTANT_KEEP_MONTHS: ${ASSISTANT_KEEP_MONTHS:-24}
     depends_on:
       db:
         condition: service_healthy
@@ -61,6 +65,8 @@ services:
       PORT: ${ASSISTANT_PORT:?set ASSISTANT_PORT in .env}
       SITE_URL: ${NEXT_PUBLIC_SITE_URL}
       GEMINI_API_KEY: ${GEMINI_API_KEY:?set GEMINI_API_KEY in .env}
+      DAILY_ANSWER_LIMIT: ${DAILY_ANSWER_LIMIT:?set DAILY_ANSWER_LIMIT in .env}
+      DAILY_COUNT_FILE: /srv/state/daily.json # on a volume, so updates do not reset the count
       ASSISTANT_SHARED_SECRET: ${ASSISTANT_SHARED_SECRET:?set ASSISTANT_SHARED_SECRET in .env}
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:${ASSISTANT_PORT}/health', timeout=4)"]
@@ -68,6 +74,8 @@ services:
       timeout: 6s
       start_period: 30s
       retries: 3
+    volumes:
+      - assistant_state:/srv/state
     mem_limit: 768m
     networks:
       - backend # private; also reaches the AI provider on the internet
@@ -117,6 +125,7 @@ services:
 
 volumes:
   db_data:
+  assistant_state:
 
 networks:
   web:

@@ -125,3 +125,36 @@ model Enquiry {
   @@index([type, createdAt])
   @@index([status, createdAt])
 }
+
+// AI assistant chats. Visitors agree to this before they start. No name, account, IP address or device.
+// Email addresses and phone numbers are removed before saving. Deleted after ASSISTANT_KEEP_MONTHS.
+model AssistantConversation {
+  id        String             @id // random, made in the visitor's browser
+  visitorId String?            // random, the same for all chats from one browser
+  language  String             @default("en")
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+  messages  AssistantMessage[]
+
+  @@index([updatedAt])
+  @@index([visitorId])
+}
+
+model AssistantMessage {
+  id             String                @id
+  conversationId String
+  conversation   AssistantConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role           String                // USER, ASSISTANT
+  content        String                @db.Text
+  createdAt      DateTime              @default(now())
+  feedback       AssistantFeedback?
+
+  @@index([conversationId, createdAt])
+}
+
+model AssistantFeedback {
+  messageId String           @id
+  message   AssistantMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  rating    String           // UP, DOWN
+  createdAt DateTime         @default(now())
+}

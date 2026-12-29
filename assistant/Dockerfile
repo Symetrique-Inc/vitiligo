@@ -18,7 +18,7 @@ COPY app ./app
 COPY knowledge ./knowledge
 
 # Run as a normal user; .cache holds stored answers and Gemini state (reset on each deploy).
-RUN useradd --create-home --uid 1000 assistant && mkdir -p .cache && chown -R assistant .cache
+RUN useradd --create-home --uid 1000 assistant && mkdir -p .cache state && chown -R assistant .cache state
 USER assistant
 
 ENV PATH="/srv/.venv/bin:$PATH"

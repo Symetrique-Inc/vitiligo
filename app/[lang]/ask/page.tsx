@@ -20,17 +20,23 @@ import {
 import { Header } from '@/components/Header';
 import { useLanguage } from '@/components/LanguageContext';
 import { AssistantMarkdown } from '@/components/assistant/AssistantMarkdown';
-import { type ChatMessage, type Conversation, newId, useConversations } from '@/components/assistant/conversations';
+import { AnswerActions } from '@/components/assistant/AnswerActions';
+import { AskNotice } from '@/components/assistant/AskNotice';
+import {
+  type ChatMessage,
+  type Conversation,
+  deleteSavedCopies,
+  newId,
+  useConversations,
+} from '@/components/assistant/conversations';
 import { AssistantError, streamAssistant } from '@/components/assistant/streamAssistant';
+import { useAskSession } from '@/components/assistant/useAskSession';
+import { ASK_SUGGESTIONS } from '@/lib/assistantSuggestions';
 
-const MAX_CHARS = 4000;
+const MAX_CHARS = 1000;
 
-const SUGGESTIONS = [
-  { icon: BookOpen, label: 'What is vitiligo?', question: 'What is vitiligo, and what causes it?' },
-  { icon: Pill, label: 'Treatment options', question: 'What treatment options are available for vitiligo?' },
-  { icon: Baby, label: 'Vitiligo in children', question: 'My child has white patches. What should I know about vitiligo in children?' },
-  { icon: HelpCircle, label: 'Is it contagious?', question: 'Is vitiligo contagious?' },
-];
+const SUGGESTION_ICONS = [BookOpen, Pill, Baby, HelpCircle];
+const SUGGESTIONS = ASK_SUGGESTIONS.map((s, i) => ({ ...s, icon: SUGGESTION_ICONS[i] }));
 
 const QUICK_LINKS = [
   { href: '/faqs', label: 'Browse all FAQs' },
@@ -48,12 +54,15 @@ const FAILURE_WAITS = [15, 30, 60];
 export default function AskPage() {
   const { t, locale } = useLanguage();
   const { conversations, save, remove, clearAll } = useConversations();
+  const { info: session, start: startSession, reopen: reopenNotice } = useAskSession();
+  const ready = Boolean(session?.ready);
 
   const [conversationId, setConversationId] = useState<string | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState('');
   const [streaming, setStreaming] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [deleteFailed, setDeleteFailed] = useState(false);
   const [cooldownUntil, setCooldownUntil] = useState(0);
   // Set from the clock only when a cooldown starts (reading it during render breaks prerendering).
   const [now, setNow] = useState(0);
@@ -112,12 +121,12 @@ export default function AskPage() {
   const ask = useCallback(
     async (rawQuestion: string, baseHistory?: ChatMessage[]) => {
       const question = rawQuestion.trim().slice(0, MAX_CHARS);
-      if (!question || streaming || Date.now() < cooldownUntil) return;
+      if (!question || !ready || streaming || Date.now() < cooldownUntil) return;
 
       const id = conversationId ?? newId();
       const history = baseHistory ?? messages;
       const userMessage: ChatMessage = { id: newId(), role: 'user', content: question };
-      const reply: ChatMessage = { id: newId(), role: 'assistant', content: '' };
+      const reply: ChatMessage = { id: newId(), role: 'assistant', content: '', saved: true };
       const title = (history.find((m) => m.role === 'user')?.content ?? question).slice(0, 80);
 
       setConversationId(id);
@@ -130,6 +139,8 @@ export default function AskPage() {
       abortRef.current = controller;
       let answer = '';
       let failure: string | null = null;
+      let checkAgain: string | undefined;
+      let later = false;
       let waitSeconds = 0;
       // Safety net: if nothing arrives for this long, give up instead of waiting forever.
       // (The server already limits each answer to about 45 seconds.)
@@ -149,6 +160,7 @@ export default function AskPage() {
           history,
           question,
           language: locale,
+          ids: { conversationId: id, questionId: userMessage.id, answerId: reply.id },
           signal: controller.signal,
           onText: (text) => {
             resetWatchdog();
@@ -157,19 +169,22 @@ export default function AskPage() {
           },
         });
       } catch (error) {
-        if (controller.signal.aborted && !timedOut) {
+        if (error instanceof AssistantError && (error.code === 'verify' || error.code === 'renew')) {
+          checkAgain = error.code;
+        } else if (controller.signal.aborted && !timedOut) {
           failure = answer ? null : t('Stopped.');
         } else if (timedOut) {
-          failure = t('The assistant took too long to answer. Please try again.');
+          failure = t('This is taking too long. Please try again after a minute.');
           waitSeconds = FAILURE_WAITS[Math.min(failuresRef.current, FAILURE_WAITS.length - 1)];
           failuresRef.current += 1;
         } else {
           failure =
             error instanceof AssistantError
-              ? error.message
-              : t('Could not reach the assistant. Check your connection and try again.');
+              ? t(error.message)
+              : t('We could not connect. Please check your internet and try again.');
+          later = error instanceof AssistantError && error.code === 'later';
           const fallback = FAILURE_WAITS[Math.min(failuresRef.current, FAILURE_WAITS.length - 1)];
-          waitSeconds = (error instanceof AssistantError && error.retryAfter) || fallback;
+          waitSeconds = later ? 0 : (error instanceof AssistantError && error.retryAfter) || fallback;
           failuresRef.current += 1;
         }
       } finally {
@@ -177,18 +192,45 @@ export default function AskPage() {
         if (abortRef.current === controller) abortRef.current = null;
         setStreaming(false);
       }
+      if (checkAgain) {
+        // The session ended or was used up: show the notice again and keep the question in the box.
+        setMessages(history);
+        if (!history.length) setConversationId(null);
+        setInput(question);
+        reopenNotice(checkAgain === 'renew');
+        return;
+      }
       if (waitSeconds) startCooldown(waitSeconds);
       else if (!failure) failuresRef.current = 0;
 
       const finalReply: ChatMessage = failure
-        ? { ...reply, content: answer ? `${answer}\n\n${failure}` : failure, error: true }
-        : { ...reply, content: answer };
+        ? { ...reply, content: answer ? `${answer}\n\n${failure}` : failure, error: true, saved: false, ...(later && { later }) }
+        : { ...reply, content: answer, saved: Boolean(reply.saved && !controller.signal.aborted) };
       const finalMessages = [...history, userMessage, finalReply];
       setMessages((current) => (current.some((m) => m.id === reply.id) ? finalMessages : current));
       save({ id, title, messages: finalMessages, updatedAt: Date.now() });
     },
-    [conversationId, cooldownUntil, locale, messages, save, startCooldown, streaming, t],
+    [conversationId, cooldownUntil, locale, messages, ready, reopenNotice, save, startCooldown, streaming, t],
   );
+
+  /** Deletes conversations here and, if a copy was kept, on the server. Keeps them if that fails. */
+  const deleteConversations = async (list: Conversation[]) => {
+    setDeleteFailed(false);
+    if (!(await deleteSavedCopies(list))) {
+      setDeleteFailed(true);
+      return;
+    }
+    if (list.length === conversations.length) clearAll();
+    else list.forEach((c) => remove(c.id));
+    if (list.some((c) => c.id === conversationId)) startNewConversation();
+  };
+
+  const onRated = (messageId: string, rating: ChatMessage['rating']) => {
+    const next = messages.map((m) => (m.id === messageId ? { ...m, rating } : m));
+    setMessages(next);
+    const current = conversations.find((c) => c.id === conversationId);
+    if (current) save({ ...current, messages: next });
+  };
 
   const onSubmit = (event: React.FormEvent) => {
     event.preventDefault();
@@ -205,7 +247,17 @@ export default function AskPage() {
   const lastUserQuestion = [...messages].reverse().find((m) => m.role === 'user')?.content;
   const isEmpty = messages.length === 0;
 
-  const composer = (
+  const notice = !session ? (
+    <div className="h-14 w-full animate-pulse rounded-2xl bg-white/70" aria-hidden="true" />
+  ) : session.available ? (
+    <AskNotice siteKey={session.siteKey} onStart={startSession} />
+  ) : (
+    <p role="status" className="rounded-2xl border border-[#FEDDC7] bg-[#FFF6EE] px-4 py-3 text-sm text-[#1E2A4A]">
+      {t('The assistant is not available right now. Please try again after some time.')}
+    </p>
+  );
+
+  const composer = !ready ? notice : (
     <form onSubmit={onSubmit} className="w-full">
       <div className="flex items-end gap-2 rounded-2xl border border-white bg-white p-2 pl-4 focus-within:border-[#1D5FE0] focus-within:ring-1 focus-within:ring-[#1D5FE0]/10 transition">
         <label htmlFor="ask-input" className="sr-only">{t('Ask a question about vitiligo')}</label>
@@ -270,7 +322,7 @@ export default function AskPage() {
         </p>
         {conversations.length === 0 ? (
           <p className="px-1.5 text-xs leading-relaxed text-[#8A94B0]">
-            {t('Your conversations are saved only on this device.')}
+            {t('Your chats appear here. You can delete them at any time, and our copy is deleted too.')}
           </p>
         ) : (
           <ul className="space-y-0.5">
@@ -288,12 +340,9 @@ export default function AskPage() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => {
-                    remove(c.id);
-                    if (c.id === conversationId) startNewConversation();
-                  }}
+                  onClick={() => void deleteConversations([c])}
                   aria-label={t('Delete conversation')}
-                  className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-[#8A94B0] opacity-0 hover:bg-white hover:text-[#E8456B] focus:opacity-100 group-hover:opacity-100 transition"
+                  className="absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-[#5B6785] opacity-0 hover:bg-white hover:text-[#E8456B] focus:opacity-100 group-hover:opacity-100 transition"
                 >
                   <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
@@ -304,14 +353,16 @@ export default function AskPage() {
         {conversations.length > 0 && (
           <button
             type="button"
-            onClick={() => {
-              clearAll();
-              startNewConversation();
-            }}
+            onClick={() => void deleteConversations(conversations)}
             className="mt-3 px-1.5 text-xs font-medium text-[#5B6785] underline underline-offset-2 hover:text-[#E8456B]"
           >
             {t('Clear history')}
           </button>
+        )}
+        {deleteFailed && (
+          <p role="alert" className="mt-3 px-1.5 text-xs font-semibold text-[#B42318]">
+            {t('This could not be deleted. Please try again.')}
+          </p>
         )}
       </div>
 
@@ -417,7 +468,7 @@ export default function AskPage() {
                       key={label}
                       type="button"
                       onClick={() => void ask(t(question))}
-                      disabled={coolingDown}
+                      disabled={!ready || coolingDown}
                       className="flex items-center gap-2 rounded-full border border-[#DDE5F5] bg-white px-4 py-2 text-sm font-medium text-[#0B1F6B] hover:border-[#1D5FE0] hover:text-[#1D5FE0] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                     >
                       <Icon className="h-4 w-4 text-[#1D5FE0]" aria-hidden="true" />
@@ -464,11 +515,21 @@ export default function AskPage() {
                             ))}
                           </span>
                         )}
-                        {m.error && index === messages.length - 1 && lastUserQuestion && !streaming && (
+                        {m.content && !m.error && conversationId && !(streaming && index === messages.length - 1) && (
+                          <AnswerActions
+                            content={m.content}
+                            canRate={Boolean(m.saved)}
+                            conversationId={conversationId}
+                            messageId={m.id}
+                            rating={m.rating}
+                            onRated={(rating) => onRated(m.id, rating)}
+                          />
+                        )}
+                        {m.error && !m.later && index === messages.length - 1 && lastUserQuestion && !streaming && (
                           <button
                             type="button"
                             onClick={() => void ask(lastUserQuestion, messages.slice(0, -2))}
-                            disabled={coolingDown}
+                            disabled={!ready || coolingDown}
                             className="mt-3 rounded-lg bg-white px-3 py-1.5 text-sm font-semibold text-[#0B1F6B] ring-1 ring-[#DDE5F5] hover:ring-[#1D5FE0] disabled:cursor-not-allowed disabled:text-[#8A94B0] disabled:hover:ring-[#DDE5F5]"
                           >
                             {coolingDown ? `${t('Try again in')} ${secondsLeft}s` : t('Try again')}
@@ -486,9 +547,17 @@ export default function AskPage() {
           <div className={`px-4 pb-4 ${isEmpty ? '' : 'pt-2'}`}>
             <div className="mx-auto w-full max-w-3xl">
               {!isEmpty && composer}
-              <p className="mt-2 text-center text-[11px] leading-snug text-[#8A94B0]">
+              <p className="mt-2 text-center text-[11px] leading-snug text-[#5B6785]">
                 {t('OneVitiligo AI gives general information, not medical advice. Always talk to a dermatologist about your own skin.')}
               </p>
+              {ready && (
+                <p className="mt-1 text-center text-[11px] leading-snug text-[#5B6785]">
+                  {t('Chats are kept without your name.')}{' '}
+                  <Link href="/privacy#assistant" className="font-medium text-[#1D5FE0] underline underline-offset-2">
+                    {t('Privacy policy')}
+                  </Link>
+                </p>
+              )}
             </div>
           </div>
         </main>

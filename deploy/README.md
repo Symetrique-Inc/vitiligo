@@ -121,8 +121,9 @@ seconds while the app restarts.
 
 **Roll back:** set `IMAGE_TAG` back to the previous tag and run the last command again.
 
-**Private repository:** if the Docker Hub repository is private, run `docker login` once on
-the VPS too, with a **read-only** access token.
+**Private repository:** `aniketkole/onevitiligo` is private, so run `docker login -u aniketkole`
+once on the VPS and paste a **read-only** access token (Docker Hub > Account settings >
+Personal access tokens). On your PC, log in with a separate **read and write** token.
 
 ## Everyday commands (from `deploy/onevitiligo`)
 
@@ -134,6 +135,17 @@ the VPS too, with a **read-only** access token.
 | Apply a change to `deploy/caddy/.env` or the Caddyfile | in `deploy/caddy`: `docker compose up -d --force-recreate` |
 | Backup now | `docker compose restart backup` (it dumps on start) |
 | List backups | `ls -lh backups/` |
+
+## AI assistant: protection and limits
+
+| Protection | Where to change it |
+|---|---|
+| Human check (Cloudflare Turnstile), again after 12 hours or 40 questions | `TURNSTILE_*` in `.env` |
+| Limit on AI answers per day, all visitors together | `DAILY_ANSWER_LIMIT` in `.env` |
+| Limits per visitor: 1 at a time, 5 s apart, 20 per 10 minutes, 100 per day | `ASSISTANT_DAILY_PER_VISITOR` in `.env` |
+| Chats saved without a name after the visitor agrees (admin > AI Conversations); deleted automatically | `ASSISTANT_KEEP_MONTHS` in `.env` and the privacy policy |
+
+Answers given today: `docker compose exec assistant python -c "import os,urllib.request as u; print(u.urlopen('http://127.0.0.1:'+os.environ['PORT']+'/health').read().decode())"`
 
 ## Restore a backup
 

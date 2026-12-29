@@ -1,16 +1,19 @@
 """Tests that run without calling any model API (a fake Gemini client stands in for it)."""
 
 import asyncio
+import json
 import time
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 from fastapi.testclient import TestClient
 from google.genai import errors, types
 
-from app import main
+from app import main, prompts
 from app.answer_cache import question_key, small_talk_reply
 from app.config import Settings, get_settings
+from app.daily_limit import DailyLimit
 
 SECRET = "test-secret"
 HEADERS = {"X-Assistant-Key": SECRET}
@@ -86,10 +89,10 @@ def client(tmp_path):
     main.app.dependency_overrides.clear()
 
 
-def ask(client, *contents, language="en"):
+def ask(client, *contents, language="en", remember=True):
     roles = ["user", "assistant"]
     messages = [{"role": roles[i % 2], "content": c} for i, c in enumerate(contents)]
-    response = client.post("/chat", json={"messages": messages, "language": language}, headers=HEADERS)
+    response = client.post("/chat", json={"messages": messages, "language": language, "remember": remember}, headers=HEADERS)
     assert response.status_code == 200
     events = [line[6:] for line in response.text.split("\n") if line.startswith("data: ")]
     import json
@@ -172,6 +175,14 @@ def test_repeated_question_reuses_answer(client):
     assert len(client.fake.calls) == 2
 
 
+def test_answer_to_a_visitors_own_words_is_not_kept(client):
+    ask(client, "My name is Asha, is my patch vitiligo?", remember=False)
+    assert main.state.answers.entries == []
+    ask(client, "What is vitiligo?")
+    ask(client, "What is vitiligo?", remember=False)  # an answer that is already kept may be reused
+    assert len(client.fake.calls) == 2
+
+
 def test_similar_question_matches_by_meaning(client):
     client.settings.answer_cache_semantic = True
     client.fake.embeddings = {"Is vitiligo contagious?": [1.0, 0.0, 0.0], "Can I catch vitiligo from someone?": [0.99, 0.05, 0.0]}
@@ -190,7 +201,7 @@ def test_web_search_answers_are_not_reused(client):
 
 
 def test_model_error_pauses_further_model_calls(client):
-    client.fake.error = errors.APIError(429, {"error": {"code": 429, "message": "quota", "status": "RESOURCE_EXHAUSTED"}})
+    client.fake.error = errors.APIError(429, {"error": {"code": 429, "message": "quota, retry in 50s", "status": "RESOURCE_EXHAUSTED"}})
     _, events = ask(client, "Question one?")
     error = next(e for e in events if e["type"] == "error")
     assert error["retry_after"] == 15
@@ -351,3 +362,69 @@ def test_model_out_of_quota_is_skipped(client):
     assert 13.9 * 3600 < off < 14.1 * 3600
     ask(client, "Can children get vitiligo?")
     assert client.fake.calls[-1]["model"] == "gemini-3.6-flash"
+
+
+def test_daily_limit_stops_model_calls_but_not_free_replies(client):
+    client.settings.daily_answer_limit = 2
+    ask(client, "What is vitiligo?")
+    ask(client, "Is vitiligo contagious?")
+    assert len(client.fake.calls) == 2
+
+    text, events = ask(client, "Which creams are used?")
+    assert text == "" and events[0]["type"] == "error" and "tomorrow" in events[0]["message"]
+    assert len(client.fake.calls) == 2
+
+    assert "OneVitiligo" in ask(client, "hello")[0]  # small talk is free
+    assert "not contagious" in ask(client, "What is vitiligo?")[0]  # reused answer is free
+    assert len(client.fake.calls) == 2
+    assert client.get("/health").json()["answers_today"] == 2
+
+
+def test_daily_limit_makes_no_paid_embedding_call(client):
+    client.settings.daily_answer_limit = 0
+    client.settings.answer_cache_semantic = True
+
+    async def fail(**kwargs):
+        raise AssertionError("embedding called over the limit")
+
+    client.fake.aio.models.embed_content = fail
+    assert ask(client, "What is vitiligo?")[1][0]["type"] == "error"
+    assert client.fake.calls == []
+
+
+def test_daily_count_survives_a_restart_and_resets_the_next_day(tmp_path):
+    file = tmp_path / "daily.json"
+    first = DailyLimit(file)
+    first.add(10)
+    first.add(10)
+    again = DailyLimit(file)
+    assert again.today() == 2 and again.reached(2) and not again.reached(3)
+    again.day = "2020-01-01"
+    assert again.today() == 0 and not again.reached(1)
+
+
+def test_error_messages_say_when_to_try_again(client):
+    def message(text, error):
+        main.state.backoff.succeeded()
+        client.fake.errors = [error] * 3
+        return next(e for e in ask(client, text)[1] if e["type"] == "error")
+
+    first = message("one question", api_error(500, "INTERNAL"))
+    assert "minute or two" in first["message"] and first["retry_after"] > 0 and "code" not in first
+
+    client.settings.gemini_web_search = False
+    soon = message("two questions", api_error(429, "RESOURCE_EXHAUSTED", "Quota exceeded. Please retry in 40s"))
+    assert "Too many people" in soon["message"] and "minute or two" in soon["message"]
+
+    main.state.gemini_state.model_off_until.clear()
+    later = message("three questions", api_error(429, "RESOURCE_EXHAUSTED", "Quota exceeded. Please retry in 7h12m"))
+    assert "few hours" in later["message"] and later["code"] == "later" and "retry_after" not in later
+    # While model calls are paused, the message stays the same.
+    paused = next(e for e in ask(client, "four questions")[1] if e["type"] == "error")
+    assert paused["message"] == later["message"]
+
+
+def test_every_error_message_has_a_translation():
+    table = json.loads((Path(__file__).parents[2] / "data" / "en_translations.json").read_text(encoding="utf-8"))
+    for text in (prompts.ERROR_REPLY, prompts.QUOTA_SOON_REPLY, prompts.QUOTA_LATER_REPLY, prompts.LIMIT_REPLY):
+        assert table[text]["hi"]

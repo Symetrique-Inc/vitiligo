@@ -10395,12 +10395,6 @@
   "Stopped.": {
     "hi": "रोक दिया गया।"
   },
-  "The assistant took too long to answer. Please try again.": {
-    "hi": "सहायक को जवाब देने में बहुत समय लगा। कृपया फिर से कोशिश करें।"
-  },
-  "Could not reach the assistant. Check your connection and try again.": {
-    "hi": "सहायक से संपर्क नहीं हो सका। अपना इंटरनेट कनेक्शन जांचें और फिर से कोशिश करें।"
-  },
   "Ask a question about vitiligo": {
     "hi": "विटिलिगो के बारे में सवाल पूछें"
   },
@@ -10421,9 +10415,6 @@
   },
   "History": {
     "hi": "इतिहास"
-  },
-  "Your conversations are saved only on this device.": {
-    "hi": "आपकी बातचीत केवल इसी डिवाइस पर सहेजी जाती है।"
   },
   "Delete conversation": {
     "hi": "बातचीत हटाएं"
@@ -11498,5 +11489,104 @@
     "ta": "அட்டவணை",
     "te": "పట్టిక",
     "kn": "ಕೋಷ್ಟಕ"
+  },
+  "Read our privacy policy": {
+    "hi": "हमारी गोपनीयता नीति पढ़ें"
+  },
+  "Was this helpful?": {
+    "hi": "क्या यह उपयोगी था?"
+  },
+  "Yes, helpful": {
+    "hi": "हाँ, उपयोगी"
+  },
+  "No, not helpful": {
+    "hi": "नहीं, उपयोगी नहीं"
+  },
+  "Thank you for your feedback.": {
+    "hi": "आपकी प्रतिक्रिया के लिए धन्यवाद।"
+  },
+  "Your feedback could not be saved.": {
+    "hi": "आपकी प्रतिक्रिया सहेजी नहीं जा सकी।"
+  },
+  "This could not be deleted. Please try again.": {
+    "hi": "इसे हटाया नहीं जा सका। कृपया फिर कोशिश करें।"
+  },
+  "Welcome! How can we help?": {
+    "hi": "स्वागत है! हम आपकी कैसे मदद करें?"
+  },
+  "Ask anything about vitiligo, big or small. No question is silly.": {
+    "hi": "विटिलिगो के बारे में कुछ भी पूछें, छोटा या बड़ा। कोई सवाल बेकार नहीं होता।"
+  },
+  "No account needed. We don’t ask for your name, phone number or email.": {
+    "hi": "खाता बनाने की ज़रूरत नहीं। हम आपका नाम, फ़ोन नंबर या ईमेल नहीं माँगते।"
+  },
+  "Our AI helps you understand vitiligo. Your doctor is still the best person for advice about your skin.": {
+    "hi": "हमारा AI आपको विटिलिगो समझने में मदद करता है। आपकी त्वचा के बारे में सलाह के लिए आपके डॉक्टर ही सबसे सही हैं।"
+  },
+  "Start chatting": {
+    "hi": "बातचीत शुरू करें"
+  },
+  "One moment…": {
+    "hi": "एक क्षण…"
+  },
+  "We could not start the chat. Please check your internet connection or ad blocker and try again.": {
+    "hi": "बातचीत शुरू नहीं हो सकी। कृपया अपना इंटरनेट कनेक्शन या ऐड ब्लॉकर जाँचें और फिर कोशिश करें।"
+  },
+  "Sorry, we are having a small problem. Please try again in a minute or two.": {
+    "hi": "माफ़ कीजिए, अभी एक छोटी सी समस्या है। कृपया एक-दो मिनट बाद फिर कोशिश करें।"
+  },
+  "Too many people are asking questions right now. Please try again in a minute or two.": {
+    "hi": "अभी बहुत सारे लोग सवाल पूछ रहे हैं। कृपया एक-दो मिनट बाद फिर कोशिश करें।"
+  },
+  "Too many people are asking questions right now. Please try again after a few hours. Meanwhile, you can read [our FAQs](/faqs).": {
+    "hi": "अभी बहुत सारे लोग सवाल पूछ रहे हैं। कृपया कुछ घंटे बाद फिर कोशिश करें। तब तक आप [हमारे सवाल-जवाब](/faqs) पढ़ सकते हैं।"
+  },
+  "We have answered all the questions we can today. Please come back tomorrow. Meanwhile, you can read [our FAQs](/faqs).": {
+    "hi": "आज के लिए हम जितने सवालों के जवाब दे सकते थे, दे चुके हैं। कृपया कल फिर आएँ। तब तक आप [हमारे सवाल-जवाब](/faqs) पढ़ सकते हैं।"
+  },
+  "You have asked many questions in a short time. Please try again after a few minutes.": {
+    "hi": "आपने थोड़े समय में बहुत सारे सवाल पूछे हैं। कृपया कुछ मिनट बाद फिर कोशिश करें।"
+  },
+  "You have reached today’s question limit. Please come back tomorrow. Meanwhile, you can read [our FAQs](/faqs).": {
+    "hi": "आज के लिए आपके सवालों की सीमा पूरी हो गई है। कृपया कल फिर आएँ। तब तक आप [हमारे सवाल-जवाब](/faqs) पढ़ सकते हैं।"
+  },
+  "The assistant is not available right now. Please try again after some time.": {
+    "hi": "सहायक अभी उपलब्ध नहीं है। कृपया कुछ समय बाद फिर कोशिश करें।"
+  },
+  "Please wait a few seconds before your next question.": {
+    "hi": "कृपया अगला सवाल पूछने से पहले कुछ सेकंड रुकें।"
+  },
+  "Please wait for the current answer to finish.": {
+    "hi": "कृपया मौजूदा जवाब पूरा होने तक रुकें।"
+  },
+  "This message could not be sent. Please make it shorter and try again.": {
+    "hi": "यह संदेश भेजा नहीं जा सका। कृपया इसे छोटा करके फिर कोशिश करें।"
+  },
+  "This is taking too long. Please try again after a minute.": {
+    "hi": "इसमें बहुत समय लग रहा है। कृपया एक मिनट बाद फिर कोशिश करें।"
+  },
+  "We could not connect. Please check your internet and try again.": {
+    "hi": "हम कनेक्ट नहीं कर सके। कृपया अपना इंटरनेट जाँचें और फिर कोशिश करें।"
+  },
+  "Too many tries. Please try again after 10 minutes.": {
+    "hi": "बहुत बार कोशिश की गई। कृपया 10 मिनट बाद फिर कोशिश करें।"
+  },
+  "Copy answer": {
+    "hi": "जवाब कॉपी करें"
+  },
+  "Could not copy. Please select the text and copy it.": {
+    "hi": "कॉपी नहीं हो सका। कृपया टेक्स्ट चुनकर कॉपी करें।"
+  },
+  "Please tick the box above to start.": {
+    "hi": "शुरू करने के लिए कृपया ऊपर दिए गए बॉक्स पर टिक करें।"
+  },
+  "I agree that OneVitiligo keeps this chat, without my name, to improve its answers and support vitiligo research.": {
+    "hi": "मैं सहमत हूँ कि OneVitiligo अपने जवाब बेहतर बनाने और विटिलिगो पर शोध में मदद के लिए यह बातचीत, बिना मेरे नाम के, रखे।"
+  },
+  "Your chats appear here. You can delete them at any time, and our copy is deleted too.": {
+    "hi": "आपकी बातचीत यहाँ दिखती है। आप इसे कभी भी हटा सकते हैं, और हमारी प्रति भी हट जाएगी।"
+  },
+  "Chats are kept without your name.": {
+    "hi": "बातचीत आपके नाम के बिना रखी जाती है।"
   }
 }

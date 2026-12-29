@@ -135,6 +135,11 @@ class GeminiState:
         self._save()
         return seconds
 
+    def quota_wait(self, settings: Settings) -> float:
+        """Seconds until a model has quota again; 0 if one has quota now."""
+        models = [settings.gemini_model, *(m.strip() for m in settings.gemini_fallback_models.split(",") if m.strip())]
+        return max(0.0, min(self.model_off_until.get(m, 0) for m in models) - time.time())
+
     def thinking_level(self, settings: Settings, model: str) -> str:
         return self.thinking_override.get(model, settings.gemini_thinking_level)
 

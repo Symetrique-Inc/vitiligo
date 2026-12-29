@@ -3,8 +3,9 @@
 import { useCallback, useMemo, useSyncExternalStore } from 'react';
 
 /**
- * Conversation history, stored only in this browser (localStorage). Nothing is kept on
- * the server: each question sends just the last few messages to /api/assistant.
+ * Conversation history, stored in this browser (localStorage). Each question sends just the last few
+ * messages to /api/assistant, which keeps a copy without the visitor's name. Deleting a conversation
+ * here deletes that copy too.
  */
 
 export type ChatRole = 'user' | 'assistant';
@@ -15,6 +16,11 @@ export interface ChatMessage {
   content: string;
   /** Set on an assistant reply that failed or was stopped; it is not sent back as history. */
   error?: boolean;
+  /** Trying again makes sense only hours later, so no "try again" button is shown. */
+  later?: boolean;
+  /** The server keeps a copy of this answer, so it can be rated. */
+  saved?: boolean;
+  rating?: 'UP' | 'DOWN' | null;
 }
 
 export interface Conversation {
@@ -61,6 +67,22 @@ function parse(raw: string): Conversation[] {
     return Array.isArray(data) ? (data as Conversation[]) : [];
   } catch {
     return [];
+  }
+}
+
+/** Deletes the server's copies. False if that failed, so the visitor can try again. */
+export async function deleteSavedCopies(conversations: Conversation[]): Promise<boolean> {
+  const ids = conversations.filter((c) => c.messages.some((m) => m.saved)).map((c) => c.id);
+  if (!ids.length) return true;
+  try {
+    const res = await fetch('/api/assistant/conversations', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ids }),
+    });
+    return res.ok;
+  } catch {
+    return false;
   }
 }
 

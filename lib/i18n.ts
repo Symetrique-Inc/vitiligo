@@ -19,12 +19,14 @@ export function localeOfPath(pathname: string): UrlLocale {
   return isUrlLocale(first) && first !== DEFAULT_LOCALE ? first : DEFAULT_LOCALE;
 }
 
-/** '/hi/faqs' -> '/faqs', '/hi' -> '/'. Paths without a locale prefix are returned unchanged. */
+/**
+ * '/hi/faqs' -> '/faqs', '/hi' -> '/'. Also '/en/faqs' -> '/faqs': visitors never see /en, but English
+ * pages are built under it, and the server's page must match the one the browser makes.
+ */
 export function stripLocale(pathname: string): string {
-  const locale = localeOfPath(pathname);
-  if (locale === DEFAULT_LOCALE) return pathname || '/';
-  const rest = pathname.slice(locale.length + 1);
-  return rest === '' ? '/' : rest;
+  const first = pathname.split('/')[1] ?? '';
+  if (!isUrlLocale(first)) return pathname || '/';
+  return pathname.slice(first.length + 1) || '/';
 }
 
 /** Paths that are never localized (APIs, admin, files in /public). */
