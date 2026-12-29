@@ -43,7 +43,7 @@ export default function ContactPage() {
                 {t('Contact Us')}
               </h1>
               <p className="text-sm sm:text-base text-[#5B6785] leading-relaxed">
-                {t('Have questions about OneVitiligo, suggestions for new topics, or inquiries for the Symetrique team? We are here to listen.')}
+                {t('Have questions about Vitiligo, suggestions for new topics, or inquiries for the OneVitiligo team? We are here to listen.')}
               </p>
 
               {enquiry.state === 'sent' ? (
@@ -53,7 +53,7 @@ export default function ContactPage() {
                   </div>
                   <h2 className="font-bold text-lg text-[#0B1F6B]">{t('Message Received')}</h2>
                   <p className="text-sm text-[#147053]">
-                    {t('Thank you for reaching out. A member of the Symetrique team will review your note and get back to you.')}
+                    {t('Thank you for reaching out. A member of the OneVitiligo team will review your note and get back to you.')}
                   </p>
                 </div>
               ) : (

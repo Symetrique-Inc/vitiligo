@@ -1,5 +1,5 @@
 import type { Prisma } from '@prisma/client';
-import { ensureChatTables } from '@/lib/assistantChats';
+import { ensureChatTables, isSuggestedQuestion } from '@/lib/assistantChats';
 import { prisma } from '@/lib/prisma';
 
 /** Reading saved assistant chats in the admin area: lists, one conversation, and CSV export. */
@@ -11,6 +11,8 @@ export const isChatRange = (value: unknown): value is ChatRange => typeof value 
 
 const PAGE_SIZE = 25;
 const EXPORT_BATCH = 100;
+/** How many questions of a chat the list shows; opening the chat shows all. */
+const LIST_QUESTIONS = 5;
 
 export interface ChatFilter {
   range: ChatRange;
@@ -35,7 +37,7 @@ export async function listChats(filter: ChatFilter, page: number) {
       orderBy: { updatedAt: 'desc' },
       skip: (page - 1) * PAGE_SIZE,
       take: PAGE_SIZE,
-      include: { messages: { where: { role: 'USER' }, orderBy: { createdAt: 'asc' }, take: 1, select: { content: true } } },
+      include: { messages: { where: { role: 'USER' }, orderBy: { createdAt: 'asc' }, take: LIST_QUESTIONS, select: { content: true } } },
     }),
     prisma.assistantConversation.count({ where }),
     prisma.assistantMessage.count({ where: { role: 'USER', conversation: where } }),
@@ -63,7 +65,8 @@ export async function listChats(filter: ChatFilter, page: number) {
       visitorId: r.visitorId,
       visitorChats: r.visitorId ? (chatsOf.get(r.visitorId) ?? 1) : 1,
       language: r.language,
-      firstQuestion: r.messages[0]?.content ?? '',
+      /** The visitor's exact words, oldest first. */
+      asked: r.messages.map((m) => ({ text: m.content, suggested: isSuggestedQuestion(m.content) })),
       questions: questionsOf.get(r.id) ?? 0,
       up: rated(r.id, 'UP'),
       down: rated(r.id, 'DOWN'),

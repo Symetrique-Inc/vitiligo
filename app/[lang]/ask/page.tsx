@@ -440,8 +440,9 @@ export default function AskPage() {
           </div>
 
           {isEmpty ? (
-            <div className="flex flex-1 flex-col items-center justify-center overflow-y-auto px-4 py-10">
-              <div className="w-full max-w-2xl text-center">
+            <div className="flex flex-1 flex-col items-center overflow-y-auto px-4 py-10">
+              {/* my-auto, not justify-center: that would cut off the top on small screens. */}
+              <div className="my-auto w-full max-w-2xl text-center">
                 <Image
                   src="/images/onevitiligo-icon.png"
                   alt=""
@@ -547,8 +548,8 @@ export default function AskPage() {
           <div className={`px-4 pb-4 ${isEmpty ? '' : 'pt-2'}`}>
             <div className="mx-auto w-full max-w-3xl">
               {!isEmpty && composer}
-              <p className="mt-2 text-center text-[11px] leading-snug text-[#5B6785]">
-                {t('OneVitiligo AI gives general information, not medical advice. Always talk to a dermatologist about your own skin.')}
+              <p className="mt-2 text-center text-[11px] italic leading-snug text-[#5B6785]">
+                {t('OneVitiligo provides general educational information. Always consult a qualified dermatologist about your individual condition and treatment.')}
               </p>
               {ready && (
                 <p className="mt-1 text-center text-[11px] leading-snug text-[#5B6785]">

@@ -13,7 +13,7 @@ const VISITOR_COOKIE = 'onevitiligo_ask_visitor';
 const HOURS = 12;
 const VISITOR_DAYS = 365;
 /** Raise this when the text visitors agree to changes in meaning: everybody is then asked again. */
-const NOTICE_VERSION = 2;
+const NOTICE_VERSION = 3;
 
 export interface AskSession {
   id: string;

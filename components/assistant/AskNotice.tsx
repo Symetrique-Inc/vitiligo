@@ -1,20 +1,32 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import { Heart, ShieldCheck, Stethoscope } from 'lucide-react';
+import { MessagesSquare, ShieldCheck, Stethoscope } from 'lucide-react';
 import Link from '@/components/LocaleLink';
 import { useLanguage } from '@/components/LanguageContext';
 import type { StartResult } from './useAskSession';
 import { humanToken } from './turnstile';
 
 const POINTS = [
-  { icon: Heart, text: 'Ask anything about vitiligo, big or small. No question is silly.' },
-  { icon: ShieldCheck, text: 'No account needed. We don’t ask for your name, phone number or email.' },
-  { icon: Stethoscope, text: 'Our AI helps you understand vitiligo. Your doctor is still the best person for advice about your skin.' },
+  {
+    icon: ShieldCheck,
+    title: 'Your privacy matters.',
+    text: 'You don’t need to create an account or provide your name, phone number or email address to use this AI assistant. Please avoid sharing personal details that could identify you.',
+  },
+  {
+    icon: MessagesSquare,
+    title: 'How we use your conversations.',
+    text: 'Your questions may be processed to generate answers and, where you have given permission, used to improve OneVitiligo’s information and services. We aim to use conversations without directly identifying you. We do not ask you to provide personal identifying information.',
+  },
+  {
+    icon: Stethoscope,
+    title: 'Guidance you can trust.',
+    text: 'Our AI uses OneVitiligo’s educational resources and referenced sources to help you understand vitiligo. It provides general information, not a diagnosis or medical advice. Your dermatologist remains the right person to guide your care.',
+  },
 ];
 
 /**
- * Shown before the first question: a short welcome, the agreement that the chat is kept, and the
+ * Shown before the first question: a welcome, how chats are used, the visitor's agreement, and the
  * human check. If the meaning of the agreement changes, raise NOTICE_VERSION in lib/assistantSession.ts.
  * Keep it friendly and free of technical details; those are in the privacy policy.
  */
@@ -59,11 +71,16 @@ export function AskNotice({
   return (
     <section aria-labelledby="ask-notice" className="w-full rounded-2xl border border-[#DDE5F5] bg-white p-5 text-left shadow-sm sm:p-6">
       <h2 id="ask-notice" className="text-lg font-bold text-[#0B1F6B]">{t('Welcome! How can we help?')}</h2>
-      <ul className="mt-3 space-y-2.5">
-        {POINTS.map(({ icon: Icon, text }) => (
-          <li key={text} className="flex items-start gap-3 text-sm leading-relaxed text-[#1E2A4A]">
+      <p className="mt-2 text-sm leading-relaxed text-[#1E2A4A]">
+        {t('Ask anything about vitiligo, big or small. No question is silly.')}
+      </p>
+      <ul className="mt-4 space-y-3.5">
+        {POINTS.map(({ icon: Icon, title, text }) => (
+          <li key={title} className="flex items-start gap-3 text-sm leading-relaxed text-[#1E2A4A]">
             <Icon className="mt-0.5 h-4 w-4 shrink-0 text-[#1D5FE0]" aria-hidden="true" />
-            <span>{t(text)}</span>
+            <span>
+              <strong className="font-semibold text-[#0B1F6B]">{t(title)}</strong> {t(text)}
+            </span>
           </li>
         ))}
       </ul>
@@ -79,7 +96,7 @@ export function AskNotice({
           className="mt-1 h-4 w-4 shrink-0 accent-[#1D5FE0]"
         />
         <span>
-          {t('I agree that OneVitiligo keeps this chat, without my name, to improve its answers and support vitiligo research.')}
+          {t('I agree to allow my conversation to be used, without direct personal identifiers, to improve OneVitiligo’s services and support vitiligo-related research.')}
         </span>
       </label>
 
@@ -96,7 +113,7 @@ export function AskNotice({
           {busy ? t('One moment…') : t('Start chatting')}
         </button>
         <Link href="/privacy#assistant" className="text-sm font-medium text-[#1D5FE0] underline underline-offset-2">
-          {t('Privacy policy')}
+          {t('Privacy Policy')}
         </Link>
       </div>
     </section>

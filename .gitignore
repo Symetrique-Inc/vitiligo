@@ -51,5 +51,8 @@ __pycache__/
 # local database copy (contains data and local credentials)
 .local-db/
 
+# old SQLite database file (holds an admin record); not used by the site
+prisma/*.db
+
 # VPS database backups (deploy/onevitiligo/backup/backup.sh writes them here)
 deploy/onevitiligo/backups/

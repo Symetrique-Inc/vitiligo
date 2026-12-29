@@ -74,7 +74,7 @@ npm scripts: `dev`, `build`, `start`, `start:hostinger` (custom `server.js`), `l
 │  ├─ rateLimit.ts               In-memory login rate limiting
 │  ├─ seo.ts                     pageMetadata() helper: full title, canonical, Open Graph, Twitter for every page
 │  └─ tokens.ts                  Design tokens object (unused)
-├─ prisma/  schema.prisma (MySQL), seed.js, test-system.js, dev.db (SQLite file, tracked in git, not used by the schema)
+├─ prisma/  schema.prisma (MySQL), seed.js, test-system.js
 ├─ public/  images/ (heroes, cards, logos), llms.txt (AI-crawler summary), symetrique-logo*.png, leftover create-next-app SVGs
 ├─ middleware.ts                 Gate for /admin/* and /api/admin/* (checks only that a token exists)
 ├─ server.js                     Custom Node HTTP server for Hostinger
@@ -234,7 +234,7 @@ Canonical domain: `https://www.onevitiligo.com`. "Layout" means the metadata is 
    - Confirm before deleting: the earlier import search was grep-based.
 8. **Duplication**: two FAQ datasets (`faqData.ts` is active). Myths exist both in `siteContent.tenMyths` and `myths.json`. Nav links are duplicated across Header `NAV_ITEMS`, the Header search list, Footer, `WebMcpTools`, `sitemap.ts` and `llms.txt`.
 9. **Duplicate `id="main-content"`** (root layout and pages), and `<h1>` font sizes differ from page to page.
-10. **`prisma/dev.db`** is a tracked SQLite file that does not match the MySQL datasource. It's misleading.
+10. **`prisma/dev.db`** (old, unused SQLite file) was removed from git; a local copy is ignored.
 11. **Placeholders still live**: the review stamp in `siteContent.ts` (`[Reviewer name…]`), legal pages, source links, and forms (about partner, contact, ask-the-expert) that don't submit anywhere. The `README` says `/find-a-doctor` is a coming-soon directory, but it now redirects to `/resources`.
 12. **Stale generated types**: after deleting or moving a route, `tsc` reports errors from `.next/dev/types/validator.ts` pointing at the old route. These are not source errors; running `next dev` again (or deleting `.next/`) regenerates them.
 13. **Hard-coded links in unused components** (`FiveSectionCards`, `AudienceCards`, `StarterQuiz`, `StatBanner`, `QuickHelpIcons`, `data/topics.json`) still point at old URLs such as `/my-life` or `/global-data`. The redirects cover them, but update the links before reusing any of these components.

@@ -10,7 +10,8 @@ interface ChatRow {
   visitorId: string | null;
   visitorChats: number;
   language: string;
-  firstQuestion: string;
+  /** The first questions, in the visitor's exact words. */
+  asked: { text: string; suggested: boolean }[];
   questions: number;
   up: number;
   down: number;
@@ -122,7 +123,7 @@ export default function AdminConversationsPage() {
 
   return (
     <>
-      <AdminHeader title="AI Conversations" subtitle="What visitors ask the AI assistant. No names are stored." onRefresh={load} showPublish={false} />
+      <AdminHeader title="AI Conversations" subtitle="What visitors ask, in their exact words. “Question button” means they tapped a ready-made question." onRefresh={load} showPublish={false} />
 
       <main className="p-6 sm:p-8 space-y-5 max-w-[1200px] w-full mx-auto">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -197,7 +198,22 @@ export default function AdminConversationsPage() {
                       <MessagesSquare className="w-5 h-5" aria-hidden="true" />
                     </span>
                     <span className="flex-1 min-w-0">
-                      <span className="block text-sm font-semibold text-[#0B1F6B] truncate">{item.firstQuestion}</span>
+                      <span className="block space-y-1">
+                        {item.asked.map((q, i) => (
+                          <span key={i} className="flex items-start gap-2 text-sm font-semibold text-[#0B1F6B]">
+                            {item.questions > 1 && <span className="shrink-0 tabular-nums text-[#5B6785]">{i + 1}.</span>}
+                            <span className="min-w-0 break-words line-clamp-2">{q.text}</span>
+                            {q.suggested && (
+                              <span className="mt-0.5 shrink-0 rounded-full bg-[#EAF2FF] px-2 py-0.5 text-[10px] font-semibold text-[#1D5FE0]">
+                                Question button
+                              </span>
+                            )}
+                          </span>
+                        ))}
+                        {item.questions > item.asked.length && (
+                          <span className="block text-xs text-[#5B6785]">+ {item.questions - item.asked.length} more. Open the chat to see all.</span>
+                        )}
+                      </span>
                       <span className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#5B6785]">
                         <span className="font-semibold text-[#1E2A4A]">{visitorName(item.visitorId)}</span>
                         <span>{count(item.questions, 'question')}</span>

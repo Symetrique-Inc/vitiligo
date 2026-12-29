@@ -1,8 +1,6 @@
 import type { NextRequest } from 'next/server';
-import { isChatId, removeContactDetails, saveExchange } from '@/lib/assistantChats';
+import { isChatId, isSuggestedQuestion, removeContactDetails, saveExchange } from '@/lib/assistantChats';
 import { humanCheck, readAskSession } from '@/lib/assistantSession';
-import { ASK_SUGGESTIONS } from '@/lib/assistantSuggestions';
-import { translateStatic } from '@/lib/i18nServer';
 import { checkRateLimit, getClientIp } from '@/lib/rateLimit';
 
 /**
@@ -86,9 +84,7 @@ function jsonError(status: number, message: string, retryAfter?: number, code?: 
 }
 
 /** One of the question buttons, not something the visitor wrote. */
-const isReadyMade = (messages: ChatMessage[]) =>
-  messages.length === 1 &&
-  ASK_SUGGESTIONS.some(({ question }) => [question, translateStatic(question, 'hi')].includes(messages[0].content));
+const isReadyMade = (messages: ChatMessage[]) => messages.length === 1 && isSuggestedQuestion(messages[0].content);
 
 /** The full answer text from the streamed events, or '' if it failed or did not finish. */
 function completeAnswer(stream: string): string {

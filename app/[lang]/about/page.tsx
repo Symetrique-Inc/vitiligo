@@ -183,7 +183,7 @@ export default function AboutPage() {
                 </h2>
                 <p className="text-sm text-[#5B6785] mt-1">
                   {t(
-                    'We work with pharmaceutical companies, research institutions and health organisations to design patient-centred programmes. If you are interested in partnering with Symetrique, get in touch.',
+                    'We work with pharmaceutical companies, research institutions and health organisations to design patient-centred programmes. If you are interested in partnering with OneVitiligo, get in touch.',
                   )}
                 </p>
               </div>
@@ -195,7 +195,7 @@ export default function AboutPage() {
                     <span>{t('Thank you for reaching out.')}</span>
                   </div>
                   <p className="text-xs">
-                    {t('Our partnership team at Symetrique will review your message and respond promptly.')}
+                    {t('Our partnership team at OneVitiligo will review your message and respond promptly.')}
                   </p>
                 </div>
               ) : (
@@ -270,7 +270,7 @@ export default function AboutPage() {
                     />
                     <label htmlFor="consent-check" className="text-xs text-[#5B6785]">
                       {t(
-                        'I consent to Symetrique securely processing my contact information solely to respond to this partnership enquiry.',
+                        'I consent to OneVitiligo securely processing my contact information solely to respond to this partnership enquiry.',
                       )}
                     </label>
                   </div>

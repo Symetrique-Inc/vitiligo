@@ -1,3 +1,5 @@
+import { ASK_SUGGESTIONS } from '@/lib/assistantSuggestions';
+import { translateStatic } from '@/lib/i18nServer';
 import { prisma } from '@/lib/prisma';
 
 /**
@@ -10,6 +12,10 @@ const keepMonths = () => Math.max(1, Number(process.env.ASSISTANT_KEEP_MONTHS) |
 
 /** Ids are random and made in the visitor's browser; knowing one is what allows rating or deleting it. */
 export const isChatId = (value: unknown): value is string => typeof value === 'string' && /^[\w-]{16,64}$/.test(value);
+
+/** The text of a question button on the chat page, not something the visitor wrote. */
+export const isSuggestedQuestion = (text: string) =>
+  ASK_SUGGESTIONS.some(({ question }) => [question, translateStatic(question, 'hi')].includes(text));
 
 const EMAIL = /[^\s@<>"'(),;:]+@[^\s@<>"'(),;:]+\.[^\s@<>"'(),;:]{2,}/gu;
 // 10 to 15 digits in any script, with the usual separators: +91 98765-43210, ९८७६५४३२१०

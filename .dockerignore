@@ -15,3 +15,6 @@ reel
 presentation
 .claude
 *.pptx
+
+# Old SQLite database file, not used by the site
+prisma/*.db
