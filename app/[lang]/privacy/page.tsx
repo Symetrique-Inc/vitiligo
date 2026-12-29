@@ -194,9 +194,7 @@ export default function PrivacyPage() {
                     'When you start a chat, you agree that we keep it, without your name, for up to 24 months to improve our answers and support vitiligo research. A random number in your browser shows us which chats belong together, but not who you are. When you delete a chat, our copy is deleted too.',
                   )}
                 </p>
-                <p>
-                  {t('Google AI writes the answers and Cloudflare keeps bots out. Please do not type personal details in the chat.')}
-                </p>
+                
               </div>
             </section>
 
