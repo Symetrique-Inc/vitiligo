@@ -14,6 +14,11 @@ interface GuideTableOfContentsProps {
 
 export const GuideTableOfContents: React.FC<GuideTableOfContentsProps> = ({ items }) => {
   const { t } = useLanguage();
+  // "03 · Title": use its own translation, else the translated chapter title after the number.
+  const label = (text: string) => {
+    const own = t(text);
+    return own === text ? text.replace(/^(\d\d · )(.+)$/, (_, number, title) => number + t(title)) : own;
+  };
 
   return (
     <>
@@ -35,7 +40,7 @@ export const GuideTableOfContents: React.FC<GuideTableOfContentsProps> = ({ item
               href={`#${item.id}`}
               className="text-xs font-medium text-[#1E2A4A] hover:text-[#1D5FE0] hover:bg-[#F4F8FF] px-2.5 py-1.5 rounded-lg leading-snug transition-colors no-underline"
             >
-              {t(item.label)}
+              {label(item.label)}
             </a>
           ))}
         </nav>
@@ -56,7 +61,7 @@ export const GuideTableOfContents: React.FC<GuideTableOfContentsProps> = ({ item
               href={`#${item.id}`}
               className="text-xs font-medium text-[#1E2A4A] hover:text-[#1D5FE0] hover:bg-[#F4F8FF] px-2.5 py-2 rounded-lg leading-snug transition-all no-underline"
             >
-              {t(item.label)}
+              {label(item.label)}
             </a>
           ))}
         </nav>

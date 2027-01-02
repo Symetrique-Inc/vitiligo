@@ -11,6 +11,7 @@ export function JsonLd() {
         '@type': ['Organization', 'MedicalOrganization'],
         '@id': `${SITE_URL}/#organization`,
         'name': 'OneVitiligo',
+        'alternateName': 'One Vitiligo',
         'url': SITE_URL,
         'logo': {
           '@type': 'ImageObject',
@@ -50,6 +51,7 @@ export function JsonLd() {
         '@id': `${SITE_URL}/#website`,
         'url': SITE_URL,
         'name': 'OneVitiligo',
+        'alternateName': 'One Vitiligo',
         'description': 'Trusted, plain-language vitiligo guidance and clinical support across every journey.',
         'publisher': {
           '@id': `${SITE_URL}/#organization`,

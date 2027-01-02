@@ -119,6 +119,7 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Vitiligo is NOT contagious. It cannot be caught, passed on by touch, sharing food, swimming, or breathing the same air. It is not an infection, not a curse, not dirty, and not a punishment. It occurs when the immune system mistakenly targets the pigment-producing cells (melanocytes) in isolated skin areas.',
     ],
     relatedLinks: [
+      { label: 'Is leucoderma the same as vitiligo?', href: '/understand-vitiligo#leucoderma' },
       { label: 'Debunking Stigma & Misconceptions', href: '/understand-vitiligo/stigma-and-misconceptions' },
     ],
     keywords: ['safed daag', 'leucoderma', 'phulbehri', 'contagious', 'touch', 'infectious', 'cause'],
@@ -203,6 +204,7 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Medical research is advancing rapidly, with breakthrough targeted topical and systemic JAK inhibitors now clinically approved and novel biologic therapies in advanced clinical trials.',
     ],
     relatedLinks: [
+      { label: 'Can vitiligo be cured?', href: '/understand-vitiligo#cure' },
       { label: 'Treatment & Care Overview', href: '/treatment-and-care' },
       { label: 'Latest Drug Pipelines & Research', href: '/latest-developments' },
     ],
@@ -220,6 +222,7 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Modern dermatological therapies can often successfully stabilize active progression and prevent widespread dissemination.',
     ],
     relatedLinks: [
+      { label: 'What makes vitiligo spread?', href: '/journey-changing#why' },
       { label: 'Segmental vitiligo', href: '/segmental-vitiligo' },
       { label: 'Guide to Active & Changing Vitiligo', href: '/journey-changing' },
       { label: 'Stable Vitiligo Management', href: '/journey-steady' },

@@ -6,9 +6,9 @@ import { PageSchema } from '@/components/PageSchema';
 import { PageDateScope } from '@/components/LastUpdated';
 
 export const generateMetadata = (): Promise<Metadata> => pageMetadata({
-  title: 'Vitiligo Patches Changing: What It Means',
+  title: 'What Causes Vitiligo to Spread? Signs & Care',
   description:
-    'New patches can make the future feel uncertain. This journey explains the choices that matter when your main concern is ongoing skin change.',
+    'Why does vitiligo spread? Learn common triggers, the signs that it is active, which treatments may help slow it and when to contact your dermatologist.',
   path: '/journey-changing',
 });
 

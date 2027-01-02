@@ -71,9 +71,9 @@ export const journeyNoticedData: JourneyPageData = {
   metaDescription:
     'You may want an answer quickly without knowing which information to trust. First understand the patch; a treatment decision comes after that.',
   eyebrow: 'I have noticed a white patch',
-  seoHeading: 'White patches on skin: what to do first',
+  seoHeading: 'White patches or spots on skin: causes and what to do first',
   heroTitle: 'A new patch can bring questions. Start with clarity.',
-  lead: 'You may want an answer quickly without knowing which information to trust. First understand the patch; a treatment decision comes after that.',
+  lead: 'White patches or spots on the skin can have several causes, such as a fungal infection, dry patches in children, a past rash or injury, or vitiligo. Only a dermatologist can tell you for certain. This guide shows how they differ and what to do first.',
   edition: 'EXPANDED PATIENT GUIDE · 3 MIN READ',
   startHref: '#first',
   illustration: {
@@ -82,7 +82,7 @@ export const journeyNoticedData: JourneyPageData = {
     objectPosition: 'right center',
   },
   tocItems: [
-    { id: 'first', label: '01 · What might this patch be?' },
+    { id: 'first', label: '01 · What causes white patches or spots on skin?' },
     { id: 'visit', label: '02 · What happens if vitiligo is suspected?' },
     { id: 'options', label: '03 · What choices follow a confirmed diagnosis?' },
     { id: 'explain', label: '04 · What can I say to other people?' },
@@ -93,20 +93,47 @@ export const journeyNoticedData: JourneyPageData = {
     {
       id: 'first',
       index: '01 / 06',
-      title: 'What might this patch be?',
+      title: 'What causes white patches or spots on skin?',
       paragraphsBefore: [
         'Not every pale patch is vitiligo. A fungal condition or a previous rash or injury can also change skin colour. Examination matters because the causes need different care.',
+      ],
+      table: {
+        headers: ['Possible cause', 'How it often looks', 'Where it is common'],
+        rows: [
+          [
+            'Vitiligo',
+            'Milky-white patches. The skin usually feels normal, not dry or scaly.',
+            'Around the mouth and eyes, fingers and wrists, armpits and groin.',
+          ],
+          [
+            'Fungal infection (pityriasis versicolor)',
+            'Flat, lighter patches that may feel slightly scaly and can itch.',
+            'Chest, upper back, neck, upper arms and tummy.',
+          ],
+          [
+            'Dry patches in children (pityriasis alba)',
+            'Pale, slightly scaly patches, often dry.',
+            'Usually the cheeks and chin.',
+          ],
+          [
+            'After a rash or injury',
+            'Lighter skin left behind when eczema, a cut or a burn has healed.',
+            'Where the skin was affected.',
+          ],
+        ],
+      },
+      paragraphsAfterTable: [
+        'These are common examples, not a full list, and they can look alike. Only a dermatologist can tell them apart for certain. The examination is quick and painless, and often uses a special ultraviolet light called a Wood’s lamp.',
+        'Until you know the cause, do not use steroid creams, or creams that mix a steroid with an antifungal, without a prescription. They can make an infection worse and the diagnosis harder.',
         'Describe what you see: where the patch is, when it appeared, whether it has enlarged and whether the skin feels different. You do not need to name it before arranging a visit.',
       ],
-      example: {
-        title: 'A practical example',
-        text: '“I noticed a lighter area beside my mouth six weeks ago. It seems larger now. I used this product for two weeks.” This gives the clinician a timeline instead of an internet diagnosis.',
-      },
+      actionLinks: [
+        { href: '/understand-vitiligo#symptoms', label: 'Symptoms and early signs of vitiligo →' },
+      ],
       sources: [
-        {
-          href: 'https://www.aad.org/public/diseases/a-z/vitiligo-treatment',
-          label: 'American Academy of Dermatology: treatment',
-        },
+        { href: 'https://www.nhs.uk/conditions/vitiligo/', label: 'NHS: vitiligo' },
+        { href: 'https://www.nhs.uk/conditions/pityriasis-versicolor/', label: 'NHS: pityriasis versicolor' },
+        { href: 'https://dermnetnz.org/topics/pityriasis-alba', label: 'DermNet: pityriasis alba' },
       ],
       nextChapter: {
         id: 'visit',
@@ -216,6 +243,10 @@ export const journeyNoticedData: JourneyPageData = {
       paragraphsBefore: [
         'Bring your timeline, earlier photographs and product names. Write down questions you want answered, including worries you might otherwise leave unsaid.',
       ],
+      example: {
+        title: 'A practical example',
+        text: '“I noticed a lighter area beside my mouth six weeks ago. It seems larger now. I used this product for two weeks.” This gives the clinician a timeline instead of an internet diagnosis.',
+      },
       bullets: [
         'How certain is the diagnosis?',
         'Is there evidence of ongoing change?',
@@ -258,28 +289,62 @@ export const journeyChangingData: JourneyPageData = {
   metaDescription:
     'New patches can make the future feel uncertain. This journey explains the choices that matter when the main concern is ongoing change.',
   eyebrow: 'My patches are changing',
-  seoHeading: 'Vitiligo spreading or changing: what it means',
+  seoHeading: 'What makes vitiligo spread, and what you can do',
   heroTitle: 'Understand the change. Understand the purpose of treatment.',
   lead: 'New patches can make the future feel uncertain. This journey explains the choices that matter when the main concern is ongoing change.',
   edition: 'EXPANDED PATIENT GUIDE · 4 MIN READ',
-  startHref: '#activity',
+  startHref: '#why',
   illustration: {
     src: '/images/journey-changing-hero.png',
     alt: 'Illustration of diverse young adults with vitiligo looking thoughtfully toward choices, with question, magnifying glass, book, and signpost icons.',
     objectPosition: 'center center',
   },
   tocItems: [
-    { id: 'activity', label: '01 · What does active vitiligo mean?' },
-    { id: 'goals', label: '02 · There are two treatment jobs to separate.' },
-    { id: 'options', label: '03 · Which options may be considered now?' },
-    { id: 'practical', label: '04 · What would treatment mean during your week?' },
-    { id: 'review', label: '05 · Know what to monitor and when to return.' },
-    { id: 'support', label: '06 · Uncertainty belongs in the conversation.' },
+    { id: 'why', label: '01 · What makes vitiligo spread?' },
+    { id: 'activity', label: '02 · What does active vitiligo mean?' },
+    { id: 'goals', label: '03 · There are two treatment jobs to separate.' },
+    { id: 'options', label: '04 · Which options may be considered now?' },
+    { id: 'practical', label: '05 · What would treatment mean during your week?' },
+    { id: 'review', label: '06 · Know what to monitor and when to return.' },
+    { id: 'support', label: '07 · Uncertainty belongs in the conversation.' },
   ],
   chapters: [
     {
+      id: 'why',
+      index: '01 / 07',
+      title: 'What makes vitiligo spread?',
+      paragraphsBefore: [
+        'Vitiligo spreads when the immune system attacks more of the cells that give skin its colour. Nobody can predict how fast or how far this will go. For some people it changes slowly or stays the same for years.',
+        'Some things may set off new patches in people who are prone to vitiligo:',
+      ],
+      bullets: [
+        'Skin damage, such as cuts, burns, scratches or repeated rubbing.',
+        'Severe sunburn.',
+        'Stressful events, such as childbirth.',
+        'Contact with certain chemicals.',
+      ],
+      paragraphsAfterBullets: [
+        'Often there is no clear reason, and it is not your fault. There is no proven link with food. Vitiligo also cannot spread to another person.',
+      ],
+      actionLinks: [
+        { href: '/understand-vitiligo#koebner-effect', label: 'Why patches appear where skin was hurt or rubbed →' },
+        { href: '/segmental-vitiligo', label: 'Does segmental vitiligo spread? →' },
+      ],
+      sources: [
+        { href: 'https://www.nhs.uk/conditions/vitiligo/', label: 'NHS: vitiligo' },
+        {
+          href: 'https://www.bad.org.uk/pils/vitiligo',
+          label: 'British Association of Dermatologists: patient information',
+        },
+      ],
+      nextChapter: {
+        id: 'activity',
+        label: 'What does active vitiligo mean?',
+      },
+    },
+    {
       id: 'activity',
-      index: '01 / 06',
+      index: '02 / 07',
       title: 'What does active vitiligo mean?',
       paragraphsBefore: [
         'Activity means new patches or enlargement of existing ones. It is assessed over time, not from the whiteness of one patch alone.',
@@ -302,7 +367,7 @@ export const journeyChangingData: JourneyPageData = {
     },
     {
       id: 'goals',
-      index: '02 / 06',
+      index: '03 / 07',
       title: 'There are two treatment jobs to separate.',
       table: {
         headers: ['Job', 'Purpose', 'What the review considers'],
@@ -336,7 +401,7 @@ export const journeyChangingData: JourneyPageData = {
     },
     {
       id: 'options',
-      index: '03 / 06',
+      index: '04 / 07',
       title: 'Which options may be considered now?',
       table: {
         headers: ['Your situation', 'Options to discuss', 'Before deciding'],
@@ -385,7 +450,7 @@ export const journeyChangingData: JourneyPageData = {
     },
     {
       id: 'practical',
-      index: '04 / 06',
+      index: '05 / 07',
       title: 'What would treatment mean during your week?',
       paragraphsBefore: [
         'For a skin medicine, clarify areas to treat, application instructions, planned duration and side effects to report. Ask whether the same instructions apply to the face and body.',
@@ -404,7 +469,7 @@ export const journeyChangingData: JourneyPageData = {
     },
     {
       id: 'review',
-      index: '05 / 06',
+      index: '06 / 07',
       title: 'Know what to monitor and when to return.',
       paragraphsBefore: [
         'Agree a schedule for photographs or assessments rather than checking repeatedly throughout the day. If photographs are part of the plan, keep them private, dated and comparable.',
@@ -425,7 +490,7 @@ export const journeyChangingData: JourneyPageData = {
     },
     {
       id: 'support',
-      index: '06 / 06',
+      index: '07 / 07',
       title: 'Uncertainty belongs in the conversation.',
       paragraphsBefore: [
         'You can say: “I need to know what matters, because I am checking constantly.” Ask for a written plan with a contact point. Describe effects on sleep, concentration or activities as clearly as changes in the patches.',

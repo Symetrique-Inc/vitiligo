@@ -17,15 +17,19 @@ import { GuideRelatedLinks } from '@/components/guide/GuideRelatedLinks';
 
 const tocItems = [
   { id: 'pigment', label: '01 · What actually changes in the skin?' },
-  { id: 'diagnosis', label: '02 · A lighter patch needs a diagnosis, not a guess.' },
-  { id: 'pattern', label: '03 · Type, activity and extent answer different questions.' },
-  { id: 'linked-conditions', label: '04 · Is vitiligo linked to other health conditions?' },
-  { id: 'koebner-effect', label: '05 · Why do patches appear where skin was hurt or rubbed?' },
-  { id: 'leukotrichia', label: '06 · What does it mean if hair in a patch turns white?' },
-  { id: 'activity-signs', label: '07 · How do doctors know if vitiligo is active?' },
-  { id: 'journey', label: '08 · The journey is not a straight line.' },
-  { id: 'myths', label: '09 · Facts that take some weight off.' },
-  { id: 'goals', label: '10 · Connect the facts to a useful outcome.' },
+  { id: 'symptoms', label: '02 · What are the symptoms and early signs of vitiligo?' },
+  { id: 'diagnosis', label: '03 · A lighter patch needs a diagnosis, not a guess.' },
+  { id: 'pattern', label: '04 · Type, activity and extent answer different questions.' },
+  { id: 'family', label: '05 · Is vitiligo genetic or hereditary?' },
+  { id: 'cure', label: '06 · Can vitiligo be cured?' },
+  { id: 'leucoderma', label: '07 · Is leucoderma the same as vitiligo?' },
+  { id: 'linked-conditions', label: '08 · Is vitiligo linked to other health conditions?' },
+  { id: 'koebner-effect', label: '09 · Why do patches appear where skin was hurt or rubbed?' },
+  { id: 'leukotrichia', label: '10 · What does it mean if hair in a patch turns white?' },
+  { id: 'activity-signs', label: '11 · How do doctors know if vitiligo is active?' },
+  { id: 'journey', label: '12 · The journey is not a straight line.' },
+  { id: 'myths', label: '13 · Facts that take some weight off.' },
+  { id: 'goals', label: '14 · Connect the facts to a useful outcome.' },
 ];
 
 export function UnderstandVitiligoContent() {
@@ -64,11 +68,11 @@ export function UnderstandVitiligoContent() {
             {/* Chapter 01 */}
             <GuideChapter
               id="pigment"
-              index="01 / 10"
+              index="01 / 14"
               title="What actually changes in the skin?"
               nextChapter={{
-                id: 'diagnosis',
-                label: 'A lighter patch needs a diagnosis, not a guess.',
+                id: 'symptoms',
+                label: 'What are the symptoms and early signs of vitiligo?',
               }}
             >
               <p className="my-0">{t('Vitiligo is a condition in which the skin loses its natural colour in certain areas, resulting in white or lighter patches. It happens when the cells responsible for producing skin pigment (melanocytes) stop functioning or are destroyed.')}</p>
@@ -93,8 +97,39 @@ export function UnderstandVitiligoContent() {
 
             {/* Chapter 02 */}
             <GuideChapter
+              id="symptoms"
+              index="02 / 14"
+              title="What are the symptoms and early signs of vitiligo?"
+              nextChapter={{
+                id: 'diagnosis',
+                label: 'A lighter patch needs a diagnosis, not a guess.',
+              }}
+            >
+              <p className="my-0">{t('The main sign of vitiligo is white or lighter patches on the skin. The patches usually do not hurt or feel dry, although some people notice itching, sometimes before a new patch appears.')}</p>
+              <ul className="list-disc pl-5 sm:pl-6 space-y-2.5 my-4 text-[#1E2A4A]">
+                <li className="leading-relaxed">{t('Patches are most common around the mouth and eyes, on the fingers and wrists, and in the armpits and groin.')}</li>
+                <li className="leading-relaxed">{t('They often appear on both sides of the body. In segmental vitiligo they usually stay on one side or in one area.')}</li>
+                <li className="leading-relaxed">{t('Hair growing in a patch, including eyebrows and eyelashes, can turn white or grey.')}</li>
+                <li className="leading-relaxed">{t('New patches can appear where the skin was cut, burned or rubbed.')}</li>
+              </ul>
+              <p className="my-0">{t('An early patch can look like other skin conditions, so have a new one checked by a dermatologist.')}</p>
+              <RelatedLinks
+                items={[
+                  { href: '/journey-noticed', label: 'Other causes of white patches or spots on skin' },
+                ]}
+              />
+              <GuideSources
+                links={[
+                  { href: 'https://www.nhs.uk/conditions/vitiligo/', label: 'NHS: vitiligo' },
+                  { href: 'https://www.bad.org.uk/pils/vitiligo', label: 'British Association of Dermatologists: patient information' },
+                ]}
+              />
+            </GuideChapter>
+
+            {/* Chapter 03 */}
+            <GuideChapter
               id="diagnosis"
-              index="02 / 10"
+              index="03 / 14"
               title="A lighter patch needs a diagnosis, not a guess."
               nextChapter={{
                 id: 'pattern',
@@ -119,14 +154,14 @@ export function UnderstandVitiligoContent() {
               />
             </GuideChapter>
 
-            {/* Chapter 03 */}
+            {/* Chapter 04 */}
             <GuideChapter
               id="pattern"
-              index="03 / 10"
+              index="04 / 14"
               title="Type, activity and extent answer different questions."
               nextChapter={{
-                id: 'linked-conditions',
-                label: 'Is vitiligo linked to other health conditions?',
+                id: 'family',
+                label: 'Is vitiligo genetic or hereditary?',
               }}
             >
               <GuideTable
@@ -163,10 +198,80 @@ export function UnderstandVitiligoContent() {
               />
             </GuideChapter>
 
-            {/* Chapter 04 */}
+            {/* Chapter 05 */}
+            <GuideChapter
+              id="family"
+              index="05 / 14"
+              title="Is vitiligo genetic or hereditary?"
+              nextChapter={{
+                id: 'cure',
+                label: 'Can vitiligo be cured?',
+              }}
+            >
+              <p className="my-0">{t('Vitiligo can run in families, but it is not passed on directly. Having a close relative with vitiligo raises the risk, yet not everyone with a family history develops it. If you have vitiligo, it does not mean your children will have it.')}</p>
+              <p className="my-0">{t('Many genes are involved, mostly ones that control the immune system. Genes alone are usually not enough. Something else, such as a skin injury or severe sunburn, may set it off.')}</p>
+              <GuideSources
+                links={[
+                  { href: 'https://www.aad.org/public/diseases/a-z/vitiligo-causes', label: 'American Academy of Dermatology: causes' },
+                  { href: 'https://www.bad.org.uk/pils/vitiligo', label: 'British Association of Dermatologists: patient information' },
+                ]}
+              />
+              <RelatedLinks
+                items={[
+                  { href: '/journey-for-my-child', label: 'Vitiligo in children: a guide for parents' },
+                ]}
+              />
+            </GuideChapter>
+
+            {/* Chapter 06 */}
+            <GuideChapter
+              id="cure"
+              index="06 / 14"
+              title="Can vitiligo be cured?"
+              nextChapter={{
+                id: 'leucoderma',
+                label: 'Is leucoderma the same as vitiligo?',
+              }}
+            >
+              <p className="my-0">{t('There is no permanent cure for vitiligo yet, but it can be treated. Treatment may help stop new patches and bring back some of the skin’s colour.')}</p>
+              <p className="my-0">{t('Results differ from person to person, and full colour return is not guaranteed. Colour that comes back can fade again, so some people continue with maintenance care.')}</p>
+              <p className="my-0">{t('Be careful with anyone who promises a permanent cure.')}</p>
+              <RelatedLinks
+                items={[
+                  { href: '/treatment-and-care', label: 'Vitiligo treatment options' },
+                  { href: '/journey-steady', label: 'What happens after improvement' },
+                ]}
+              />
+              <GuideSources
+                links={[
+                  { href: 'https://www.bad.org.uk/pils/vitiligo', label: 'British Association of Dermatologists: patient information' },
+                ]}
+              />
+            </GuideChapter>
+
+            {/* Chapter 07 */}
+            <GuideChapter
+              id="leucoderma"
+              index="07 / 14"
+              title="Is leucoderma the same as vitiligo?"
+              nextChapter={{
+                id: 'linked-conditions',
+                label: 'Is vitiligo linked to other health conditions?',
+              }}
+            >
+              <p className="my-0">{t('In India, many people use the word leucoderma (also spelled leukoderma) for vitiligo. It comes from the Greek words for “white” and “skin”.')}</p>
+              <p className="my-0">{t('In medicine, leucoderma has a wider meaning: any white patch where the skin has lost its pigment. Vitiligo is one cause. Burns, other injuries and contact with certain chemicals are others. If a doctor uses this word, ask whether they mean vitiligo.')}</p>
+              <GuideSources
+                links={[
+                  { href: 'https://dermnetnz.org/topics/leukoderma', label: 'DermNet: leukoderma' },
+                ]}
+              />
+            </GuideChapter>
+
+            {/* Chapter 08 */}
             <GuideChapter
               id="linked-conditions"
-              index="04 / 10"
+              index="08 / 14"
               title="Is vitiligo linked to other health conditions?"
               nextChapter={{
                 id: 'koebner-effect',
@@ -177,10 +282,10 @@ export function UnderstandVitiligoContent() {
               <p className="my-0">{t('This is why many dermatologists suggest a thyroid blood test, even if you feel well. Tell your doctor if you notice tiredness, weight changes without reason, or feeling unusually hot or cold. Vitiligo itself does not damage your organs or shorten life.')}</p>
             </GuideChapter>
 
-            {/* Chapter 05 */}
+            {/* Chapter 09 */}
             <GuideChapter
               id="koebner-effect"
-              index="05 / 10"
+              index="09 / 14"
               title="Why do patches appear where skin was hurt or rubbed?"
               nextChapter={{
                 id: 'leukotrichia',
@@ -191,10 +296,10 @@ export function UnderstandVitiligoContent() {
               <p className="my-0">{t('Common places include knees and elbows after falls, and areas under tight waistbands, bra straps, belts, bangles, footwear straps or a bindi. Being gentle with your skin, choosing looser fits and protecting it from injury may help reduce new patches.')}</p>
             </GuideChapter>
 
-            {/* Chapter 06 */}
+            {/* Chapter 10 */}
             <GuideChapter
               id="leukotrichia"
-              index="06 / 10"
+              index="10 / 14"
               title="What does it mean if hair in a patch turns white?"
               nextChapter={{
                 id: 'activity-signs',
@@ -205,10 +310,10 @@ export function UnderstandVitiligoContent() {
               <p className="my-0">{t('It matters because hair roots store the cells that usually bring colour back to the skin. When the hair is white, creams and light treatment tend to work less well in that area. For stable patches like this, a dermatologist may discuss skin grafting.')}</p>
             </GuideChapter>
 
-            {/* Chapter 07 */}
+            {/* Chapter 11 */}
             <GuideChapter
               id="activity-signs"
-              index="07 / 10"
+              index="11 / 14"
               title="How do doctors know if vitiligo is active?"
               nextChapter={{
                 id: 'journey',
@@ -226,10 +331,10 @@ export function UnderstandVitiligoContent() {
               <p className="my-0">{t('Vitiligo is called stable when there are no new or growing patches for at least 12 months. Active vitiligo is often the best time to start treatment, because calming it early can prevent more patches.')}</p>
             </GuideChapter>
 
-            {/* Chapter 08 */}
+            {/* Chapter 12 */}
             <GuideChapter
               id="journey"
-              index="08 / 10"
+              index="12 / 14"
               title="The journey is not a straight line."
               nextChapter={{
                 id: 'myths',
@@ -282,10 +387,10 @@ export function UnderstandVitiligoContent() {
               </ul>
             </GuideChapter>
 
-            {/* Chapter 09 */}
+            {/* Chapter 13 */}
             <GuideChapter
               id="myths"
-              index="09 / 10"
+              index="13 / 14"
               title="Facts that take some weight off."
               nextChapter={{
                 id: 'goals',
@@ -314,10 +419,10 @@ export function UnderstandVitiligoContent() {
               />
             </GuideChapter>
 
-            {/* Chapter 10 */}
+            {/* Chapter 14 */}
             <GuideChapter
               id="goals"
-              index="10 / 10"
+              index="14 / 14"
               title="Connect the facts to a useful outcome."
               nextChapter={{
                 id: 'related',

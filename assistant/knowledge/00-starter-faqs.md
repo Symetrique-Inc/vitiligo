@@ -9,8 +9,8 @@
 - [Vitiligo Treatment: Creams, UVB Light & Surgery](https://www.onevitiligo.com/treatment-and-care): Is vitiligo curable? Compare treatments, including steroid and tacrolimus creams, ruxolitinib, narrowband UVB light therapy and surgery.
 - [New Vitiligo Treatments 2026: Research & News](https://www.onevitiligo.com/latest-developments): Evidence-checked updates on vitiligo clinical trials, emerging treatment research, medicines and country-specific approvals, explained for patients.
 - [Living with Vitiligo: Sun Care, Makeup & Coping](https://www.onevitiligo.com/living-with-vitiligo): Living with vitiligo: practical help with skin and sun care, camouflage makeup, confidence, relationships and emotional wellbeing.
-- [White Patches on Skin: Is It Vitiligo?](https://www.onevitiligo.com/journey-noticed): Noticed white patches on your skin? Not every light patch is vitiligo. Learn other common causes, when to see a dermatologist and what to ask.
-- [Vitiligo Patches Changing: What It Means](https://www.onevitiligo.com/journey-changing): New patches can make the future feel uncertain. This journey explains the choices that matter when your main concern is ongoing skin change.
+- [White Patches or Spots on Skin: Is It Vitiligo?](https://www.onevitiligo.com/journey-noticed): White patches or spots on your skin? Compare common causes, from fungal infection to vitiligo, and learn when to see a dermatologist.
+- [What Causes Vitiligo to Spread? Signs & Care](https://www.onevitiligo.com/journey-changing): Why does vitiligo spread? Learn common triggers, the signs that it is active, which treatments may help slow it and when to contact your dermatologist.
 - [Living with Stable Vitiligo: Management & Care](https://www.onevitiligo.com/journey-steady): A quiet period creates room to consider restoring colour, maintaining stability, or choosing not to pursue pigment treatment.
 - [Long-Term Vitiligo: Outlook & Next Steps](https://www.onevitiligo.com/journey-long-journey): Understanding why earlier plans were limited, what new medical options exist, and what makes a next step worth considering.
 - [Vitiligo in Children: Causes, Treatment & Tips](https://www.onevitiligo.com/journey-for-my-child): Vitiligo in children: what parents should know about diagnosis, safe treatment choices, school life, sun care and emotional support for your child.
@@ -46,7 +46,7 @@ Yes, these are common regional names for the same condition: vitiligo. "Leucoder
 
 Vitiligo is NOT contagious. It cannot be caught, passed on by touch, sharing food, swimming, or breathing the same air. It is not an infection, not a curse, not dirty, and not a punishment. It occurs when the immune system mistakenly targets the pigment-producing cells (melanocytes) in isolated skin areas.
 
-Related: [Debunking Stigma & Misconceptions](https://www.onevitiligo.com/understand-vitiligo/stigma-and-misconceptions)
+Related: [Is leucoderma the same as vitiligo?](https://www.onevitiligo.com/understand-vitiligo#leucoderma), [Debunking Stigma & Misconceptions](https://www.onevitiligo.com/understand-vitiligo/stigma-and-misconceptions)
 
 #### Could my light patch be a fungal infection?
 
@@ -112,7 +112,7 @@ Modern dermatological care focuses on three distinct therapeutic milestones:
 
 Medical research is advancing rapidly, with breakthrough targeted topical and systemic JAK inhibitors now clinically approved and novel biologic therapies in advanced clinical trials.
 
-Related: [Treatment & Care Overview](https://www.onevitiligo.com/treatment-and-care), [Latest Drug Pipelines & Research](https://www.onevitiligo.com/latest-developments)
+Related: [Can vitiligo be cured?](https://www.onevitiligo.com/understand-vitiligo#cure), [Treatment & Care Overview](https://www.onevitiligo.com/treatment-and-care), [Latest Drug Pipelines & Research](https://www.onevitiligo.com/latest-developments)
 
 #### Will vitiligo spread all over my entire body?
 
@@ -124,7 +124,7 @@ Furthermore, about 10% to 15% of individuals have Segmental Vitiligo—a subtype
 
 Modern dermatological therapies can often successfully stabilize active progression and prevent widespread dissemination.
 
-Related: [Guide to Active & Changing Vitiligo](https://www.onevitiligo.com/journey-changing), [Stable Vitiligo Management](https://www.onevitiligo.com/journey-steady)
+Related: [What makes vitiligo spread?](https://www.onevitiligo.com/journey-changing#why), [Segmental vitiligo](https://www.onevitiligo.com/segmental-vitiligo), [Guide to Active & Changing Vitiligo](https://www.onevitiligo.com/journey-changing), [Stable Vitiligo Management](https://www.onevitiligo.com/journey-steady)
 
 #### What do "active" and "stable" vitiligo mean, and why does it matter?
 
@@ -200,7 +200,7 @@ Applying your topical medication correctly maximizes clinical efficacy while red
 
 6. Establish a regular routine—applying your cream at the exact same times every day (such as immediately after morning and evening tooth-brushing).
 
-Related: [Topical Creams & Application Guide](https://www.onevitiligo.com/treatment-and-care)
+Related: [Topical Creams & Application Guide](https://www.onevitiligo.com/vitiligo-creams#apply)
 
 #### How much cream should I use? Does applying more work faster?
 
@@ -214,13 +214,15 @@ Dermatologists use the standardized "Fingertip Unit" (FTU):
 
 Always adhere to any weekly tube limits prescribed by your dermatologist, particularly when using potent topical steroids or topical JAK inhibitors.
 
-Related: [Safety Guidelines for Topical Therapies](https://www.onevitiligo.com/treatment-and-care)
+Related: [Safety Guidelines for Topical Therapies](https://www.onevitiligo.com/vitiligo-creams#side-effects)
 
 #### Why did my doctor prescribe a steroid cream "one week on, one week off"?
 
 Potent and super-potent topical corticosteroids (such as clobetasol propionate or mometasone) are very effective at damping down immune-mediated melanocyte destruction. However, uninterrupted daily application over weeks or months can cause cutaneous side effects, including skin thinning (atrophy), dilated blood vessels (telangiectasia), and stretch marks (striae).
 
 To prevent this, dermatologists frequently use pulsed or cyclical regimens—such as "one week on, one week off", or alternating one week of steroid with one week of non-steroidal tacrolimus. This pulsed strategy maintains strong therapeutic benefit while allowing your skin barrier time to recover.
+
+Related: [Steroid creams: why doctors use breaks](https://www.onevitiligo.com/vitiligo-creams#steroid-breaks)
 
 #### What is phototherapy, and how does it work for vitiligo?
 
@@ -252,6 +254,8 @@ To ensure safety and optimal light transmission, follow these clinic rules:
 
 • Report any lingering redness or stinging from your previous session before stepping into the machine.
 
+Related: [What happens during phototherapy](https://www.onevitiligo.com/treatment-and-care#phototherapy)
+
 #### Can I just sit in natural sunlight instead of getting phototherapy?
 
 No, you should never attempt uncontrolled sunbathing as a substitute for medical phototherapy.
@@ -272,6 +276,8 @@ Dermatologists prescribe OMP specifically when vitiligo is actively spreading or
 
 Medical note: Never adjust your pulse steroid dose or stop abruptly on your own. Immediately report significant weight gain, persistent sleeplessness, elevated blood pressure, severe mood changes, or stomach pain to your doctor.
 
+Related: [Oral treatments for vitiligo](https://www.onevitiligo.com/treatment-and-care#systemic)
+
 #### What is ruxolitinib (Opzelura) cream, and how does it work?
 
 Ruxolitinib 1.5% cream (brand name Opzelura) is the first FDA- and EMA-approved targeted medical therapy specifically indicated for the treatment of non-segmental vitiligo in adults and adolescents aged 12 years and older.
@@ -280,7 +286,7 @@ It belongs to a class of medications called Janus Kinase (JAK) inhibitors. Ruxol
 
 It is applied as a thin layer twice daily to affected patches, limited to a maximum of 10% of total body surface area at one time. Clinical trials show progressive repigmentation emerging between 24 and 52 weeks.
 
-Related: [JAK Inhibitors in Depth](https://www.onevitiligo.com/treatment-and-care), [Latest Drug Approvals](https://www.onevitiligo.com/latest-developments)
+Related: [Ruxolitinib cream: results and what to ask](https://www.onevitiligo.com/vitiligo-creams#ruxolitinib), [Latest Drug Approvals](https://www.onevitiligo.com/latest-developments)
 
 #### How do I remember to use my topical treatment every day?
 
@@ -293,6 +299,8 @@ Consistency over many months is the single most important factor for treatment s
 • Smartphone Alarms: Set two recurring daily alarms labeled with positive reminders.
 
 • Monthly Photo Journal: Take standardized photos on the 1st of every month. Seeing subtle repigmentation freckles provides powerful motivation to keep going.
+
+Related: [How to use your vitiligo cream](https://www.onevitiligo.com/vitiligo-creams#apply)
 
 #### How should I take photos to accurately track my treatment progress?
 
@@ -319,6 +327,8 @@ Yes, this is completely normal and expected. Do not be discouraged or stop your 
 During the first 4 to 8 weeks of therapy, medications are working beneath the visible skin surface to extinguish the microscopic immune inflammation and calm cytotoxic T-cell activity. Only after this autoimmune attack is quenched can dormant melanocyte stem cells begin waking up, dividing, and migrating.
 
 Visible freckles of colour rarely show up before 8 to 12 weeks of continuous daily care. Stopping early forfeits the progress already achieved under the skin.
+
+Related: [Vitiligo treatment timeline](https://www.onevitiligo.com/treatment-and-care#timeline)
 
 #### What does returning skin colour look like at first?
 
@@ -348,6 +358,8 @@ No, this is not a problem at all. In fact, it is a very reassuring sign that you
 
 Newly awakened melanocytes often enter a temporary phase of hyperactive melanin synthesis, especially during phototherapy or tacrolimus treatment. Over subsequent months, as the skin completes natural shedding cycles and maintenance routines take effect, the pigment naturally softens and harmonizes with your baseline complexion.
 
+Related: [Vitiligo treatment timeline](https://www.onevitiligo.com/treatment-and-care#timeline)
+
 #### My cream burns or stings when I apply it. Should I stop?
 
 A mild burning, warm tingling, or transient itch is very common with topical calcineurin inhibitors (tacrolimus and pimecrolimus) during the first 1 to 2 weeks of use. This sensation usually subsides as the cutaneous nerves adapt.
@@ -364,6 +376,8 @@ Practical tips to minimize stinging:
 
 Medical note: Contact your dermatologist if you experience blistering, swelling, persistent oozing, or worsening pain rather than mild stinging.
 
+Related: [Side effects of vitiligo creams](https://www.onevitiligo.com/vitiligo-creams#side-effects)
+
 #### My skin turned pink or red after phototherapy. Is that normal?
 
 A mild, asymptomatic pink flush that appears 4 to 8 hours after your session and completely fades within 24 hours is the ideal clinical goal (called minimal erythema dose). It confirms that the UV dose was sufficient to activate the immune cells without causing tissue injury.
@@ -371,6 +385,8 @@ A mild, asymptomatic pink flush that appears 4 to 8 hours after your session and
 However, if the redness is bright red, tender to the touch, painful, or persists for more than 24 hours, the UV dose was too high.
 
 Medical note: Always report redness to your clinic technician before your next session so they can hold or decrease the millijoule dose. If you develop blisters, severe peeling, or intense burning, contact your dermatologist immediately and skip your next scheduled session.
+
+Related: [Treatment side effects and what to do](https://www.onevitiligo.com/treatment-and-care#side-effects)
 
 #### Phototherapy is tanning my normal skin and making patches look more obvious. What should I do?
 
@@ -386,13 +402,7 @@ No, you have definitely not ruined your progress. Vitiligo management is a marat
 
 Simply resume your prescribed daily routine immediately. Never apply a double dose or slather on excessive layers to "make up" for missed days, as this only increases irritation risks. If frequent forgetting is a challenge, implement the reminder strategies discussed in Question 3.16.
 
-#### Should I put sunscreen directly on my white vitiligo patches?
-
-Yes, absolutely. Depigmented skin patches have no protective melanin pigment, leaving cellular DNA vulnerable to rapid ultraviolet damage and sunburn.
-
-Sunburn on white patches can trigger the Koebner phenomenon, worsening existing lesions and triggering new depigmentation. Use a broad-spectrum sunscreen protecting against both UVA and UVB rays with an SPF of 30 or higher (preferably SPF 50+ on fair or highly exposed patches). Reapply every 2 to 3 hours when outdoors.
-
-Related: [Sun Safety & Protective Care](https://www.onevitiligo.com/living-with-vitiligo)
+Related: [Missed days and leftover creams](https://www.onevitiligo.com/vitiligo-creams#missed)
 
 #### I have spent significant money and see little change. Should I stop?
 
@@ -403,6 +413,8 @@ Before making a final decision, evaluate two benchmarks: First, have you complet
 If your current protocol is financially unsustainable, discuss lower-cost alternatives with your dermatologist, such as generic topical agents, government hospital phototherapy, or home nbUVB panels.
 
 Medical note: Consult with your dermatologist before stopping abruptly. They can help you transition to a sustainable, low-cost maintenance strategy.
+
+Related: [Check eligibility, access and cost](https://www.onevitiligo.com/treatment-and-care#access)
 
 ### Advanced Treatments
 
@@ -434,11 +446,15 @@ Vitiligo is a complex, heterogeneous autoimmune disease. Several clinical variab
 
 None of this is your fault. Recognizing these factors helps your doctor pivot to a tailored protocol that fits your skin profile.
 
+Related: [Vitiligo treatment options compared](https://www.onevitiligo.com/treatment-and-care), [Long-term vitiligo: outlook and next steps](https://www.onevitiligo.com/journey-long-journey)
+
 #### Will combining multiple treatments work better than using one alone?
 
 In the vast majority of clinical studies, yes. Combination therapy is the gold standard in modern vitiligo management.
 
 Combining phototherapy (nbUVB) with a topical agent (such as topical tacrolimus, corticosteroids, or ruxolitinib cream) yields significantly higher rates and faster speeds of repigmentation than monotherapy alone. Phototherapy wakes up the melanocyte stem cells, while the topical cream protects emerging cells from localized immune attack.
+
+Related: [Vitiligo treatment options compared](https://www.onevitiligo.com/treatment-and-care), [Vitiligo creams: types, use and side effects](https://www.onevitiligo.com/vitiligo-creams)
 
 #### Can I take oral systemic JAK inhibitor tablets for vitiligo?
 
@@ -466,7 +482,7 @@ Surgery is especially curative for Segmental Vitiligo, yielding repigmentation r
 
 Medical note: Consult a dermatosurgeon experienced in vitiligo grafting to assess whether your patches meet international stability criteria.
 
-Related: [Surgical Techniques & Eligibility](https://www.onevitiligo.com/treatment-and-care)
+Related: [Segmental vitiligo](https://www.onevitiligo.com/segmental-vitiligo), [Surgical Techniques & Eligibility](https://www.onevitiligo.com/treatment-and-care)
 
 #### The hair inside my white patch has turned white. Does that matter?
 
@@ -475,6 +491,8 @@ Yes, it matters significantly. White hair within a depigmented patch is called l
 It indicates that the autoimmune process has penetrated deep into the hair follicle and destroyed the melanocyte stem cell reservoir at the hair bulb. Because medical therapies (creams and phototherapy) rely on these hair root stem cells to generate new pigment, areas with leukotrichia respond very poorly to medical treatment alone.
 
 For stable patches with leukotrichia, surgical cell transplantation (MKTP) or follicular unit transplantation is frequently required to reintroduce new healthy melanocytes.
+
+Related: [White hair in a vitiligo patch](https://www.onevitiligo.com/understand-vitiligo#leukotrichia), [Segmental vitiligo](https://www.onevitiligo.com/segmental-vitiligo)
 
 #### Should I seek care at a major tertiary hospital or specialized vitiligo centre?
 
@@ -510,6 +528,8 @@ Because depigmentation is permanent and confers lifelong vulnerability to sunbur
 
 Medical note: Depigmentation therapy must only be undertaken under the strict supervision of an experienced dermatologist following comprehensive psychological assessment.
 
+Related: [Vitiligo treatment options compared](https://www.onevitiligo.com/treatment-and-care)
+
 #### How do I know when it is time to stop one treatment and try another?
 
 Dermatologists recommend evaluating therapeutic efficacy using standardized timelines:
@@ -521,6 +541,8 @@ Dermatologists recommend evaluating therapeutic efficacy using standardized time
 • Topical Ruxolitinib: Evaluate at 24 weeks per clinical trial protocols.
 
 If standardized monthly photographs confirm zero improvement after an adequate trial period, your dermatologist will discuss switching molecules, combining modalities, or considering surgical candidacy.
+
+Related: [What happens after a response](https://www.onevitiligo.com/treatment-and-care#maintenance), [Long-term vitiligo: outlook and next steps](https://www.onevitiligo.com/journey-long-journey)
 
 ### Maintenance & Relapse
 
@@ -534,23 +556,23 @@ To safeguard your results, your dermatologist will transition you from intensive
 
 Related: [Maintaining Stable Vitiligo](https://www.onevitiligo.com/journey-steady)
 
-#### What is maintenance treatment, and what does it involve?
+#### What is maintenance treatment, and how long do I need it?
 
 Maintenance treatment involves applying a topical medication at a drastically reduced frequency—typically just twice a week (e.g., Saturday and Sunday nights)—to the areas that successfully regained colour.
 
 Topical tacrolimus 0.1% ointment applied twice weekly is the best-studied maintenance regimen in dermatology. In randomized controlled trials, this proactive protocol reduced the rate of pigment relapse from 40% down to less than 10% over six months. In select body zones, twice-weekly topical steroid pulses are also utilized.
 
-#### How long do I need to continue maintenance treatment?
+Most dermatologists advise continuing for a minimum of 6 to 12 months after achieving full repigmentation. Some individuals with highly volatile vitiligo may benefit from longer maintenance periods. Because applying medication only twice weekly has negligible risk of skin thinning or systemic absorption, it is considered very safe for long-term proactive protection.
 
-Most dermatologists advise continuing twice-weekly maintenance treatment for a minimum of 6 to 12 months after achieving full repigmentation.
-
-Some individuals with highly volatile vitiligo may benefit from longer maintenance periods. Because applying medication only twice weekly has negligible risk of skin thinning or systemic absorption, it is considered very safe for long-term proactive protection.
+Related: [Maintenance after vitiligo treatment](https://www.onevitiligo.com/treatment-and-care#maintenance)
 
 #### Will the returned colour match my natural skin tone perfectly?
 
 In most patients, the returned pigment matches the surrounding skin remarkably well over time. However, during the initial weeks of repigmentation, the new skin may appear slightly darker (hypermelanosis) or slightly lighter.
 
 As your skin undergoes natural cellular turnover and the active stimulation of light or medication ceases, the tone naturally evens out. Minor discrepancies usually become imperceptible at conversational distances.
+
+Related: [Vitiligo treatment timeline](https://www.onevitiligo.com/treatment-and-care#timeline)
 
 #### Is my vitiligo permanently cured once the colour returns? Can it come back?
 
@@ -574,6 +596,8 @@ The most frequent triggers for vitiligo relapse include:
 
 • Facial and neck areas, which re-pigment fastest, can also relapse rapidly if maintenance is neglected.
 
+Related: [Stable vitiligo: care and choices](https://www.onevitiligo.com/journey-steady)
+
 #### Can I stop phototherapy without losing my repigmentation?
 
 Yes, phototherapy is not meant to continue indefinitely. Once target repigmentation is reached, clinics slowly taper sessions over several weeks (from 3 times weekly to 2, then 1, then stopping).
@@ -582,11 +606,15 @@ Because ongoing maintenance with UV light carries cumulative radiation considera
 
 Medical note: Always agree your tapering and maintenance plan with your dermatologist and phototherapy clinic before stopping.
 
+Related: [Maintenance after vitiligo treatment](https://www.onevitiligo.com/treatment-and-care#maintenance)
+
 #### Do I still need sunscreen once my skin colour has returned?
 
 Yes! Newly repigmented skin remains delicate and vulnerable for several months. Preventing acute sunburn protects the newly established melanocytes and dramatically reduces the risk of inflammation-induced relapse.
 
 Continue using a broad-spectrum SPF 30 to SPF 50 sunscreen on exposed areas daily.
+
+Related: [Sun care with vitiligo](https://www.onevitiligo.com/living-with-vitiligo)
 
 #### Can I get a tattoo or undergo laser hair removal if my vitiligo is stable?
 
@@ -595,6 +623,8 @@ Dermatologists advise extreme caution regarding cosmetic tattoos, microblading, 
 If you are considering any elective cosmetic procedure, discuss the risks thoroughly with your dermatologist first.
 
 Medical note: Talk to your dermatologist before any tattoo, piercing, microblading, or cosmetic laser procedure.
+
+Related: [Why patches appear where skin was hurt](https://www.onevitiligo.com/understand-vitiligo#koebner-effect)
 
 #### What early warning signs indicate I should restart treatment immediately?
 
@@ -612,6 +642,8 @@ Contact your dermatologist promptly if you observe any of the following signs of
 
 Medical note: Early intervention during the first weeks of disease reactivation can halt the flare rapidly before deep melanocyte loss occurs.
 
+Related: [Signs that vitiligo is active](https://www.onevitiligo.com/understand-vitiligo#activity-signs), [When patches are changing](https://www.onevitiligo.com/journey-changing)
+
 ### When Vitiligo Returns
 
 #### My white patches are returning. What did I do wrong?
@@ -619,6 +651,8 @@ Medical note: Early intervention during the first weeks of disease reactivation 
 You did nothing wrong. Please do not blame yourself. Vitiligo is an intrinsic, fluctuating autoimmune disorder with natural cycles of activity and remission. Relapse occurs frequently even in patients who followed every medical instruction meticulously.
 
 The crucial response is to act without delay. Reactivated vitiligo often responds very favorably to medical re-treatment, and catching it early yields rapid control.
+
+Related: [When patches are changing](https://www.onevitiligo.com/journey-changing)
 
 #### New patches have appeared in brand-new places. What should I do?
 
@@ -638,9 +672,13 @@ Dermatologists have targeted oral therapies—most notably short-course Oral Min
 
 Medical note: Contact your dermatologist’s clinic and request an urgent appointment within days rather than weeks.
 
+Related: [When patches are changing](https://www.onevitiligo.com/journey-changing)
+
 #### Will the same treatment that worked before work again for a relapse?
 
 In most cases, yes! Clinical experience shows that skin which previously demonstrated biological capacity to repigment typically retains that capability. Your dermatologist will likely restart your previously successful protocol, and may add a synergistic modality (such as combining phototherapy with a topical cream) to accelerate stabilization.
+
+Related: [What happens after a response](https://www.onevitiligo.com/treatment-and-care#maintenance)
 
 #### I see tiny white dots that look like confetti. What does that mean?
 
@@ -650,6 +688,8 @@ In dermatological research, confetti-like lesions are a well-recognized biomarke
 
 Medical note: Photograph these clusters immediately and show them to your dermatologist for prompt disease-stabilizing therapy.
 
+Related: [Signs that vitiligo is active](https://www.onevitiligo.com/understand-vitiligo#activity-signs)
+
 #### The edges of my patches look blurry instead of sharp. What does that mean?
 
 Stable vitiligo patches typically have sharp, crisp, well-demarcated chalk-white borders. When the edges of a patch appear hazy, poorly defined, or have an intermediate light-brown or reddish zone (trichrome vitiligo), it signifies active immune expansion at the boundary.
@@ -657,6 +697,8 @@ Stable vitiligo patches typically have sharp, crisp, well-demarcated chalk-white
 Informing your dermatologist about blurry borders allows them to escalate your anti-inflammatory regimen.
 
 Medical note: Mention blurry or hazy patch edges to your dermatologist promptly, as it can change your treatment plan.
+
+Related: [Signs that vitiligo is active](https://www.onevitiligo.com/understand-vitiligo#activity-signs)
 
 #### My new patches appeared after severe emotional stress, illness, or surgery. Are they connected?
 
@@ -672,11 +714,15 @@ Stopping maintenance therapy likely increased the vulnerability of your skin, as
 
 Treat this flare as a clear clinical indicator to partner with your doctor on a longer, more structured maintenance strategy.
 
+Related: [Maintenance after vitiligo treatment](https://www.onevitiligo.com/treatment-and-care#maintenance)
+
 #### Should I restart my old leftover creams or tablets before seeing the doctor?
 
 It is safest to contact your dermatologist’s clinic before restarting medication—particularly oral steroid tablets, leftover antibiotics, or potent topical steroid tubes. Prescription creams have expiration dates, and what was appropriate for an old stable patch may not be the optimal formulation for a new active flare.
 
 Medical note: Call or send a message to your dermatologist’s office describing the flare and ask whether you should resume your previous topical cream while awaiting your consultation.
+
+Related: [Missed days and leftover creams](https://www.onevitiligo.com/vitiligo-creams#missed)
 
 #### I feel completely hopeless and exhausted. This keeps happening.
 
@@ -710,7 +756,9 @@ Enjoy your meals with complete peace of mind as part of a healthy, balanced diet
 
 Related: [Cultural Myths & Evidence-Based Facts](https://www.onevitiligo.com/understand-vitiligo/stigma-and-misconceptions)
 
-#### Which sunscreen should I choose for daily vitiligo protection?
+#### Which sunscreen should I use, and should I put it directly on my white patches?
+
+Yes, put sunscreen directly on your white patches. Depigmented skin has no protective melanin pigment, so it burns quickly, and sunburn can trigger the Koebner phenomenon (new patches where skin is injured).
 
 When selecting a sunscreen for daily protection, look for these key specifications:
 
@@ -754,6 +802,8 @@ If you choose to dye your hair:
 
 • Ensure the dye does not contact the scalp or facial skin for extended periods.
 
+Related: [Everyday life with vitiligo](https://www.onevitiligo.com/living-with-vitiligo)
+
 #### Can I wear tight clothes, watches, bangles, belts, or a traditional bindi?
 
 Yes, you can, but pay attention to friction points. Continuous, heavy rubbing, tight elastic pressure, or adhesive irritation can trigger localized Koebnerization, prompting new white patches to form directly along the contact line.
@@ -766,13 +816,15 @@ Practical adjustments:
 
 • If patches appear where you place your bindi, switch to natural kumkum powder or test alternative gentle adhesives.
 
-#### Will vitiligo affect my marriage prospects or fertility?
+Related: [Why patches appear where skin was hurt](https://www.onevitiligo.com/understand-vitiligo#koebner-effect), [Everyday life with vitiligo](https://www.onevitiligo.com/living-with-vitiligo)
 
-Vitiligo has ZERO biological impact on fertility, sexual health, normal conception, or the ability to raise healthy children. People with vitiligo have joyful, thriving marriages, partnerships, and families across the globe.
+#### Will vitiligo affect my marriage prospects or relationships?
+
+It does not have to. People with vitiligo have joyful, thriving marriages, partnerships, and families across the globe. Vitiligo does not affect fertility or the ability to raise healthy children.
 
 Unfortunately, cultural misconceptions and stigma still exist in some communities. Having open, honest, and medically grounded conversations early in a relationship—backed by clinical facts from reputable sources like OneVitiligo—helps dispel family anxieties and fosters authentic partnerships.
 
-Related: [Family & Partner Guidance](https://www.onevitiligo.com/journey-for-loved-ones)
+Related: [Family & Partner Guidance](https://www.onevitiligo.com/journey-for-loved-ones), [Pregnancy and fertility with vitiligo](https://www.onevitiligo.com/faqs#faq-9-11)
 
 #### People stare in public and make intrusive comments. How can I cope?
 
@@ -796,6 +848,8 @@ Vitiligo impacts far more than just the skin barrier—it influences mental and 
 
 Medical note: If you ever feel in crisis, helpless, or have thoughts of self-harm, please reach out for immediate support. In India, call Tele-MANAS on 14416 (toll-free, 24/7), or go to your nearest medical emergency room.
 
+Related: [Coping and emotional support](https://www.onevitiligo.com/living-with-vitiligo), [Support groups and resources](https://www.onevitiligo.com/resources)
+
 #### Are herbal oils like babchi (bakuchi / Psoralea corylifolia) safe to use?
 
 Babchi contains potent natural chemical compounds called psoralens. While psoralens were historically used in early phototherapy, raw unstandardized herbal preparations are notoriously dangerous.
@@ -803,6 +857,8 @@ Babchi contains potent natural chemical compounds called psoralens. While psoral
 When applied to the skin and exposed to sunlight, unregulated babchi oil frequently triggers severe chemical phototoxic burns, blistering, permanent scarring, and paradoxical expansion of vitiligo patches.
 
 Medical note: Do not use raw babchi oil or unregulated herbal remedies without explicit medical supervision from a licensed dermatologist. If you experience burning or blistering, stop use immediately and consult a doctor.
+
+Related: [Vitiligo myths and facts](https://www.onevitiligo.com/understand-vitiligo/stigma-and-misconceptions)
 
 ### Parents & Pregnancy
 
@@ -824,6 +880,8 @@ Yes, in many cases. Narrowband UVB phototherapy is safely administered to childr
 
 Clinic staff work closely with parents, and in many facilities, a parent can remain directly outside or beside the open cabin door during the brief seconds of illumination.
 
+Related: [Vitiligo treatment choices for children](https://www.onevitiligo.com/journey-for-my-child#options)
+
 #### Should I treat my child’s vitiligo now or wait until they are older?
 
 Clinical evidence indicates that early treatment produces higher rates of repigmentation. However, the decision must balance clinical factors with your child’s emotional wellbeing, patch locations, and personal comfort.
@@ -840,6 +898,8 @@ Use simple, reassuring, and positive language:
 
 Encourage them to ask questions and answer honestly without anxiety. Reading illustrated picture books celebrating skin diversity helps children feel confident, cherished, and complete just as they are.
 
+Related: [Explaining vitiligo to a child](https://www.onevitiligo.com/journey-for-my-child#explain)
+
 #### My child is being teased or asked questions at school. What can I do?
 
 Proactive school communication is key:
@@ -852,11 +912,15 @@ Proactive school communication is key:
 
 • Monitor Emotional Health: Watch for changes in sleep, school avoidance, or withdrawal, and involve a child counselor if needed.
 
+Related: [A practical plan for school](https://www.onevitiligo.com/journey-for-my-child#school)
+
 #### Can I get pregnant if I have vitiligo? Does it affect fertility?
 
 Yes, absolutely. Vitiligo does not impact female or male fertility, sexual health, normal conception, or your ability to carry a healthy baby to full term.
 
 If you are planning to conceive, schedule a consultation with your dermatologist beforehand so that any ongoing medications can be safely adjusted before pregnancy.
+
+Related: [Everyday life with vitiligo](https://www.onevitiligo.com/living-with-vitiligo)
 
 #### Which vitiligo treatments are considered safe during pregnancy?
 
@@ -866,11 +930,15 @@ Conversely, systemic JAK inhibitor tablets, oral mini-pulse steroids, and certai
 
 Medical note: Never start, discontinue, or alter any vitiligo medication during pregnancy without direct guidance from your obstetrician and dermatologist.
 
+Related: [Vitiligo treatment options compared](https://www.onevitiligo.com/treatment-and-care), [Vitiligo creams: types, use and side effects](https://www.onevitiligo.com/vitiligo-creams)
+
 #### I just discovered I am pregnant. Should I stop using my vitiligo cream?
 
 Contact your dermatologist and obstetrician as soon as possible to safely review all current topical and oral medications. If you are taking oral JAK tablets or oral steroids, call your doctor before taking your next scheduled dose.
 
 Medical note: Do not wait for your next routine monthly follow-up—call your dermatologist’s clinic this week.
+
+Related: [Vitiligo creams: types, use and side effects](https://www.onevitiligo.com/vitiligo-creams)
 
 #### Do I need extra folic acid supplements if I receive phototherapy during pregnancy?
 
@@ -878,9 +946,13 @@ Yes. Clinical studies demonstrate that ultraviolet light exposure can accelerate
 
 Medical note: Ask your obstetrician and dermatologist to confirm the optimal daily folic acid dosage for your treatment schedule.
 
+Related: [What happens during phototherapy](https://www.onevitiligo.com/treatment-and-care#phototherapy)
+
 #### Will pregnancy cause my vitiligo to spread or get worse?
 
 In the majority of women, vitiligo remains relatively stable throughout pregnancy. Due to physiological shifts in hormonal levels and natural pregnancy-related immune modulation, some women observe slight improvement, while others experience a mild postpartum flare.
 
 Keep up routine sun protection and take monthly photos so your doctor can monitor your skin calmly and safely.
+
+Related: [When patches are changing](https://www.onevitiligo.com/journey-changing)
 
